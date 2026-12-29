@@ -10,7 +10,7 @@
 
 | Thời gian còn lại | Màn hình hết giờ |
 | --- | --- |
-| [![Màn hình chính với hạn mức 15 phút](docs/images/dashboard.jpg)](docs/images/dashboard.jpg) | [![Một trong bảy lời nhắc nằm trong khung Chú công an nhắc con](docs/images/lock.jpg)](docs/images/lock.jpg) |
+| [![Màn hình chính với hạn mức 15 phút](docs/images/dashboard.jpg)](docs/images/dashboard.jpg) | [![Màn hình hết giờ với lời nhắc của chú công an](docs/images/lock-v1.3.2.jpg)](docs/images/lock-v1.3.2.jpg) |
 
 Ảnh chụp trên Mi Box dùng lịch minh họa 15 phút. Nhấn vào ảnh để xem lớn. Khi cài mới, hạn mức mặc định là **90 phút mỗi ngày**.
 
@@ -107,6 +107,8 @@ Thời gian chỉ tăng khi màn hình bật và ứng dụng đã chọn ở ph
 - Trong **Hiển thị & Chặn**, bật đồng hồ góc, chọn vị trí, cỡ chữ, độ mờ nền và tùy chọn chỉ hiện khi còn dưới 10 phút.
 - Ở dòng **Lời nhắc**, dùng **◀ ▶** chọn một câu cố định cho thông báo hoặc chọn **Ngẫu nhiên** để dùng 10 câu ngắn cho thông báo và màn hình chính.
 - Khi hết hạn mức ngày, khung **Chú công an nhắc con** tự chọn một trong **7 lời nhắc riêng**. Mỗi lần mở lại ứng dụng bị chặn, con sẽ thấy một lời nhắc khác. Cả 7 lời nhắc đều xuất hiện trước khi lặp lại. Mở bàn phím rồi bấm **Back** vẫn giữ nguyên lời nhắc của lượt đó.
+
+[![Màn hình hết giờ trên Mi Box với lời nhắc kể chuyện cho cả nhà và bộ đếm còn 57 giây trước khi về màn hình chính](docs/images/lock-v1.3.2.jpg)](docs/images/lock-v1.3.2.jpg)
 
 Ở mục **Khi hết giờ**, chọn một trong ba cách xử lý.
 
