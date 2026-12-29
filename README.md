@@ -1,8 +1,12 @@
 # Nhắc Con • YouTube Guard
 
-Ứng dụng tiếng Việt giúp bố mẹ đặt lịch xem YouTube trên **Android TV và Google TV từ Android 6.0**. Điều khiển bằng remote, hoạt động ngoại tuyến và lưu dữ liệu ngay trên TV. Không cần tài khoản hay điện thoại.
+[![Release v1.3.1](https://img.shields.io/badge/release-v1.3.1-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.1) ![Android TV 6.0+](https://img.shields.io/badge/Android%20TV-6.0%2B-16805a) ![Ngoại tuyến](https://img.shields.io/badge/Ho%E1%BA%A1t%20%C4%91%E1%BB%99ng-ngo%E1%BA%A1i%20tuy%E1%BA%BFn-087f8c) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
 
-**[Tải APK v1.3.0 đã ký](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.0/Nhac-Con-YouTube-Guard-v1.3.0.apk)** · [Các bản phát hành](https://github.com/lekkmphi/nhac-con-youtube-guard/releases) · [Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi) · [Giấy phép MIT](LICENSE)
+Ứng dụng tiếng Việt giúp bố mẹ đặt lịch và giới hạn thời gian xem YouTube cùng các ứng dụng khác trên **Android TV và Google TV**. Không cần tài khoản hay điện thoại.
+
+**[Tải APK mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest)** · [Tải trực tiếp v1.3.1 đã ký (172.235 byte)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.1/Nhac-Con-YouTube-Guard-v1.3.1.apk) · [Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi)
+
+[Cài đặt](#cài-đặt-và-cập-nhật) · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
 
 | Thời gian còn lại | Màn hình hết giờ |
 | --- | --- |
@@ -10,13 +14,21 @@
 
 Ảnh chụp trên Mi Box dùng lịch minh họa 15 phút. Nhấn vào ảnh để xem lớn. Khi cài mới, hạn mức mặc định là **90 phút mỗi ngày**.
 
+### Điểm nổi bật
+
+- Hoạt động ngoại tuyến, lưu dữ liệu trên TV và không yêu cầu quyền Internet.
+- Mã mặc định `HHmm` đổi mỗi phút theo giờ TV. Bố mẹ có thể chọn `mmHH` hoặc cộng thêm một số phút cố định.
+- Đặt lịch từ thứ Hai đến Chủ nhật, hạn mức Ngày lễ, ba khung giờ cấm và thời gian nghỉ mắt.
+- Dùng phím mũi tên, **OK** và **Back** trên remote để điều chỉnh ngay trên TV.
+- Ứng dụng gọn nhẹ, viết bằng Kotlin và XML Views. Bản phát hành được thu gọn mã và tài nguyên.
+
 ## Cài đặt và cập nhật
 
-### Dùng USB hoặc trình duyệt trên TV
+### Đưa tệp APK lên TV
 
-1. Mở [trang tải bản mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest). Trong **Assets**, chọn tệp có đuôi `.apk`. Hai tệp **Source code** dành cho người muốn tự biên dịch.
-2. Tải trực tiếp bằng trình duyệt trên TV hoặc tải về máy tính, chép tệp vào USB và cắm vào TV. Dùng trình quản lý tệp trên TV mở APK.
-3. Nếu Android yêu cầu, mở **Cài đặt → Ứng dụng → Quyền truy cập đặc biệt → Cài ứng dụng không rõ nguồn gốc**. Cho phép riêng trình quản lý tệp hoặc trình duyệt vừa dùng. Trên một số TV, mục này nằm trong **Bảo mật và hạn chế**.
+1. Mở [trang tải bản mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest). Trong **Assets**, chọn tệp có đuôi `.apk`. Các tệp **Source code** dành cho người muốn tự biên dịch.
+2. Dùng trình duyệt trên TV hoặc **Downloader** để tải APK từ GitHub. Bạn cũng có thể chép APK vào **USB** hoặc dùng **Send Files to TV** để chuyển tệp từ điện thoại sang TV. Mở APK bằng trình quản lý tệp trên TV.
+3. Nếu Android yêu cầu, mở **Cài đặt → Ứng dụng → Quyền truy cập đặc biệt → Cài ứng dụng không rõ nguồn gốc**. Chỉ cấp quyền cho ứng dụng đang mở APK. Trên một số TV, mục này nằm trong **Bảo mật và hạn chế**.
 4. Quay lại tệp APK, chọn **Cài đặt** và **Mở**. Tắt lại quyền cài từ nguồn ngoài sau khi hoàn tất.
 5. Khi cập nhật, mở APK mới và chọn **Cập nhật** để giữ lịch cùng thời gian đã xem. Nếu Android báo xung đột chữ ký, kiểm tra nguồn APK trước khi tiếp tục. Gỡ bản cũ sẽ làm mất dữ liệu cục bộ.
 
@@ -38,24 +50,28 @@ Sau khi cấp hai quyền đầu, chọn **Hoàn tất**. Kiểm tra dòng **Đa
 
 Dùng máy tính có [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools). Trên TV, mở **Giới thiệu**, nhấn **OK** 7 lần ở **Số bản dựng** nếu cần để hiện **Tùy chọn nhà phát triển**. Bật gỡ lỗi và xác nhận cho phép máy tính của bạn. Với gỡ lỗi không dây, ghép nối và kết nối theo địa chỉ cùng cổng TV hiển thị.
 
-Trong thư mục chứa APK, chạy `adb devices -l`. Thay `<target>` bằng mã thiết bị có trạng thái `device`. Các lệnh dưới dùng cú pháp shell trên macOS hoặc Linux.
+Mở CMD, PowerShell hoặc Terminal trong thư mục chứa APK. Chạy `adb devices -l` để kiểm tra kết nối. Nếu chỉ có một TV ở trạng thái `device`, đổi tên tệp vừa tải thành `Nhac-Con.apk` hoặc thay `Nhac-Con.apk` trong lệnh sau bằng đúng tên tệp vừa tải.
 
-```sh
-TARGET='<target>'
-adb -s "$TARGET" install -r Nhac-Con-YouTube-Guard-v1.3.0.apk
-adb -s "$TARGET" shell appops set com.ytguard.tv SYSTEM_ALERT_WINDOW allow
-adb -s "$TARGET" shell appops set com.ytguard.tv GET_USAGE_STATS allow
-adb -s "$TARGET" shell am start -n com.ytguard.tv/.MainActivity
+```text
+adb install -r "Nhac-Con.apk"
 ```
 
-Bỏ qua dòng cài đặt nếu đã cài APK. Chọn **Hoàn tất**, sau đó tắt gỡ lỗi khi không dùng nữa. Quyền quản trị viên do bố mẹ bật trực tiếp trên TV nếu hệ thống có hỗ trợ.
+Nếu có nhiều thiết bị, thay `adb` ở đầu mỗi lệnh bằng `adb -s "MA_THIET_BI"`, trong đó `MA_THIET_BI` là mã của đúng TV trong danh sách. Nếu đã cài APK và TV ẩn các mục cấp quyền, chỉ cần chạy các lệnh sau.
+
+```text
+adb shell appops set com.ytguard.tv SYSTEM_ALERT_WINDOW allow
+adb shell appops set com.ytguard.tv GET_USAGE_STATS allow
+adb shell am start -n com.ytguard.tv/.MainActivity
+```
+
+Chọn **Hoàn tất**, sau đó tắt gỡ lỗi khi không dùng nữa. Quyền quản trị viên do bố mẹ bật trực tiếp trên TV nếu hệ thống có hỗ trợ.
 
 </details>
 
 ## Dùng remote và mở khóa
 
 - Ở màn hình chính, nút **Về màn hình chính** đưa về Home của TV. Nhấn **▼** một lần rồi **OK** để vào **Cài đặt (Bố mẹ)**.
-- Mặc định, nhập bốn số theo giờ TV ở dạng 24 giờ. Ví dụ, 08 giờ 05 nhập `0805`, 16 giờ 30 nhập `1630`. Dùng các phím số hoặc phím mũi tên để chọn từng chữ số. Chọn **Xóa** để sửa, chọn **OK** trên bàn phím để xác nhận.
+- Với mã mặc định `HHmm`, nhập hai chữ số giờ theo dạng 24 giờ, sau đó nhập hai chữ số phút. Giữ cả số 0 ở đầu. Dùng phím số hoặc phím mũi tên để chọn từng chữ số. Chọn **Xóa** để sửa, chọn **OK** trên bàn phím để xác nhận.
 - Trong Cài đặt, dùng **▲ ▼** chọn nhóm bên trái, **▶** hoặc **OK** sang cột phải. Nhấn **◀ ▶** đổi giá trị, **OK** bật hoặc tắt. Cuộn xuống để thấy các dòng còn lại. **Back** quay lại cột trái. Thay đổi được lưu ngay.
 - Khi hết giờ, chọn **Mở khóa (Bố mẹ)**, nhập đúng mã rồi chọn **+15 phút**, **+30 phút**, **+60 phút**, **Cho xem tự do hôm nay** hoặc **Vào Cài đặt**. Khi đang tạm khóa hoặc nghỉ mắt, ứng dụng hiện thao tác tương ứng.
 
@@ -63,18 +79,24 @@ Bỏ qua dòng cài đặt nếu đã cài APK. Chọn **Hoàn tất**, sau đó
 | --- | --- |
 | [![Bàn phím số dùng remote](docs/images/pin.jpg)](docs/images/pin.jpg) | [![Các lựa chọn gia hạn sau khi nhập đúng mã](docs/images/extend.jpg)](docs/images/extend.jpg) |
 
-**Lưu ý về mã mở khóa** — Bàn phím có hiển thị giờ TV. Trẻ biết quy luật có thể đoán được mã mặc định. Trong **Bảo mật**, bố mẹ có thể chọn **Đảo ngược (mmHH)** hoặc **Cộng thêm N phút**, đặt ân hạn chuyển phút là 0, 10 hoặc 20 giây và chọn khóa bàn phím 30 giây sau 3 hoặc 5 lần sai liên tiếp. Nếu TV bị lệch giờ, chọn **Chỉnh ngày & giờ TV**.
+> [!WARNING]
+> Bàn phím hiển thị giờ TV nên trẻ có thể đoán được mã mặc định `HHmm`. Trong **Bảo mật → Mã mở khóa**, bố mẹ có thể chọn **Đảo ngược (mmHH)** hoặc **Cộng thêm N phút**.
+
+> [!TIP]
+> Nếu TV sai giờ khiến mã theo điện thoại không khớp, hãy nhập mã theo đúng **giờ TV đang hiện trên màn hình bàn phím**. Nếu đã đổi quy luật, áp dụng quy luật đó theo giờ TV. Sau khi mở khóa, vào **Cài đặt (Bố mẹ) → Bảo mật → Chỉnh ngày & giờ TV** để sửa giờ.
+
+Trong **Bảo mật**, chọn ân hạn chuyển phút **0, 10 hoặc 20 giây**. Trong khoảng này, mã của phút trước vẫn được chấp nhận. Bàn phím tạm khóa 30 giây sau 3 hoặc 5 lần sai liên tiếp, tùy thiết lập.
 
 ## Đặt lịch và chọn ứng dụng
 
 | Lịch theo ngày | Đồng hồ, đếm ngược và lời nhắc |
 | --- | --- |
-| [![Hạn mức theo từng ngày](docs/images/time.jpg)](docs/images/time.jpg) | [![Tự tắt sau 60 giây và lời nhắc ngẫu nhiên](docs/images/display.jpg)](docs/images/display.jpg) |
+| [![Hạn mức theo từng ngày](docs/images/time.jpg)](docs/images/time.jpg) | [![Bộ đếm 60 giây và lời nhắc ngẫu nhiên](docs/images/display.jpg)](docs/images/display.jpg) |
 
 1. **Thời gian** — Đặt riêng từng ngày từ 15 phút đến 6 giờ, mỗi nấc 15 phút. Chọn **Tắt** để bỏ hạn mức phút của ngày đó. Ví dụ, đặt thứ Hai đến thứ Sáu 45 phút, thứ Bảy và Chủ nhật 1 giờ 30 phút.
 2. **Ngày lễ** — Chọn hạn mức ngày lễ rồi bật **Chỉ hôm nay** hoặc **Bật dài ngày** để thay lịch thường. Dùng **Hệ thống → Thao tác nhanh · Ngày lễ** để bật cho hôm nay hoặc tắt.
 3. **Khung giờ cấm** — Cuộn xuống trong **Thời gian** để bật **Giờ đi ngủ**, **Nghỉ trưa** hoặc **Giờ học tối**. Đặt giờ bắt đầu và kết thúc. Khung 21 giờ đến 7 giờ chạy qua nửa đêm. Hai mốc trùng nhau sẽ bỏ chặn. Có thể bỏ qua từng khung trong ngày lễ.
-4. **Nghỉ mắt** — Chọn nghỉ sau mỗi 15, 30, 45 hoặc 60 phút và thời gian nghỉ từ 1 đến 10 phút. Chọn **Tắt** nếu không dùng.
+4. **Nghỉ mắt** — Chọn nghỉ sau mỗi 15, 30, 45 hoặc 60 phút. Mỗi lần nghỉ kéo dài 1, 3, 5 hoặc 10 phút. Chọn **Tắt** nếu không dùng.
 5. **Ứng dụng** — Mặc định YouTube, YouTube Kids và YouTube Music dùng chung hạn mức nếu có trên máy. Nhấn **OK** để thêm hoặc bỏ từng ứng dụng. Ví dụ, xem YouTube 20 phút và một ứng dụng đã chọn khác 10 phút sẽ tính tổng 30 phút.
 
 Thời gian chỉ tăng khi màn hình bật và ứng dụng đã chọn ở phía trước, kể cả lúc duyệt hoặc tạm dừng video. Về Home hoặc mở ứng dụng ngoài danh sách sẽ dừng tính. Tổng thời gian, giờ thưởng và lựa chọn xem tự do được tính theo ngày trên TV. Khi nhiều quy tắc cùng áp dụng, thứ tự ưu tiên là tạm khóa, khung giờ cấm, hạn mức ngày, rồi nghỉ mắt.
@@ -84,16 +106,27 @@ Thời gian chỉ tăng khi màn hình bật và ứng dụng đã chọn ở ph
 - Trong **Thời gian**, chọn **Nhắc trước** 3, 5, 10 phút hoặc **Tắt**. Đặt **Tự ẩn lời nhắc** sau 3, 5, 8 hoặc 10 giây.
 - Trong **Hiển thị & Chặn**, bật đồng hồ góc, chọn vị trí, cỡ chữ, độ mờ nền và tùy chọn chỉ hiện khi còn dưới 10 phút.
 - Ở dòng **Lời nhắc**, dùng **◀ ▶** chọn một câu cố định hoặc **Ngẫu nhiên**. Chế độ ngẫu nhiên chọn trong 10 câu và tránh lặp lại câu vừa hiện ở cùng vị trí trên màn hình chính, thông báo hoặc màn khóa.
-- **Khi hết giờ** có ba lựa chọn. **Màn hình khóa** dừng video và hiện chú công an. **Khóa rồi tự về Home sau 10 giây** hủy lượt về Home khi mở bàn phím. **Chỉ nhắc nhẹ** cho xem tiếp khi hết hạn mức ngày. Tạm khóa, giờ cấm và nghỉ mắt vẫn có hiệu lực.
+
+Ở mục **Khi hết giờ**, chọn một trong ba cách xử lý.
+
+- **Màn hình khóa** đưa ứng dụng xuống nền, yêu cầu dừng phát và hiện chú công an.
+- **Khóa rồi tự về Home sau 10 giây** (mặc định **Tự tắt TV sau khi khóa** là **60 giây** và được ưu tiên hơn). Mở bàn phím sẽ hủy lượt về Home 10 giây.
+- **Chỉ nhắc nhẹ** cho xem tiếp khi hết hạn mức ngày. Tạm khóa, giờ cấm và nghỉ mắt vẫn có hiệu lực.
 
 ### Tự tắt TV sau khi khóa
 
-Trong **Hiển thị & Chặn → Tự tắt TV sau khi khóa**, chọn **Tắt**, **30 giây** hoặc **60 giây** (mặc định). Khi bật, bộ đếm này được ưu tiên hơn mốc về Home 10 giây. Muốn chỉ tự về Home sau 10 giây, hãy chọn **Tắt** ở dòng tự tắt TV.
+Trong **Hiển thị & Chặn → Tự tắt TV sau khi khóa**, chọn **Tắt**, **30 giây** hoặc **60 giây** (mặc định). Muốn tự về Home sau 10 giây, hãy chọn **Tắt** ở dòng này.
 
 - Màn khóa đưa ứng dụng đang phát xuống nền và gửi lệnh dừng tiếng. Nếu âm thanh vẫn phát, Nhắc Con có thể tạm tắt tiếng phương tiện và chỉ bật lại khi chính ứng dụng đã tắt tiếng.
 - Nhấn **Về màn hình chính**, nhấn **Home**, nhập đúng mã hoặc tắt màn hình sẽ hủy lượt đếm. **Back** không thoát được màn khóa. Nếu mở lại ứng dụng vẫn bị chặn, thời gian đếm lại từ đầu.
 - Khi về 0, nếu đã có quyền quản trị viên, Nhắc Con yêu cầu Android khóa màn hình bằng `lockNow()`. Tùy thiết bị, thao tác này có thể chỉ đưa đầu phát vào chế độ ngủ. Ứng dụng không thể bảo đảm tắt nguồn màn hình nối qua HDMI.
-- Nếu thiếu quyền hoặc máy không hỗ trợ, ứng dụng đưa về Home và hiện thông báo. **Trên Xiaomi Mi Box 4 chạy Android TV 9 đã thử nghiệm**, máy không hỗ trợ quản trị viên. Sau cả hai mốc 30 và 60 giây, máy về Home, box vẫn thức và màn hình vẫn bật.
+- Nếu chưa bật quyền quản trị viên hoặc máy không hỗ trợ, màn khóa và bàn phím sẽ báo **“60 giây nữa sẽ chuyển về màn hình chính”** ở mức mặc định. Số giây giảm dần đến khi TV về Home. Nếu đã bật quyền, dòng đếm báo thời gian còn lại trước khi khóa màn hình.
+
+### Thiết bị đã kiểm thử
+
+| Thiết bị | Hệ điều hành | Quản trị viên thiết bị (Device Admin) | Kết quả sau 30 và 60 giây |
+| --- | --- | --- | --- |
+| Xiaomi Mi Box 4 | Android TV 9 | Không hỗ trợ | Cả hai lần đều về Home. Box vẫn thức và màn hình vẫn bật. |
 
 ## Tạm khóa và đặt lại giờ xem
 
@@ -110,9 +143,12 @@ Trong **Hiển thị & Chặn → Tự tắt TV sau khi khóa**, chọn **Tắt*
 | Hiện tượng | Cách kiểm tra |
 | --- | --- |
 | Không thấy thời gian tăng | Mở Nhắc Con, kiểm tra hai quyền đầu và dấu chọn ở **Ứng dụng**. Mở ứng dụng đã chọn ít nhất vài giây rồi trở lại Nhắc Con. |
-| Không thấy màn khóa | Kiểm tra **Khi hết giờ**, ngày lễ, hạn mức **Tắt** và quyền xem tự do. Một số TV hạn chế hoạt động nền, hãy mở lại Nhắc Con sau khi khởi động TV. |
+| Không thấy màn khóa | Kiểm tra **Khi hết giờ**, ngày lễ, hạn mức **Tắt** và quyền xem tự do. |
 | Không thấy đồng hồ góc | Kiểm tra quyền hiển thị, tùy chọn dưới 10 phút và hạn mức hôm nay. Đồng hồ ẩn khi xem tự do. |
 | Đếm xong vẫn thấy Home | Kiểm tra **Hệ thống → Quyền hệ thống**. Nếu không có mục quản trị viên, thiết bị chỉ hỗ trợ về Home. |
+| TV bị tắt tiếng phương tiện sau khi buộc dừng hoặc gỡ Nhắc Con lúc đang khóa | Nếu còn cài, mở lại Nhắc Con để ứng dụng thử bật lại tiếng. Nếu đã gỡ hoặc vẫn im tiếng, kiểm tra nút tắt tiếng trên remote và tăng dần âm lượng phương tiện từ mức thấp. |
+| Xung đột chữ ký khi chuyển giữa bản tự biên dịch và bản phát hành | Ưu tiên bản có cùng chữ ký với bản đang cài. Nếu phải gỡ bản cũ, hãy **ghi lại lịch và các thiết lập trước khi gỡ** vì Android sẽ xóa dữ liệu ứng dụng. |
+| Không tự chặn sau khi rút điện hoặc khởi động lại TV | Một số máy Android TV hoặc Google TV chạy Android 14 trở lên có thể thu hồi quyền hiển thị hoặc hạn chế chạy nền. Mở lại Nhắc Con, kiểm tra hai quyền đầu trong **Hệ thống → Quyền hệ thống** và cho phép chạy nền trong cài đặt TV nếu có. |
 
 Để gỡ, vào **Cài đặt (Bố mẹ) → Hệ thống → Gỡ ứng dụng an toàn → Tiếp tục gỡ**. Nhắc Con sẽ bỏ quyền quản trị viên của mình nếu đang bật, sau đó mở màn hình xác nhận gỡ của Android.
 
@@ -126,10 +162,22 @@ cd nhac-con-youtube-guard
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-APK thử nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Bản thử dùng dữ liệu riêng. Để tạo bản phát hành, chạy `./gradlew assembleRelease` và ký APK bằng khóa riêng. Khóa ký của tác giả không được chia sẻ trong kho mã. Android yêu cầu cùng chữ ký để cập nhật tại chỗ.
+APK thử nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Để tạo bản phát hành, chạy `./gradlew assembleRelease` và ký APK bằng khóa của bạn.
+
+Hai bản `debug` và `release` cùng dùng mã ứng dụng `com.ytguard.tv`, không có `applicationIdSuffix` nên **không thể cài song song**. Android chỉ cho cài đè khi chữ ký tương thích. Bản tự biên dịch thường có chữ ký khác bản trên GitHub.
+
+Hai bản lưu lịch và thời gian xem trong các tệp `SharedPreferences` riêng. Bản thử dùng `trial-<TRIAL_MINUTES>`, bản phát hành dùng `guard`. Khi cài đè, hai bản vẫn dùng chung trạng thái hoàn tất thiết lập và thông tin về việc ứng dụng đã tắt tiếng.
 
 ## Quyền riêng tư và giấy phép
 
 Nhắc Con dùng `UsageStatsManager` để nhận biết ứng dụng đang mở. Cấu hình và tổng thời gian từng ngày được lưu trong `SharedPreferences` trên TV. Ứng dụng không yêu cầu quyền Internet, không lưu tiêu đề video, lịch sử nội dung hay mã đã nhập.
 
-Mã nguồn được phát hành theo [giấy phép MIT](LICENSE). Hãy giữ thông báo bản quyền và điều khoản giấy phép khi phân phối lại. Đây là dự án độc lập của Lê Kim Phi.
+Mã nguồn được phát hành theo [giấy phép MIT](LICENSE). Hãy giữ thông báo bản quyền và điều khoản giấy phép khi phân phối lại. Đây là dự án độc lập của Lê Kim Phi, không liên kết với Google hay YouTube.
+
+**Xác minh APK v1.3.1** — Tệp `Nhac-Con-YouTube-Guard-v1.3.1.apk` trên [GitHub Releases v1.3.1](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.1) đã được đối chiếu với APK đã ký. Mã SHA-256 của hai tệp trùng khớp.
+
+```text
+9ef9544e92dd8fe041a4fac079872d5c7500db413ea85a1a0840944899d771cf
+```
+
+Nếu tải phiên bản khác, hãy đối chiếu với mã của chính phiên bản đó trên GitHub Releases.

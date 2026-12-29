@@ -17,10 +17,10 @@
     <string name="reset_done">Đã đặt lại giờ xem hôm nay về 0.</string>
     <string name="reset_new_date">Đã sang ngày mới. Số giờ xem được giữ nguyên.</string>
     <plurals name="sleep_timer">
-        <item quantity="other">TV sẽ tự tắt sau %1$d giây</item>
+        <item quantity="other">%1$d giây nữa sẽ khóa màn hình</item>
     </plurals>
     <plurals name="home_timer">
-        <item quantity="other">Tự về màn hình chính sau %1$d giây</item>
+        <item quantity="other">%1$d giây nữa sẽ chuyển về màn hình chính</item>
     </plurals>
     <string name="admin_missing">Hãy bật Quản trị viên thiết bị để dùng chức năng tự tắt TV.</string>
     <string name="admin_unavailable">TV không hỗ trợ Quản trị viên thiết bị. Đã về màn hình chính.</string>

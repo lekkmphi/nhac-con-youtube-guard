@@ -11,6 +11,7 @@ class LockPanel(private val host: LockActivity, private val store: Store, val re
     private var pad: PinPad? = null
     private var atStart = true
     private var countdown: TextView? = null
+    private val canLockScreen = Access(host).active
 
     init { locked() }
 
@@ -18,7 +19,8 @@ class LockPanel(private val host: LockActivity, private val store: Store, val re
         val label = countdown ?: return
         label.visibility = if (timer == null) GONE else VISIBLE
         if (timer == null) return
-        val id = if (timer.action == LockAction.SLEEP) R.plurals.sleep_timer else R.plurals.home_timer
+        val id = if (timer.action == LockAction.SLEEP && canLockScreen) R.plurals.sleep_timer
+            else R.plurals.home_timer
         val seconds = timer.secondsLeft(elapsed)
         label.text = resources.getQuantityString(id, seconds, seconds)
     }
