@@ -1,12 +1,16 @@
 # Nhắc Con • YouTube Guard
 
+**[Tải APK v1.2.1 cho Android TV / Google TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.2.1/Nhac-Con-YouTube-Guard-v1.2.1.apk)** · [Xem các bản phát hành](https://github.com/lekkmphi/nhac-con-youtube-guard/releases)
+
+Hỗ trợ Android 6.0 trở lên. Tải tệp `.apk` đã ký để cài trực tiếp trên TV.
+
 Ứng dụng tiếng Việt giúp bố mẹ đặt lịch xem YouTube và các ứng dụng khác trên Android TV hoặc Google TV. Ứng dụng chạy ngoại tuyến, không cần tài khoản và không yêu cầu quyền Internet.
 
 **Tác giả** [Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi) · **Giấy phép** [MIT](LICENSE)
 
 ## Bắt đầu trên TV
 
-1. Cài APK và mở **Nhắc Con • YouTube Guard** từ danh sách ứng dụng.
+1. Tải APK bằng trình duyệt trên TV hoặc chép tệp vào USB. Mở tệp bằng trình quản lý tệp trên TV và chọn **Cài đặt**. Nếu TV yêu cầu, cấp quyền cài đặt cho ứng dụng đang mở tệp rồi tắt lại quyền này sau khi cài xong.
 2. Cho phép hiển thị trên ứng dụng khác và truy cập dữ liệu sử dụng. Làm theo hướng dẫn cấp quyền bổ sung nếu TV hỗ trợ, rồi chọn **Hoàn tất**.
 3. Màn hình chính chọn sẵn **Về màn hình chính**. Nhấn xuống một lần để chọn **Cài đặt (Bố mẹ)**.
 4. Nhập mã bằng remote. Theo mặc định, mã gồm giờ và phút theo đồng hồ 24 giờ của TV. Ví dụ, lúc 08 giờ 05 phút hãy nhập `0805` rồi chọn **OK**.
