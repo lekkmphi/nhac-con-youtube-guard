@@ -13,18 +13,14 @@ class GuardWindows(private val c: Context, private val store: Store) {
     private val handler = Handler(Looper.getMainLooper())
     private var timer: TextView? = null
     private var warning: TextView? = null
-    private var panel: LockPanel? = null
-    private val audio = PauseAudio(c)
     private var retryAfter = 0L
     private var remindedDay: String? = null
 
     @Suppress("DEPRECATION")
-    private fun params(block: Boolean): LayoutParams {
+    private fun params(): LayoutParams {
         val type = if (Build.VERSION.SDK_INT >= 26) LayoutParams.TYPE_APPLICATION_OVERLAY else LayoutParams.TYPE_PHONE
-        val size = if (block) -1 else -2
-        val flags = if (block) LayoutParams.FLAG_FULLSCREEN or LayoutParams.FLAG_LAYOUT_IN_SCREEN
-            else LayoutParams.FLAG_NOT_FOCUSABLE or LayoutParams.FLAG_NOT_TOUCHABLE
-        return LayoutParams(size, size, type, flags, PixelFormat.TRANSLUCENT)
+        val flags = LayoutParams.FLAG_NOT_FOCUSABLE or LayoutParams.FLAG_NOT_TOUCHABLE
+        return LayoutParams(-2, -2, type, flags, PixelFormat.TRANSLUCENT)
     }
 
     private fun chip(size: Int, opacity: Int = 95) = TextView(c).apply {
@@ -42,7 +38,6 @@ class GuardWindows(private val c: Context, private val store: Store) {
 
     fun countdown(text: String?) {
         remindedDay = null
-        clearPanel()
         if (text == null) {
             remove(timer)
             timer = null
@@ -50,7 +45,7 @@ class GuardWindows(private val c: Context, private val store: Store) {
         }
         if (timer == null) {
             val v = chip(store.fontSize, store.opacity)
-            wm.addView(v, params(false).apply {
+            wm.addView(v, params().apply {
                 gravity = when (store.corner) {
                     1 -> Gravity.BOTTOM or Gravity.END
                     2 -> Gravity.BOTTOM or Gravity.START
@@ -79,8 +74,9 @@ class GuardWindows(private val c: Context, private val store: Store) {
     fun warn(expired: Boolean = false) {
         clearWarning()
         val title = if (expired) "Đã hết thời gian" else "Còn ${store.warningMinutes} phút"
-        val v = chip(21).apply { text = listOf(title, Store.MESSAGES[store.messageIndex]).joinToString("\n") }
-        wm.addView(v, params(false).apply { gravity = Gravity.CENTER })
+        val message = store.nextReminder(ReminderPlace.POPUP)
+        val v = chip(21).apply { text = listOf(title, message).joinToString("\n") }
+        wm.addView(v, params().apply { gravity = Gravity.CENTER })
         warning = v
         if (BuildConfig.DEBUG) v.postDelayed({
             android.util.Log.i(TAG, "reminder visible=${v.isShown} expired=$expired")
@@ -98,27 +94,11 @@ class GuardWindows(private val c: Context, private val store: Store) {
         clearWarning()
     }
 
-    private fun clearPanel() {
-        if (panel != null) {
-            remove(panel)
-            panel = null
-            audio.release()
-        }
-    }
-
-    fun lock(reason: LockState) {
-        if (panel?.reason == reason) {
-            panel?.updateBreak()
-            return
-        }
-        if (SystemClock.elapsedRealtime() < retryAfter) return
+    fun lock() {
         hide()
-        val view = LockPanel(c, store, reason) {
-            retryAfter = SystemClock.elapsedRealtime() + 800
-            clearPanel()
-        }
-        wm.addView(view, params(true))
-        panel = view
-        audio.pause()
+        if (LockActivity.visible || SystemClock.elapsedRealtime() < retryAfter) return
+        retryAfter = SystemClock.elapsedRealtime() + 900
+        c.startActivity(Intent(c, LockActivity::class.java).addFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
     }
 }

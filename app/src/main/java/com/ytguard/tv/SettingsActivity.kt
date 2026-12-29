@@ -29,8 +29,7 @@ class SettingsActivity : Activity() {
     private var clockRow: TextView? = null
     private var group = -1
     private var apps: List<AppEntry>? = null
-    private var confirming = false
-    private var uninstallRow: View? = null
+    private var confirmationIndex: Int? = null
     private var enterOnLoad = false
 
     private val tick = object : Runnable {
@@ -60,7 +59,7 @@ class SettingsActivity : Activity() {
                 item.compoundDrawableTintList = getColorStateList(R.color.action_text)
                 item.setBackgroundResource(R.drawable.setting_bg)
                 item.setOnFocusChangeListener { _, focused ->
-                    if (focused && (group != index || confirming)) display(index)
+                    if (focused && (group != index || confirmationIndex != null)) display(index)
                 }
             }
             label("OK  Chọn     •     Back  Quay lại", 13, SOFT, 16)
@@ -122,7 +121,7 @@ class SettingsActivity : Activity() {
     @Deprecated("TV remote")
     override fun onBackPressed() {
         when {
-            confirming -> { display(4); uninstallRow?.requestFocus() }
+            confirmationIndex != null -> closeConfirmation()
             rows.hasFocus() -> menu[group].requestFocus()
             else -> finish()
         }
@@ -152,7 +151,7 @@ class SettingsActivity : Activity() {
 
     private fun display(index: Int) {
         group = index
-        confirming = false
+        confirmationIndex = null
         enterOnLoad = false
         menu.forEachIndexed { i, b -> b.isSelected = i == group }
         heading.text = groups[index]
@@ -260,8 +259,11 @@ class SettingsActivity : Activity() {
         }
         val endings = listOf("Màn hình khóa", "Khóa rồi tự về Home sau 10 giây", "Chỉ nhắc nhẹ")
         choice("Khi hết giờ", endings.indices.toList(), { store.expiry }, { store.expiry = it }) { endings[it] }
-        choice("Lời nhắc", Store.MESSAGES.indices.toList(), { store.messageIndex }, { store.messageIndex = it }) {
-            Store.MESSAGES[it]
+        choice("Tự tắt TV sau khi khóa", listOf(0, 30, 60), { store.sleepSeconds }, { store.sleepSeconds = it }) {
+            if (it == 0) "Tắt" else "$it giây"
+        }
+        choice("Lời nhắc", Reminders.choices, { store.messageIndex }, { store.messageIndex = it }) {
+            if (it == Reminders.RANDOM) "Ngẫu nhiên" else Reminders.messages[it]
         }
     }
 
@@ -307,6 +309,27 @@ class SettingsActivity : Activity() {
         }
     }
 
+    private fun closeConfirmation() {
+        val index = confirmationIndex ?: return
+        confirmationIndex = null
+        menu[4].requestFocus()
+        display(4)
+        rows.getChildAt(index)?.requestFocus()
+    }
+
+    private fun confirm(title: String, detail: String, action: String, onConfirm: () -> Unit) {
+        // Move focus before replacing rows so TV does not jump to the first tab.
+        val index = rows.indexOfChild(rows.focusedChild).coerceAtLeast(0)
+        menu[4].requestFocus()
+        confirmationIndex = index
+        rows.removeAllViews()
+        scroller.scrollTo(0, 0)
+        heading.text = title
+        hint.text = detail
+        row("Hủy", "‹") { closeConfirmation() }.requestFocus()
+        row(action, "›") { onConfirm() }
+    }
+
     private fun system() {
         hint.text = if (access.adminAvailable) "Quản lý quyền của ứng dụng." else "TV này không hỗ trợ chống gỡ ứng dụng."
         step("Thao tác nhanh · Ngày lễ", { Schedule.modes[store.holidayMode()] }) {
@@ -315,16 +338,20 @@ class SettingsActivity : Activity() {
         step("Thao tác nhanh · Tạm khóa hôm nay", { state(store.manual) }) {
             store.manual = !store.manual
         }
+        row("Đặt lại giờ xem hôm nay", getString(R.string.used_today, duration(store.today().usedMs))) {
+            val day = store.today()
+            confirm(getString(R.string.reset_title), getString(R.string.reset_hint, duration(day.usedMs)),
+                getString(R.string.reset_action)) {
+                val done = store.resetToday(day.date)
+                closeConfirmation()
+                Toast.makeText(this, if (done) R.string.reset_done else R.string.reset_new_date, Toast.LENGTH_SHORT).show()
+            }
+        }
         row("Quyền hệ thống", "Kiểm tra   ›") {
             startActivity(Intent(this, MainActivity::class.java).putExtra("permissions", true))
         }
-        uninstallRow = row("Gỡ ứng dụng an toàn", "›") {
-            confirming = true
-            rows.removeAllViews()
-            heading.setText(R.string.remove_title)
-            hint.setText(R.string.remove_hint)
-            row("Hủy", "‹") { display(4); menu[4].requestFocus() }.requestFocus()
-            row("Tiếp tục gỡ", "›") {
+        row("Gỡ ứng dụng an toàn", "›") {
+            confirm(getString(R.string.remove_title), getString(R.string.remove_hint), "Tiếp tục gỡ") {
                 runCatching {
                     if (access.active) access.policy.removeActiveAdmin(access.admin)
                     startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName")))

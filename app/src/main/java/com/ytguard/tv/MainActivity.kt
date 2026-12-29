@@ -32,6 +32,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (!LockActivity.visible) PauseAudio.restore(this)
         pin = null
         if (intent.getBooleanExtra("permissions", false)) {
             intent.removeExtra("permissions")
@@ -94,7 +95,8 @@ class MainActivity : Activity() {
             if (access.adminAvailable) row(3, "Quản trị viên thiết bị", access.active) {
                 open(Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
                     .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, access.admin)
-                    .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Giúp bố mẹ hạn chế việc gỡ ứng dụng."))
+                    .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                        "Cho phép khóa màn hình khi hết đếm ngược và hạn chế việc gỡ ứng dụng."))
             }
             button(if (access.ready) "Hoàn tất" else "Kiểm tra lại quyền", need == 4) {
                 if (access.ready) {

@@ -32,9 +32,19 @@ class Store(context: Context) {
     var expiry: Int
         get() = p.getInt("expiry", BLOCK).coerceIn(BLOCK, SOFT_ONLY)
         set(v) = save("expiry", v)
+    var sleepSeconds: Int
+        get() = option("sleepSeconds", 60, listOf(0, 30, 60))
+        set(v) = save("sleepSeconds", v)
     var messageIndex: Int
-        get() = p.getInt("message", 0).coerceIn(MESSAGES.indices)
+        get() = option("message", 0, Reminders.choices)
         set(v) = save("message", v)
+    fun nextReminder(place: ReminderPlace): String {
+        val key = "lastReminder.${place.name}"
+        val selected = messageIndex
+        val index = Reminders.pick(selected, p.getInt(key, -1))
+        if (selected == Reminders.RANDOM) save(key, index)
+        return Reminders.messages[index]
+    }
     var graceSeconds: Int
         get() = option("grace", 10, listOf(0, 10, 20))
         set(v) = save("grace", v)
@@ -45,8 +55,6 @@ class Store(context: Context) {
         const val BLOCK = 0
         const val AUTO_HOME = 1
         const val SOFT_ONLY = 2
-        val MESSAGES = listOf("Mình nghỉ mắt một chút nhé!", "Cùng đứng dậy vươn vai nào!",
-            "Mình đi uống nước nhé!", "Cùng chơi với cả nhà nào!", "Mình nghỉ ngơi cho mắt khỏe nhé!")
     }
     init {
         val missing = Schedule.migrate(p.all, BuildConfig.TRIAL_MINUTES)
@@ -123,6 +131,13 @@ class Store(context: Context) {
         val limit = Schedule.effective(now.get(Calendar.DAY_OF_WEEK), holiday, p.getString("holidayDate", null),
             day, ::limit)
         return DayUsage(day, used, extra, p.getBoolean("free.$day", false) || limit == 0, limit, holiday != 0)
+    }
+
+    fun resetToday(confirmedDate: String): Boolean {
+        // A confirmation opened yesterday must never erase the new day's counter.
+        val key = GuardLogic.resetKey(confirmedDate, date()) ?: return false
+        p.edit().remove(key).apply()
+        return true
     }
 
     fun addUsage(ms: Long, now: Calendar) {

@@ -5,6 +5,9 @@ import java.util.Locale
 import kotlin.math.min
 
 object GuardLogic {
+    fun resetKey(confirmedDate: String, today: String): String? =
+        if (confirmedDate == today) "used.$today" else null
+
     fun date(c: Calendar) = String.format(Locale.US, "%04d-%02d-%02d",
         c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH))
 

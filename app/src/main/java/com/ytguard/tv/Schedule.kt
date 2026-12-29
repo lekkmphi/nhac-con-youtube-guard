@@ -102,7 +102,7 @@ fun LockState.copyForScreen(now: Long): LockCopy {
 data class DashboardCopy(val counter: String, val remainingPercent: Int, val caption: String,
     val limitLine: String, val watched: String, val reminder: String)
 
-fun DayUsage.copyForScreen(watching: Boolean = false): DashboardCopy {
+fun DayUsage.copyForScreen(watching: Boolean = false, tip: String? = null): DashboardCopy {
     val seconds = (remainingMs + 999) / 1000
     val counter = if (free) "Không giới hạn" else String.format(Locale.US, "%02d:%02d:%02d",
         seconds / 3600, seconds / 60 % 60, seconds % 60)
@@ -117,6 +117,6 @@ fun DayUsage.copyForScreen(watching: Boolean = false): DashboardCopy {
     val watched = "Đã xem hôm nay: ${spent.toString().padStart(2,'0')} phút ($percent%) · $phase"
     val intro = if (free) "Hôm nay con không giới hạn giờ xem YouTube." else
         "Hôm nay con có ${minutesText(total)} xem YouTube."
-    return DashboardCopy(counter, 100 - percent, caption, line, watched,
-        "$intro Hãy xem những điều bổ ích, ngồi xa màn hình và nhớ cho mắt nghỉ ngơi nhé!")
+    val advice = tip ?: "Hãy xem những điều bổ ích, ngồi xa màn hình và nhớ cho mắt nghỉ ngơi nhé!"
+    return DashboardCopy(counter, 100 - percent, caption, line, watched, "$intro $advice")
 }

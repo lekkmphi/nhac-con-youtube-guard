@@ -1,40 +1,37 @@
 package com.ytguard.tv
 
-import android.content.*
-import android.os.*
+import android.os.SystemClock
 import android.view.*
 import android.widget.*
 
-@android.annotation.SuppressLint("ViewConstructor") // Attached directly to WindowManager.
-class LockPanel(c: Context, private val store: Store, val reason: LockState, private val dismiss: () -> Unit) : FrameLayout(c) {
+@android.annotation.SuppressLint("ViewConstructor")
+class LockPanel(private val host: LockActivity, private val store: Store, val reason: LockState) : FrameLayout(host) {
     private var breakNote: TextView? = null
+    private val tip = store.nextReminder(ReminderPlace.LOCK)
     private var pad: PinPad? = null
     private var atStart = true
-    private var autoHome = store.expiry == Store.AUTO_HOME
-    private val homeTask = Runnable {
-        if (isAttachedToWindow && atStart && autoHome) goHome()
-    }
+    private var countdown: TextView? = null
 
     init { locked() }
 
-    override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
-        if (autoHome) postDelayed(homeTask, 10_000)
-    }
-
-    override fun onDetachedFromWindow() {
-        removeCallbacks(homeTask)
-        super.onDetachedFromWindow()
-    }
-
-    private fun goHome() {
-        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        runCatching { context.startActivity(home) }.onSuccess { dismiss() }
+    fun showCountdown(timer: LockTimer?, elapsed: Long) {
+        val label = countdown ?: return
+        label.visibility = if (timer == null) GONE else VISIBLE
+        if (timer == null) return
+        val id = if (timer.action == LockAction.SLEEP) R.plurals.sleep_timer else R.plurals.home_timer
+        val seconds = timer.secondsLeft(elapsed)
+        label.text = resources.getQuantityString(id, seconds, seconds)
     }
 
     private fun show(page: Page, initial: Boolean = false) {
         atStart = initial
+        val bar = page.status.parent as LinearLayout
+        countdown = bar.label("", 15, GOLD, bold = true).apply {
+            layoutParams.width = LayoutParams.WRAP_CONTENT
+            symbol(R.drawable.ic_clock, 16, GOLD)
+            setPadding(context.dp(18), 0, 0, 0)
+        }
+        showCountdown(host.timer, SystemClock.elapsedRealtime())
         removeAllViews()
         addView(page.root, -1, -1)
         if (findFocus() == null) page.root.requestFocus()
@@ -53,18 +50,20 @@ class LockPanel(c: Context, private val store: Store, val reason: LockState, pri
             label(text.title, if (reason.reason == LockReason.SESSION_BREAK) 27 else 30,
                 0xffffe8b0.toInt(), 13, true)
             breakNote = officerNote(text.note, true)
-            button("Về màn hình chính", true, 52) { goHome() }.actionIcon(R.drawable.ic_home)
+            label(tip, 15, MINT, 7, true)
+            button("Về màn hình chính", true, 52) { host.goHome() }.actionIcon(R.drawable.ic_home)
             button("Mở khóa (Bố mẹ)", height = 54) {
-                autoHome = false
-                removeCallbacks(homeTask)
-                val pin = PinPad(context, store) { grants() }
+                host.enterPin()
+                val pin = PinPad(context, store) {
+                    host.authenticated()
+                    grants()
+                }
                 pad = pin
                 show(pin.page)
             }.actionIcon(R.drawable.ic_lock)
         }
         page.art(true)
-        page.root.label(if (autoHome) "▲▼  Chọn  ·  OK  Xác nhận  ·  Tự về Home sau 10 giây" else
-            "▲▼  Chọn  ·  OK  Xác nhận", 14).setPadding(context.dp(48), 0, 0, context.dp(22))
+        page.root.label("▲▼  Chọn  ·  OK  Xác nhận", 14).setPadding(context.dp(48), 0, 0, context.dp(22))
         show(page, true)
     }
 
@@ -88,29 +87,33 @@ class LockPanel(c: Context, private val store: Store, val reason: LockState, pri
         page.column().apply {
             if (reason.reason == LockReason.MANUAL_LOCK) button("Bỏ tạm khóa", true) {
                 store.manual = false
-                dismiss()
+                host.finish()
             }
             if (reason.reason == LockReason.SESSION_BREAK) button("Kết thúc nghỉ mắt", true) {
                 store.resetSession()
-                dismiss()
+                host.finish()
             }
             if (reason.reason == LockReason.DAILY_LIMIT) for (n in listOf(15, 30, 60, -1)) {
                 button(if (n < 0) "Cho xem tự do hôm nay" else "+$n phút", n == 15) {
                     store.grant(n)
-                    dismiss()
+                    host.finish()
                 }
             }
             button("Vào Cài đặt", reason.reason == LockReason.BLOCKED_WINDOW) {
                 MainActivity.openSettings(context)
-                dismiss()
+                host.finish()
             }
         }
         show(page)
     }
 
+    fun back() {
+        if (!atStart) locked()
+    }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_BACK || event.keyCode == KeyEvent.KEYCODE_ESCAPE) {
-            if (event.action == KeyEvent.ACTION_UP && !atStart) locked()
+            if (event.action == KeyEvent.ACTION_UP) back()
             return true
         }
         if (pad?.onKey(event) == true) return true

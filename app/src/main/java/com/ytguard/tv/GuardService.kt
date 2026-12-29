@@ -14,7 +14,10 @@ const val TAG = "YTGuard"
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED) GuardService.start(context)
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
+            PauseAudio.restore(context)
+            GuardService.start(context)
+        }
     }
 }
 
@@ -52,6 +55,7 @@ class GuardService : Service() {
     override fun onBind(intent: Intent?) = null
     override fun onCreate() {
         super.onCreate()
+        if (!LockActivity.visible) PauseAudio.restore(this)
         try {
             val channel = "watch"
             val manager = getSystemService(NotificationManager::class.java)
@@ -151,7 +155,7 @@ class GuardService : Service() {
         if (BuildConfig.DEBUG && day.usedMs / 1000 % 10 == 0L && day.remainingMs > 0) {
             Log.i(TAG, "usedMs=${day.usedMs} remainingMs=${day.remainingMs}")
         }
-        if (reason != null) windows.lock(reason)
+        if (reason != null) windows.lock()
         else if (day.expired) windows.gentle(day.date)
         else {
             val visible = store.showClock && !day.free && GuardLogic.clockVisible(day.remainingMs, store.lastTenOnly)

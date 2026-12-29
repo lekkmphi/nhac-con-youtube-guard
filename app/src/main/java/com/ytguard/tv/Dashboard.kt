@@ -16,6 +16,8 @@ class Dashboard(ctx: Context, private val store: Store, private val started: Boo
     private val bar: LinearLayout.LayoutParams
     private val fill: View
     private var previous: DayUsage? = null
+    private val tip = if (store.messageIndex == Reminders.RANDOM)
+        store.nextReminder(ReminderPlace.DASHBOARD) else null
     private val refresh = object : Runnable {
         override fun run() {
             val now = Calendar.getInstance()
@@ -25,7 +27,7 @@ class Dashboard(ctx: Context, private val store: Store, private val started: Boo
                 val status = if (active) "Đang hoạt động • Theo dõi YouTube" else "Tạm dừng • Theo dõi YouTube"
                 page.status.text = if (d.holiday) page.ctx.getString(R.string.holiday_status, status) else status
                 page.status.symbol(R.drawable.status_green, 10, if (active) 0xff54dc91.toInt() else GOLD)
-                val text = d.copyForScreen()
+                val text = d.copyForScreen(tip = tip)
                 counter.textSize = if (d.free) 39f else 51f
                 counter.text = text.counter
                 caption.text = text.caption
