@@ -5,6 +5,40 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReminderAndResetTest {
+    @Test fun sevenOfficerNotesPerRoundWithoutAdjacentRepeats() {
+        val random = Random(71)
+        var remaining = emptySet<String>()
+        var previous: String? = null
+        assertEquals(7, Reminders.officerNotes.distinct().size)
+        repeat(20) {
+            val seen = mutableSetOf<String>()
+            repeat(7) {
+                val draw = Reminders.drawOfficerNote(remaining, previous, random)
+                assertTrue(seen.add(draw.note))
+                assertNotEquals(previous, draw.note)
+                remaining = draw.remaining
+                previous = draw.note
+            }
+            assertEquals(Reminders.officerNotes.toSet(), seen)
+            assertTrue(remaining.isEmpty())
+        }
+    }
+
+    @Test fun officerNoteStaysInsideDailyCopyAndDoesNotReplaceOtherReasons() {
+        val daily = LockState(LockReason.DAILY_LIMIT)
+        val manual = LockState(LockReason.MANUAL_LOCK)
+        val rest = LockState(LockReason.SESSION_BREAK, breakUntil = 60_000)
+        val blocked = LockState(LockReason.BLOCKED_WINDOW, BlockWindow(WindowType.BED, true))
+        for (note in Reminders.officerNotes) {
+            assertEquals(note, daily.copyForScreen(0, note).note)
+            assertEquals(note, daily.copyForScreen(55_000, note).note)
+            for (other in listOf(manual, rest, blocked)) {
+                assertEquals(other.copyForScreen(0), other.copyForScreen(0, note))
+            }
+        }
+        assertTrue(rest.copyForScreen(15_000).note.endsWith("00:45"))
+    }
+
     @Test fun resetOnlyTheSelectedDay() {
         val day = "2026-12-29"
         val data = mutableMapOf("used.$day" to 900_000L, "used.2026-12-28" to 42L,

@@ -1,16 +1,16 @@
 # Nhắc Con • YouTube Guard
 
-[![Release v1.3.1](https://img.shields.io/badge/release-v1.3.1-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.1) ![Android TV 6.0+](https://img.shields.io/badge/Android%20TV-6.0%2B-16805a) ![Ngoại tuyến](https://img.shields.io/badge/Ho%E1%BA%A1t%20%C4%91%E1%BB%99ng-ngo%E1%BA%A1i%20tuy%E1%BA%BFn-087f8c) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
+[![Release v1.3.2](https://img.shields.io/badge/release-v1.3.2-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2) ![Android TV 6.0+](https://img.shields.io/badge/Android%20TV-6.0%2B-16805a) ![Ngoại tuyến](https://img.shields.io/badge/Ho%E1%BA%A1t%20%C4%91%E1%BB%99ng-ngo%E1%BA%A1i%20tuy%E1%BA%BFn-087f8c) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
 
 Ứng dụng tiếng Việt giúp bố mẹ đặt lịch và giới hạn thời gian xem YouTube cùng các ứng dụng khác trên **Android TV và Google TV**. Không cần tài khoản hay điện thoại.
 
-**[Tải APK mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest)** · [Tải trực tiếp v1.3.1 đã ký (172.235 byte)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.1/Nhac-Con-YouTube-Guard-v1.3.1.apk) · [Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi)
+**[Tải APK mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest)** · [Tải trực tiếp v1.3.2 đã ký (173.070 byte)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.2/Nhac-Con-YouTube-Guard-v1.3.2.apk) · [Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi)
 
 [Cài đặt](#cài-đặt-và-cập-nhật) · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
 
 | Thời gian còn lại | Màn hình hết giờ |
 | --- | --- |
-| [![Màn hình chính với hạn mức 15 phút](docs/images/dashboard.jpg)](docs/images/dashboard.jpg) | [![Màn hình chú công an với lời nhắc và bộ đếm ở góc phải](docs/images/lock.jpg)](docs/images/lock.jpg) |
+| [![Màn hình chính với hạn mức 15 phút](docs/images/dashboard.jpg)](docs/images/dashboard.jpg) | [![Một trong bảy lời nhắc nằm trong khung Chú công an nhắc con](docs/images/lock.jpg)](docs/images/lock.jpg) |
 
 Ảnh chụp trên Mi Box dùng lịch minh họa 15 phút. Nhấn vào ảnh để xem lớn. Khi cài mới, hạn mức mặc định là **90 phút mỗi ngày**.
 
@@ -105,7 +105,8 @@ Thời gian chỉ tăng khi màn hình bật và ứng dụng đã chọn ở ph
 
 - Trong **Thời gian**, chọn **Nhắc trước** 3, 5, 10 phút hoặc **Tắt**. Đặt **Tự ẩn lời nhắc** sau 3, 5, 8 hoặc 10 giây.
 - Trong **Hiển thị & Chặn**, bật đồng hồ góc, chọn vị trí, cỡ chữ, độ mờ nền và tùy chọn chỉ hiện khi còn dưới 10 phút.
-- Ở dòng **Lời nhắc**, dùng **◀ ▶** chọn một câu cố định hoặc **Ngẫu nhiên**. Chế độ ngẫu nhiên chọn trong 10 câu và tránh lặp lại câu vừa hiện ở cùng vị trí trên màn hình chính, thông báo hoặc màn khóa.
+- Ở dòng **Lời nhắc**, dùng **◀ ▶** chọn một câu cố định cho thông báo hoặc chọn **Ngẫu nhiên** để dùng 10 câu ngắn cho thông báo và màn hình chính.
+- Khi hết hạn mức ngày, khung **Chú công an nhắc con** tự chọn một trong **7 lời nhắc riêng**. Mỗi lần mở lại ứng dụng bị chặn, con sẽ thấy một lời nhắc khác. Cả 7 lời nhắc đều xuất hiện trước khi lặp lại. Mở bàn phím rồi bấm **Back** vẫn giữ nguyên lời nhắc của lượt đó.
 
 Ở mục **Khi hết giờ**, chọn một trong ba cách xử lý.
 
@@ -174,10 +175,10 @@ Nhắc Con dùng `UsageStatsManager` để nhận biết ứng dụng đang mở
 
 Mã nguồn được phát hành theo [giấy phép MIT](LICENSE). Hãy giữ thông báo bản quyền và điều khoản giấy phép khi phân phối lại. Đây là dự án độc lập của Lê Kim Phi, không liên kết với Google hay YouTube.
 
-**Xác minh APK v1.3.1** — Tệp `Nhac-Con-YouTube-Guard-v1.3.1.apk` trên [GitHub Releases v1.3.1](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.1) đã được đối chiếu với APK đã ký. Mã SHA-256 của hai tệp trùng khớp.
+**Xác minh APK v1.3.2** — Tệp `Nhac-Con-YouTube-Guard-v1.3.2.apk` trên [GitHub Releases v1.3.2](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2) đã được đối chiếu với APK đã ký. Mã SHA-256 của hai tệp trùng khớp.
 
 ```text
-9ef9544e92dd8fe041a4fac079872d5c7500db413ea85a1a0840944899d771cf
+ab47ab0019ed79e52ff4817103c61afbf45c1afd89e4a64290f24b705424ba21
 ```
 
 Nếu tải phiên bản khác, hãy đối chiếu với mã của chính phiên bản đó trên GitHub Releases.

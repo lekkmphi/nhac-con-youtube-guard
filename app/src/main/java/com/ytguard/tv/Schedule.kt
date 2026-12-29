@@ -78,12 +78,11 @@ object Schedule {
 
 data class LockCopy(val status: String, val pill: String, val title: String, val note: String)
 
-fun LockState.copyForScreen(now: Long): LockCopy {
+fun LockState.copyForScreen(now: Long, officerNote: String? = null): LockCopy {
     val prefix = "LỆNH NHẮC • "
     return when (reason) {
         LockReason.DAILY_LIMIT -> LockCopy("Đã khóa • Hết giờ xem", prefix + "HẾT GIỜ",
-            "Tuýt còi! Hết giờ rồi con ơi!",
-            "Hôm nay con đã xem hết giờ YouTube rồi!\nNgoan ngoãn tắt TV để bảo vệ đôi mắt sáng.\nHãy học bài thật ngoan và cố gắng đạt điểm cao vào ngày mai, chú sẽ cộng thêm giờ xem cho nhé!")
+            "Tuýt còi! Hết giờ rồi con ơi!", officerNote ?: Reminders.officerNotes.first())
         LockReason.BLOCKED_WINDOW -> {
             val w = requireNotNull(window)
             val label = w.type.label

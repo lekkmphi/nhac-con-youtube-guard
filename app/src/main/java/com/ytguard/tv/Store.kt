@@ -45,6 +45,12 @@ class Store(context: Context) {
         if (selected == Reminders.RANDOM) save(key, index)
         return Reminders.messages[index]
     }
+    fun nextOfficerNote(): String {
+        val draw = Reminders.drawOfficerNote(p.getStringSet("officerRemaining", null).orEmpty(),
+            p.getString("officerLast", null))
+        p.edit().putStringSet("officerRemaining", draw.remaining).putString("officerLast", draw.note).apply()
+        return draw.note
+    }
     var graceSeconds: Int
         get() = option("grace", 10, listOf(0, 10, 20))
         set(v) = save("grace", v)

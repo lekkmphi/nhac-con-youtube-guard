@@ -7,7 +7,7 @@ import android.widget.*
 @android.annotation.SuppressLint("ViewConstructor")
 class LockPanel(private val host: LockActivity, private val store: Store, val reason: LockState) : FrameLayout(host) {
     private var breakNote: TextView? = null
-    private val tip = store.nextReminder(ReminderPlace.LOCK)
+    private val dailyNote = if (reason.reason == LockReason.DAILY_LIMIT) store.nextOfficerNote() else null
     private var pad: PinPad? = null
     private var atStart = true
     private var countdown: TextView? = null
@@ -41,7 +41,7 @@ class LockPanel(private val host: LockActivity, private val store: Store, val re
 
     private fun locked() {
         pad = null
-        val text = reason.copyForScreen(System.currentTimeMillis())
+        val text = reason.copyForScreen(System.currentTimeMillis(), dailyNote)
         val page = Page(context, text.status)
         page.status.apply {
             setTextColor(0xffff9b79.toInt())
@@ -52,7 +52,6 @@ class LockPanel(private val host: LockActivity, private val store: Store, val re
             label(text.title, if (reason.reason == LockReason.SESSION_BREAK) 27 else 30,
                 0xffffe8b0.toInt(), 13, true)
             breakNote = officerNote(text.note, true)
-            label(tip, 15, MINT, 7, true)
             button("Về màn hình chính", true, 52) { host.goHome() }.actionIcon(R.drawable.ic_home)
             button("Mở khóa (Bố mẹ)", height = 54) {
                 host.enterPin()
