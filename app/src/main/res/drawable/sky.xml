@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><gradient android:angle="0" android:startColor="#091527" android:centerColor="#0B2538" android:endColor="#10404C"/></shape></item>
+    <item android:drawable="@drawable/stars"/>
+</layer-list>

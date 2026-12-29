@@ -1,0 +1,20 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/sky" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp"
+        android:paddingLeft="46dp" android:paddingRight="46dp"
+        android:background="#35345066" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="29dp" android:layout_height="29dp"
+            android:importantForAccessibility="no" android:src="@drawable/icon"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:paddingStart="9dp" android:paddingEnd="6dp" android:text="@string/brand" android:textColor="#FFFFFF"
+            android:fontFamily="sans-serif-medium" android:textSize="17sp"/>
+        <TextView android:id="@+id/status" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textColor="#8BE1D5"
+            android:gravity="center_vertical" android:drawablePadding="7dp" android:textSize="14sp"/>
+    </LinearLayout>
+    <View android:background="#583D7588" android:layout_width="match_parent" android:layout_height="1dp"/>
+    <LinearLayout android:id="@+id/body" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal"
+        android:paddingLeft="40dp" android:paddingRight="40dp" android:gravity="center_vertical"/>
+</LinearLayout>

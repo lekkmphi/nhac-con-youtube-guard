@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Nhắc Con • YouTube Guard</string>
+    <string name="author_credit">Tác giả · Lê Kim Phi (\@lekkmphi)</string>
+    <string name="project_credit">Nhắc Con • YouTube Guard　 v%1$s　 ·　 Giấy phép MIT</string>
+    <string name="brand">Nhắc Con <font color="#F3D37A">• YouTube Guard</font></string>
+    <string name="pin_clock">Dành cho bố mẹ · Giờ TV: %1$s</string>
+    <string name="pin_hint">Mật khẩu gồm 4 chữ số</string>
+    <string name="holiday_status">%1$s · Ngày lễ</string>
+    <string name="officer">CHÚ CÔNG AN NHẮC CON:</string>
+    <string name="step_hint">◀  ▶　 Điều chỉnh　 •　 Tự động lưu</string>
+    <string name="security_hint">Mật khẩu có 4 số. Bàn phím tạm khóa trong 30 giây nếu nhập sai liên tiếp.</string>
+    <string name="remove_title">Gỡ ứng dụng?</string>
+    <string name="remove_hint">TV sẽ ngừng giới hạn thời gian nếu gỡ ứng dụng.</string>
+    <string name="app_count">Đã chọn %1$d/%2$d　 •　 Nhấn OK để bật hoặc tắt</string>
+    <string name="time_left">Còn %1$s</string>
+    <string name="tv_clock">Giờ trên TV · %1$s</string>
+    <string name="selection">‹　%1$s　›</string>
+    <string name="hidden_permission">TV ẩn mục này. Hãy mở Cài đặt TV › Ứng dụng › Quyền truy cập đặc biệt hoặc cấp quyền bằng ADB.</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">#091B2C</item>
+        <item name="android:colorAccent">#70EDCB</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

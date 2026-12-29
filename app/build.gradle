@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.ytguard.tv'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.ytguard.tv'
+        minSdk 23
+        targetSdk 35
+        versionCode 4
+        versionName '1.2.1'
+    }
+    def credentials = rootProject.file('signing/password')
+    if (credentials.exists()) {
+        signingConfigs {
+            localTv {
+                storeFile rootProject.file('signing/tv.jks')
+                storePassword credentials.text.trim()
+                keyAlias 'tv'
+                keyPassword credentials.text.trim()
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            buildConfigField 'int', 'TRIAL_MINUTES', (project.findProperty('trialMinutes') ?: '2').toInteger().toString()
+            if (credentials.exists()) signingConfig signingConfigs.localTv
+        }
+        release {
+            buildConfigField 'int', 'TRIAL_MINUTES', '90'
+            if (credentials.exists()) signingConfig signingConfigs.localTv
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }
