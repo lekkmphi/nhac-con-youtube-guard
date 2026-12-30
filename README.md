@@ -1,10 +1,36 @@
 # Nhắc Con • YouTube Guard
 
-[![Release v1.3.2](https://img.shields.io/badge/release-v1.3.2-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2) ![Android TV 6.0+](https://img.shields.io/badge/Android%20TV-6.0%2B-16805a) ![Ngoại tuyến](https://img.shields.io/badge/Ho%E1%BA%A1t%20%C4%91%E1%BB%99ng-ngo%E1%BA%A1i%20tuy%E1%BA%BFn-087f8c) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
+[![TV v1.3.2](https://img.shields.io/badge/TV-v1.3.2-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2) [![Mobile v1.0.0](https://img.shields.io/badge/Mobile-v1.0.0-087f8c)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.0.0) ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-16805a) ![Ngoại tuyến](https://img.shields.io/badge/Ho%E1%BA%A1t%20%C4%91%E1%BB%99ng-ngo%E1%BA%A1i%20tuy%E1%BA%BFn-087f8c) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
 
-Ứng dụng tiếng Việt giúp bố mẹ đặt lịch và giới hạn thời gian xem YouTube cùng các ứng dụng khác trên **Android TV và Google TV**. Không cần tài khoản hay điện thoại.
+Nhắc Con giúp bố mẹ đặt lịch và giới hạn thời gian xem YouTube cùng các ứng dụng khác. Cả hai bản đều dùng tiếng Việt, hoạt động ngoại tuyến và lưu lịch riêng trên từng thiết bị.
 
-**[Tải APK mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest)** · [Tải trực tiếp v1.3.2 đã ký (173.070 byte)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.2/Nhac-Con-YouTube-Guard-v1.3.2.apk) · [Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi)
+| Thiết bị | Tải APK đã ký | Hướng dẫn |
+| --- | --- | --- |
+| Điện thoại và máy tính bảng Android 6.0+ | **[Mobile v1.0.0 · 153.359 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.0.0/Nhac-Con-Mobile-v1.0.0.apk)** | [Cài đặt và cấp quyền](mobile/README.md#cài-đặt) |
+| Android TV và Google TV 6.0+ | **[TV v1.3.2 · 173.070 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.2/Nhac-Con-YouTube-Guard-v1.3.2.apk)** | [Video cài trên TV](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk) |
+
+[Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi) · [Bản phát hành Mobile](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.0.0) · [Bản phát hành TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2)
+
+## Nhắc Con Mobile
+
+Cài trực tiếp trên **điện thoại hoặc máy tính bảng của con**. Giao diện cảm ứng tự điều chỉnh khi xoay màn hình. Mỗi máy có bộ đếm riêng và không điều khiển TV từ xa.
+
+| Điện thoại | Máy tính bảng |
+| --- | --- |
+| <img src="mobile/images/phone.jpg" alt="Thời gian xem còn lại trên điện thoại" width="165"> | <img src="mobile/images/tablet.jpg" alt="Giao diện ngang trên máy tính bảng" width="520"> |
+
+- Đặt hạn mức từng ngày, lịch ngày lễ, giờ cấm và thời gian nghỉ mắt. Mặc định là 90 phút mỗi ngày.
+- Chọn ứng dụng dùng chung hạn mức. Bộ đếm dừng khi con về màn hình chính hoặc tắt màn hình.
+- Nhập mã bố mẹ trên máy để tạm khóa, gia hạn hoặc đặt lại thời gian đã xem.
+
+> [!NOTE]
+> **Chặn Shorts và chặn kênh khi tạm dừng** là hai tính năng thử nghiệm của bản Mobile. Đã thử trên máy ảo Android 15 với trình phát mô phỏng. Chưa kiểm chứng với YouTube thật trên điện thoại hoặc máy tính bảng.
+
+**[Tải Nhắc Con Mobile v1.0.0](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.0.0/Nhac-Con-Mobile-v1.0.0.apk)** · [Hướng dẫn sử dụng](mobile/README.md) · [Quyền cần cấp và cách chặn kênh](mobile/README.md#shorts-và-kênh-youtube)
+
+## Android TV và Google TV
+
+Phần dưới đây dành cho bản TV dùng remote. [Mở trang tải bản TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2).
 
 **[▶ Video cài đặt (1:56)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Tự cài bằng APK](#đưa-tệp-apk-lên-tv) · **[Nhờ AI cài trên TV](#nhờ-ai-cài-trên-tv)** · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
 
@@ -34,7 +60,7 @@ https://github.com/user-attachments/assets/974f4a89-5e81-45d1-add7-b9c182ea6b54
 
 ### Đưa tệp APK lên TV
 
-1. Mở [trang tải bản mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest). Trong **Assets**, chọn tệp có đuôi `.apk`. Các tệp **Source code** dành cho người muốn tự biên dịch.
+1. Mở [trang tải bản TV v1.3.2](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2). Trong **Assets**, chọn tệp có đuôi `.apk`. Các tệp **Source code** dành cho người muốn tự biên dịch.
 2. Chép tệp vào **USB** rồi cắm vào TV hoặc đầu phát. Bạn cũng có thể dùng **Send Files to TV** để chuyển tệp từ điện thoại, hoặc tải bằng trình duyệt trên TV hay **Downloader**. Ghi nhớ thư mục lưu tệp.
 3. Trên TV, tìm **X-plore File Manager** của **Lonely Cat Games** trong Google Play. Cài nếu chưa có rồi chọn **Open**. Nếu thanh tên cột đang sáng xanh, nhấn **▼** để chọn dòng bên dưới.
 4. Nếu dùng USB, chọn ổ USB. Nếu đã chuyển tệp vào TV như trong video, chọn **Internal shared storage → Download**. Nhấn **OK** để mở từng thư mục. Chọn tệp `Nhac-Con-YouTube-Guard-….apk` rồi nhấn **OK**.
@@ -96,8 +122,8 @@ Chạy adb devices -l. Nếu chưa kết nối, hướng dẫn tôi ghép nối 
 Nếu có nhiều thiết bị, hỏi tôi chọn đúng TV. Chỉ thao tác trên TV đó khi
 trạng thái là device và dùng adb -s với đúng mã thiết bị cho từng lệnh.
 
-Chỉ tải tệp .apk từ bản phát hành chính thức mới nhất tại
-https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest
+Chỉ tải tệp Nhac-Con-YouTube-Guard-v1.3.2.apk cho TV tại
+https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2
 Đối chiếu SHA-256 với mã GitHub công bố cho tệp đó. Chỉ cài khi trùng khớp.
 Dùng adb -s <mã TV> install -r "<đường dẫn APK>" để giữ dữ liệu.
 Nếu lỗi chữ ký, dừng và báo tôi.
@@ -203,15 +229,17 @@ Trong **Hiển thị & Chặn → Tự tắt TV sau khi khóa**, chọn **Tắt*
 
 ## Biên dịch từ mã nguồn
 
+Các lệnh bên dưới dành cho bản TV. Để tạo APK cho điện thoại hoặc máy tính bảng, xem [cách biên dịch bản Mobile](mobile/README.md#kiểm-thử-và-biên-dịch).
+
 Dùng JDK 17, Android SDK Platform 35 và Gradle Wrapper đi kèm. Đặt `ANDROID_HOME` trỏ đến SDK hoặc mở dự án bằng Android Studio. Lần biên dịch đầu cần mạng để tải công cụ.
 
 ```sh
 git clone https://github.com/lekkmphi/nhac-con-youtube-guard.git
 cd nhac-con-youtube-guard
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
-APK thử nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Để tạo bản phát hành, chạy `./gradlew assembleRelease` và ký APK bằng khóa của bạn.
+APK thử nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Để tạo bản phát hành, chạy `./gradlew :app:assembleRelease` và ký APK bằng khóa của bạn.
 
 Hai bản `debug` và `release` cùng dùng mã ứng dụng `com.ytguard.tv`, không có `applicationIdSuffix` nên **không thể cài song song**. Android chỉ cho cài đè khi chữ ký tương thích. Bản tự biên dịch thường có chữ ký khác bản trên GitHub.
 
