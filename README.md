@@ -6,7 +6,7 @@
 
 **[Tải APK mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest)** · [Tải trực tiếp v1.3.2 đã ký (173.070 byte)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.2/Nhac-Con-YouTube-Guard-v1.3.2.apk) · [Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi)
 
-[Cài đặt](#cài-đặt-và-cập-nhật) · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
+**[▶ Video cài đặt (1:42)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Cài đặt](#cài-đặt-và-cập-nhật) · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
 
 | Thời gian còn lại | Màn hình hết giờ |
 | --- | --- |
@@ -23,6 +23,14 @@
 - Ứng dụng gọn nhẹ, viết bằng Kotlin và XML Views. Bản phát hành được thu gọn mã và tài nguyên.
 
 ## Cài đặt và cập nhật
+
+### Video hướng dẫn cài đặt bằng tệp APK
+
+Video có lời đọc và phụ đề tiếng Việt, hướng dẫn từ lúc tải tệp APK, chép vào USB đến khi Nhắc Con báo **Đang hoạt động**. Nếu tệp đã có trên TV, hãy tua đến **00:24**.
+
+https://github.com/user-attachments/assets/0ec3d9f9-51de-4bbd-8f6c-6b84f88aaeb2
+
+**00:38** Cài ứng dụng · **00:54** Cấp quyền · **01:08** Khi TV ẩn mục cấp quyền · **01:23** Kiểm tra sau khi cài
 
 ### Đưa tệp APK lên TV
 
