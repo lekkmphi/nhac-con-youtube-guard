@@ -6,7 +6,7 @@
 
 **[Tải APK mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest)** · [Tải trực tiếp v1.3.2 đã ký (173.070 byte)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.2/Nhac-Con-YouTube-Guard-v1.3.2.apk) · [Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi)
 
-**[▶ Video cài đặt (1:56)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Cài đặt](#cài-đặt-và-cập-nhật) · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
+**[▶ Video cài đặt (1:56)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Tự cài bằng APK](#đưa-tệp-apk-lên-tv) · **[Nhờ AI cài trên TV](#nhờ-ai-cài-trên-tv)** · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
 
 | Thời gian còn lại | Màn hình hết giờ |
 | --- | --- |
@@ -80,6 +80,39 @@ adb shell am start -n com.ytguard.tv/.MainActivity
 Chọn **Hoàn tất**, sau đó tắt gỡ lỗi khi không dùng nữa. Quyền quản trị viên do bố mẹ bật trực tiếp trên TV nếu hệ thống có hỗ trợ.
 
 </details>
+
+### Nhờ AI cài trên TV
+
+Trợ lý AI có quyền chạy lệnh trên máy tính, chẳng hạn như Codex, có thể tải và cài Nhắc Con qua ADB (công cụ kết nối máy tính với TV). Nếu AI chỉ hỗ trợ trò chuyện, hãy nhờ AI hướng dẫn từng bước [tự cài bằng APK](#đưa-tệp-apk-lên-tv).
+
+1. Bật TV và dùng cùng mạng gia đình với máy tính. Trên TV, vào **Cài đặt → Giới thiệu** (có thể nằm trong **Tùy chọn thiết bị**), chọn **Số bản dựng** rồi nhấn **OK** 7 lần để hiện **Tùy chọn nhà phát triển**.
+2. Trong **Tùy chọn nhà phát triển**, bật **Gỡ lỗi không dây** nếu có. Nếu không thấy mục này, cho AI biết mẫu TV và phiên bản Android để được hướng dẫn cách kết nối phù hợp.
+3. Sao chép đoạn sau và gửi cho AI trên máy tính. Khi TV hỏi có cho phép gỡ lỗi không, chỉ xác nhận nếu bạn nhận ra máy tính của mình.
+
+```text
+Hãy cài hoặc cập nhật Nhắc Con • YouTube Guard trên Android TV của tôi.
+Kiểm tra ADB trên máy tính. Nếu thiếu, hướng dẫn tôi cài Android SDK Platform Tools.
+Chạy adb devices -l. Nếu chưa kết nối, hướng dẫn tôi ghép nối tại máy tính.
+Nếu có nhiều thiết bị, hỏi tôi chọn đúng TV. Chỉ thao tác trên TV đó khi
+trạng thái là device và dùng adb -s với đúng mã thiết bị cho từng lệnh.
+
+Chỉ tải tệp .apk từ bản phát hành chính thức mới nhất tại
+https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest
+Đối chiếu SHA-256 với mã GitHub công bố cho tệp đó. Chỉ cài khi trùng khớp.
+Dùng adb -s <mã TV> install -r "<đường dẫn APK>" để giữ dữ liệu.
+Nếu lỗi chữ ký, dừng và báo tôi.
+Không gỡ ứng dụng, xóa dữ liệu, đổi lịch xem hoặc thay đổi ứng dụng khác.
+
+Mở com.ytguard.tv/.MainActivity và hướng dẫn tôi bật hai quyền cho Nhắc Con
+gồm “Hiện trên ứng dụng khác” và “Truy cập dữ liệu sử dụng”.
+Nếu TV ẩn menu, hỏi tôi trước khi cấp quyền qua ADB cho riêng Nhắc Con.
+Để tôi tự quyết định về quyền quản trị viên thiết bị.
+Kiểm tra phiên bản đã cài và giúp tôi xác nhận trạng thái “Đang hoạt động”.
+Nếu bạn không thể chạy lệnh trên máy tính, hãy hướng dẫn tôi từng bước bằng tiếng Việt.
+```
+
+> [!TIP]
+> Nếu TV hiện mã ghép nối, hãy nhập trực tiếp trên máy tính khi ADB hỏi. Giữ mã này và địa chỉ TV ở chế độ riêng tư. Sau khi [cấp quyền](#cấp-quyền-lần-đầu) và thấy **Đang hoạt động**, tắt gỡ lỗi nếu không dùng nữa. Nhắc Con vẫn chạy ngoại tuyến khi bạn tắt máy tính.
 
 ## Dùng remote và mở khóa
 
