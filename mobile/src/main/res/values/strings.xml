@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Nhắc Con</string>
+    <plurals name="return_seconds">
+        <item quantity="other">Về màn hình chính sau %1$d giây</item>
+    </plurals>
+    <string name="rest_left">Nghỉ thêm %1$s</string>
+    <string name="today_used">Đã xem %1$s  /  %2$s</string>
+    <string name="free">Xem tự do</string>
+    <plurals name="retry">
+        <item quantity="other">Thử lại sau %1$d giây</item>
+    </plurals>
+    <string name="enter_pin">Nhập 4 chữ số</string>
+    <string name="wrong_pin">Mã chưa đúng. Hãy thử lại.</string>
+    <string name="media_label">Nhắc Con • Nhận diện kênh YouTube</string>
+    <string name="shorts_label">Nhắc Con • Chặn YouTube Shorts</string>
+    <string name="shorts_privacy">Dùng mã giao diện của trình phát Shorts trong YouTube để quay lại khi bố mẹ bật chặn. Không ghi nội dung màn hình hay phím bấm.</string>
+    <style name="MobileTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#7CEBD1</item>
+        <item name="android:windowBackground">#0A1B30</item>
+        <item name="android:statusBarColor">#0A1B30</item>
+        <item name="android:navigationBarColor">#0A1B30</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorBackground">#0F293D</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

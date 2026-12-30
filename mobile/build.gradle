@@ -1,0 +1,70 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Reuse the TV rules and original illustrations without depending on the TV app or its manifest.
+def shared = layout.buildDirectory.dir('generated/nhaccon')
+def syncCore = tasks.register('syncCore', Sync) {
+    into shared
+    from('../app/src/main/java/com/ytguard/tv') {
+        include 'GuardLogic.kt', 'Reminders.kt', 'Schedule.kt', 'AppCatalog.kt'
+        into 'java'
+        filter { line -> line == 'package com.ytguard.tv' ? 'package com.ytguard.mobile' : line }
+    }
+    from('../app/src/main/res') {
+        include 'drawable-nodpi/officer_*', 'drawable/icon.xml', 'drawable/notification.xml',
+                'drawable/nav_*', 'drawable/ic_clock.xml', 'xml/offline.xml'
+        into 'res'
+    }
+    from('../app/src/test/java/com/ytguard/tv') {
+        include 'GuardLogicTest.kt', 'ScheduleTest.kt', 'ReminderAndResetTest.kt'
+        into 'tests'
+        filter { line -> line == 'package com.ytguard.tv' ? 'package com.ytguard.mobile' : line }
+    }
+}
+android {
+    namespace 'com.ytguard.mobile'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.ytguard.mobile'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'int', 'TRIAL_MINUTES', '90'
+    }
+    sourceSets.main.java.srcDir(shared.map { it.dir('java') })
+    sourceSets.main.res.srcDir(shared.map { it.dir('res') })
+    sourceSets.test.java.srcDir(shared.map { it.dir('tests') })
+    def credentials = rootProject.file('signing/password')
+    if (credentials.exists()) {
+        signingConfigs {
+            localMobile {
+                storeFile rootProject.file('signing/tv.jks')
+                storePassword credentials.text.trim()
+                keyAlias 'tv'
+                keyPassword credentials.text.trim()
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+        }
+        release {
+            if (credentials.exists()) signingConfig signingConfigs.localMobile
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+tasks.named('preBuild').configure { dependsOn syncCore }
+dependencies { testImplementation 'junit:junit:4.13.2' }

@@ -5,3 +5,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = 'Nhắc Con • YouTube Guard'
 include ':app'
+include ':mobile'
