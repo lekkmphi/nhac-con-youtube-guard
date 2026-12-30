@@ -10,11 +10,19 @@ import java.util.*
 import java.util.concurrent.Executors
 
 class Family(private val host: Activity, private val store: Store, private val exit: () -> Unit) {
-    private val groups = listOf("Thời gian", "Hiển thị và chặn", "Ứng dụng", "Bảo mật", "Hệ thống")
-    private val icons = listOf(R.drawable.nav_time,R.drawable.nav_display,R.drawable.nav_apps,
-        R.drawable.nav_shield,R.drawable.nav_system)
+    private enum class Screen(val title: String, val icon: Int = 0, val description: String = "") {
+        HOME("Cài đặt bố mẹ"),
+        TIME("Thời gian", R.drawable.nav_time, "Lịch tuần, ngày lễ, nghỉ mắt"),
+        EXTRA("Xin thêm giờ", R.drawable.ic_extra_time, "Gia hạn hoặc cho xem tự do hôm nay"),
+        DISPLAY("Hiển thị và chặn", R.drawable.nav_display, "Đồng hồ, lời nhắc, hết giờ"),
+        APPS("Ứng dụng", R.drawable.nav_apps, "YouTube, Shorts, kênh và ứng dụng"),
+        SECURITY("Bảo mật", R.drawable.nav_shield, "Mã mở khóa và giờ máy"),
+        SYSTEM("Hệ thống", R.drawable.nav_system, "Quyền, đặt lại và thông tin"),
+        CHANNELS("Kênh đã chặn")
+    }
     private val worker = Executors.newSingleThreadExecutor()
-    private var screen = -1
+    private var screen = Screen.HOME
+    private var grantStatus: TextView? = null
     private var active = true
     private lateinit var page: Sheet
     private var modal: Dialog? = null
@@ -26,42 +34,45 @@ class Family(private val host: Activity, private val store: Store, private val e
         worker.shutdownNow()
     }
     fun back(): Boolean {
-        if (screen < 0) return false
-        show(if (screen == 5) 2 else -1)
+        if (screen == Screen.HOME) return false
+        show(if (screen == Screen.CHANNELS) Screen.APPS else Screen.HOME)
         return true
     }
     private fun redraw() = show(screen, page.root.scrollY)
 
-    fun show(i: Int = -1, offset: Int = 0) {
+    fun show() = show(Screen.HOME)
+
+    private fun show(next: Screen, offset: Int = 0) {
         if (!active) return
-        screen = i
+        screen = next
+        grantStatus = null
         page = Sheet(host)
         val parent = page.main
-        val wide = page.wide && i in 0..4
-        parent.text(if (i < 0) "Cài đặt bố mẹ" else groups.getOrNull(i) ?: "Kênh đã chặn", 27, -1, 8, true)
-        parent.button(if (i < 0) "‹   Trang chính" else "‹   Quay lại") { if (!back()) exit() }
+        val wide = page.wide && next.icon != 0
+        parent.text(next.title, 27, -1, 8, true)
+        parent.button(if (next == Screen.HOME) "‹   Trang chính" else "‹   Quay lại") { if (!back()) exit() }
         val layout = parent.box(9, row = wide)
         layout.gravity = android.view.Gravity.TOP
-        if (i < 0 || wide) {
+        if (next == Screen.HOME || wide) {
             val menu = if (wide) layout.box(weight = 1f) else layout
-            val descriptions = listOf("Lịch tuần, ngày lễ, nghỉ mắt", "Đồng hồ, lời nhắc, hết giờ",
-                "YouTube, Shorts, kênh và ứng dụng", "Mã mở khóa và giờ máy", "Quyền, đặt lại và thông tin")
-            for (g in groups.indices) menu.item(groups[g], if (wide) "" else descriptions[g], icons[g]) { show(g) }
+            for (tab in Screen.values()) if (tab.icon != 0) {
+                menu.item(tab.title, if (wide) "" else tab.description, tab.icon, selected = tab == next) { show(tab) }
+            }
             if (wide) layout.gap(22)
         }
         val body = if (wide) layout.box(weight = 1.8f) else layout
-        when (i) {
-            -1 -> with(body) {
+        when (next) {
+            Screen.HOME -> with(body) {
                 section("Hôm nay")
                 switch("Tạm khóa các ứng dụng", store.manual) { store.manual = it }
-                item("Cộng thêm giờ xem", "Đã cộng ${store.today().bonusMinutes} phút") { grant() }
             }
-            0 -> body.schedule()
-            1 -> body.appearance()
-            2 -> body.applications()
-            3 -> body.security()
-            4 -> body.system()
-            5 -> with(body) {
+            Screen.TIME -> body.schedule()
+            Screen.EXTRA -> body.extraTime()
+            Screen.DISPLAY -> body.appearance()
+            Screen.APPS -> body.applications()
+            Screen.SECURITY -> body.security()
+            Screen.SYSTEM -> body.system()
+            Screen.CHANNELS -> with(body) {
                 if (store.blockedChannels.isEmpty()) text("Chưa có kênh nào. Tạm dừng video trong YouTube để chọn Chặn kênh.", 16, soft, 12)
                 store.blockedChannels.sorted().forEach { name ->
                     item(name, "Bỏ chặn") { confirm("Bỏ chặn kênh?", name) { store.unblockChannel(name) } }
@@ -89,10 +100,36 @@ class Family(private val host: Activity, private val store: Store, private val e
         label: (Int) -> String, save: (Int) -> Unit) {
         item(title, label(current)) { choose(title, values.map(label), values.indexOf(current)) { save(values[it]) } }
     }
-    private fun grant() {
-        choose("Gia hạn hôm nay", listOf("+15 phút", "+30 phút", "+60 phút","Xem tự do hôm nay"), -1) {
-            store.grant(listOf(15,30,60,-1)[it])
+    fun refresh() {
+        val status = grantStatus ?: return
+        val day = store.today()
+        val message = when {
+            day.limit == 0 -> "Lịch hôm nay không giới hạn giờ xem."
+            day.free -> "Đã cho xem tự do đến hết hôm nay."
+            else -> "Còn ${duration(day.remainingMs)}  •  Đã cộng ${day.bonusMinutes} phút"
         }
+        if (status.text != message) status.text = message
+    }
+
+    private fun LinearLayout.extraTime() {
+        grantStatus = text("", 17, mint, 12, true, true)
+        refresh()
+        val amounts = if (page.compact && page.width >= 620) box(row = true) else this
+        for (option in ViewingGrant.values()) {
+            val target = if (option.minutes == null) this else amounts
+            if (target !== this && target.childCount > 0) target.gap(8)
+            target.button(option.label, if (option.minutes == null) gold else tile) {
+                val changed = store.grant(option)
+                refresh()
+                val message = when {
+                    !changed -> "Hôm nay đã không giới hạn giờ xem."
+                    option.minutes == null -> "Đã cho xem tự do hôm nay."
+                    else -> "Đã cộng ${option.minutes} phút cho hôm nay."
+                }
+                Toast.makeText(host, message, Toast.LENGTH_SHORT).show()
+            }
+        }
+        text("Chỉ áp dụng hôm nay. Giờ cấm, tạm khóa và nghỉ mắt vẫn có hiệu lực.", 15, soft, 16)
     }
     private fun LinearLayout.schedule() {
         section("Hạn mức mỗi ngày")
@@ -153,7 +190,7 @@ class Family(private val host: Activity, private val store: Store, private val e
             host.open(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
         }
         switch("Nút chặn khi tạm dừng", store.pauseShortcut) { store.pauseShortcut = it }
-        item("Kênh đã chặn", "${store.blockedChannels.size} kênh") { show(5) }
+        item("Kênh đã chặn", "${store.blockedChannels.size} kênh") { show(Screen.CHANNELS) }
         section("Dùng chung hạn mức")
         val list = apps
         if (list == null) {
@@ -162,7 +199,7 @@ class Family(private val host: Activity, private val store: Store, private val e
                 val data = runCatching { AppCatalog(host.applicationContext).load() }.getOrDefault(emptyList())
                 host.runOnUiThread {
                     apps = data
-                    if (active && screen == 2) redraw()
+                    if (active && screen == Screen.APPS) redraw()
                 }
             }
         } else {
@@ -187,9 +224,15 @@ class Family(private val host: Activity, private val store: Store, private val e
         options("Khóa bàn phím 30 giây sau", listOf(3,5), store.maxFailures, { "$it lần nhập sai" }) { store.maxFailures = it }
     }
     private fun LinearLayout.system() {
-        val day = store.today()
-        item("Đặt lại giờ xem hôm nay", "Đã xem " + duration(day.usedMs)) {
-            confirm("Đặt lại giờ xem?", "Chỉ đưa thời gian đã xem hôm nay về 0.") { store.resetToday(day.date) }
+        item("Đặt lại giờ xem hôm nay", "Đã xem " + duration(store.today().usedMs)) {
+            val day = store.today()
+            val limit = if (day.limit == 0) "không giới hạn" else minutesText(day.limit)
+            confirm("Đặt lại giờ xem hôm nay?",
+                "Xóa giờ đã xem, giờ cộng thêm và quyền xem tự do hôm nay. Hạn mức theo lịch là $limit.") {
+                val done = store.resetToday(day.date)
+                Toast.makeText(host, if (done) "Đã đặt lại giờ xem hôm nay theo lịch."
+                    else "Đã sang ngày mới. Số giờ xem được giữ nguyên.", Toast.LENGTH_SHORT).show()
+            }
         }
         item("Quyền ứng dụng", "Thông báo, pin và thông tin ứng dụng") {
             host.open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + host.packageName)))

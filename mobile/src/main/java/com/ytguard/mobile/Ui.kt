@@ -64,9 +64,11 @@ fun LinearLayout.button(label: String, fill: Int = tile, top: Int = 10, action: 
 }
 fun LinearLayout.gap(width: Int = 10) = put(Space(context), w = context.dp(width), h = 1)
 
-fun LinearLayout.item(title: String, value: String, icon: Int = 0, click: (() -> Unit)? = null) {
+fun LinearLayout.item(title: String, value: String, icon: Int = 0, selected: Boolean = false,
+                      click: (() -> Unit)? = null) {
     box(9, row = true).apply {
-        background = context.shape(tile, 16, edge)
+        isSelected = selected
+        background = if (selected) context.shape(0xff164a50.toInt(), 16, mint) else context.shape(tile, 16, edge)
         minimumHeight = context.dp(64)
         pad(15, 13)
         if (icon != 0) {

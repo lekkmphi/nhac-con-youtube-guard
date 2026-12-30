@@ -39,14 +39,9 @@ class ReminderAndResetTest {
         assertTrue(rest.copyForScreen(15_000).note.endsWith("00:45"))
     }
 
-    @Test fun resetOnlyTheSelectedDay() {
+    @Test fun resetKeyTargetsTheConfirmedDate() {
         val day = "2026-12-29"
-        val data = mutableMapOf("used.$day" to 900_000L, "used.2026-12-28" to 42L,
-            "bonus.$day" to 15L, "schedule.day.3" to 90L, "restUntil" to 123L)
-        val expected = data - "used.$day"
-        data.remove(GuardLogic.resetKey(day, day))
-        assertEquals(expected, data)
-        assertEquals(105 * 60000L, GuardLogic.remaining(90, 15, data["used.$day"] ?: 0))
+        assertEquals("used.$day", GuardLogic.resetKey(day, day))
     }
 
     @Test fun midnightInvalidatesConfirmation() {

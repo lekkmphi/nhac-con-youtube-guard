@@ -11,6 +11,30 @@ class Store(context: Context) {
     private fun option(key: String, default: Int, allowed: List<Int>) =
         p.getInt(key, default).takeIf { it in allowed } ?: default
     private fun save(key: String, v: Int) = p.edit().putInt(key, v).apply()
+    var blockShorts: Boolean
+        get() = p.getBoolean("blockShorts", false)
+        set(value) = p.edit().putBoolean("blockShorts", value).apply()
+    var blockChannels: Boolean
+        // Granting this dedicated listener opts in, unless the parent turned blocking off.
+        get() = p.getBoolean("blockChannels", MediaAccess.connected)
+        set(value) = p.edit().putBoolean("blockChannels", value).apply()
+    var holdSeconds: Int
+        get() = option("holdSeconds", 3, listOf(2, 3, 5))
+        set(value) = save("holdSeconds", value)
+    var pauseShortcut: Boolean
+        get() = p.getBoolean("pauseShortcut", true)
+        set(value) = p.edit().putBoolean("pauseShortcut", value).apply()
+    val blockedChannels: Set<String>
+        get() = p.getStringSet("blockedChannels", emptySet()).orEmpty()
+
+    fun blockChannel(name: String) {
+        val channel = ChannelRules.name(name) ?: return
+        p.edit().putStringSet("blockedChannels", blockedChannels + channel).apply()
+    }
+
+    fun unblockChannel(name: String) {
+        p.edit().putStringSet("blockedChannels", blockedChannels - name).apply()
+    }
     var warningMinutes: Int
         get() = option("warning", 5, listOf(0, 3, 5, 10))
         set(v) = save("warning", v)
@@ -61,6 +85,11 @@ class Store(context: Context) {
         const val BLOCK = 0
         const val AUTO_HOME = 1
         const val SOFT_ONLY = 2
+
+        internal fun resetKeys(confirmedDate: String, today: String): List<String>? {
+            val usage = GuardLogic.resetKey(confirmedDate, today) ?: return null
+            return listOf(usage, "bonus.$today", "free.$today")
+        }
     }
     init {
         val missing = Schedule.migrate(p.all, BuildConfig.TRIAL_MINUTES)
@@ -140,9 +169,10 @@ class Store(context: Context) {
     }
 
     fun resetToday(confirmedDate: String): Boolean {
-        // A confirmation opened yesterday must never erase the new day's counter.
-        val key = GuardLogic.resetKey(confirmedDate, date()) ?: return false
-        p.edit().remove(key).apply()
+        val keys = resetKeys(confirmedDate, date()) ?: return false
+        val edit = p.edit()
+        for (key in keys) edit.remove(key)
+        edit.apply()
         return true
     }
 
@@ -164,13 +194,13 @@ class Store(context: Context) {
         edit.apply()
     }
 
-    fun grant(minutes: Int) {
-        val d = today()
-        if (minutes < 0) p.edit().putBoolean("free.${d.date}", true).apply()
-        else {
-            val base = maxOf(d.bonusMinutes, ((d.usedMs + 59999) / 60000).toInt() - d.limit)
-            p.edit().putInt("bonus.${d.date}", base + minutes).apply()
-        }
+    internal fun grant(option: ViewingGrant): Boolean {
+        val day = today()
+        val updated = option.applyTo(day)
+        if (updated == day) return false
+        if (updated.free) p.edit().putBoolean("free.${day.date}", true).apply()
+        else save("bonus.${day.date}", updated.bonusMinutes)
+        return true
     }
 
     val failures get() = p.getInt("failures", 0)

@@ -142,9 +142,11 @@ class GuardViews(private val ctx: Context, private val store: Store) {
             layoutParams.width = minOf(layoutParams.width, ctx.dp(420))
             text("Bố mẹ chọn thời gian", 24, -1, 8, true, true)
             when (next.reason) {
-                LockReason.DAILY_LIMIT -> {
-                    listOf(15,30,60).forEach { n -> button("+$n phút", mint) { store.grant(n); unlock() } }
-                    button("Xem tự do hôm nay", gold) { store.grant(-1); unlock() }
+                LockReason.DAILY_LIMIT -> for (option in ViewingGrant.values()) {
+                    button(option.label, if (option.minutes == null) gold else mint) {
+                        store.grant(option)
+                        unlock()
+                    }
                 }
                 LockReason.MANUAL_LOCK -> button("Bỏ tạm khóa", gold) { store.manual = false; unlock() }
                 LockReason.SESSION_BREAK -> button("Kết thúc nghỉ mắt", gold) { store.resetSession(); unlock() }

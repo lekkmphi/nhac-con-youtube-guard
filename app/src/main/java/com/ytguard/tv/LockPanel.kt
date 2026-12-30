@@ -94,9 +94,9 @@ class LockPanel(private val host: LockActivity, private val store: Store, val re
                 store.resetSession()
                 host.finish()
             }
-            if (reason.reason == LockReason.DAILY_LIMIT) for (n in listOf(15, 30, 60, -1)) {
-                button(if (n < 0) "Cho xem tự do hôm nay" else "+$n phút", n == 15) {
-                    store.grant(n)
+            if (reason.reason == LockReason.DAILY_LIMIT) for (option in ViewingGrant.values()) {
+                button(option.label, option == ViewingGrant.FIFTEEN) {
+                    store.grant(option)
                     host.finish()
                 }
             }

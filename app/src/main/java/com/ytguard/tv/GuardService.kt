@@ -88,6 +88,7 @@ class GuardService : Service() {
                 poll()
             } catch (e: RuntimeException) {
                 Log.w(TAG, "Không đọc được trạng thái TV", e)
+                ShortsService.foreground(false)
                 counting = false
                 windows.hide()
             }
@@ -103,6 +104,7 @@ class GuardService : Service() {
         val step = elapsed - lastTick
         lastTick = elapsed
         if (!power.isInteractive) {
+            ShortsService.foreground(false)
             counting = false
             windows.hide()
             return
@@ -113,6 +115,7 @@ class GuardService : Service() {
         if (restart) foreground = null
         val stream = events.queryEvents(start, wall + 1)
         if (stream == null) {
+            ShortsService.foreground(false)
             counting = false
             windows.hide()
             return
@@ -136,6 +139,7 @@ class GuardService : Service() {
             Log.i(TAG, "managed=$managed usedMs=${store.today().usedMs}")
         }
         if (!managed) {
+            ShortsService.foreground(foreground == ShortsSignals.YOUTUBE)
             counting = false
             windows.hide()
             return
@@ -152,6 +156,7 @@ class GuardService : Service() {
         }
         counting = true
         blocked = reason != null
+        ShortsService.foreground(!blocked && foreground == ShortsSignals.YOUTUBE)
         if (BuildConfig.DEBUG && day.usedMs / 1000 % 10 == 0L && day.remainingMs > 0) {
             Log.i(TAG, "usedMs=${day.usedMs} remainingMs=${day.remainingMs}")
         }
@@ -164,6 +169,7 @@ class GuardService : Service() {
     }
 
     override fun onDestroy() {
+        ShortsService.foreground(false)
         handler.removeCallbacksAndMessages(null)
         windows.hide()
         super.onDestroy()

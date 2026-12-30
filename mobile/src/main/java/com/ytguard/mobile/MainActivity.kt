@@ -20,6 +20,7 @@ class MainActivity : Activity() {
     private val tick = object : Runnable {
         override fun run() {
             refresh?.invoke()
+            family?.refresh()
             handler.postDelayed(this, 1000)
         }
     }
