@@ -1,15 +1,17 @@
 # Nhắc Con • YouTube Guard
 
-[![TV v1.3.2](https://img.shields.io/badge/TV-v1.3.2-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2) [![Mobile v1.0.0](https://img.shields.io/badge/Mobile-v1.0.0-087f8c)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.0.0) ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-16805a) ![Ngoại tuyến](https://img.shields.io/badge/Ho%E1%BA%A1t%20%C4%91%E1%BB%99ng-ngo%E1%BA%A1i%20tuy%E1%BA%BFn-087f8c) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
+[![TV v1.5.3](https://img.shields.io/badge/TV-v1.5.3-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3) [![Mobile v1.1.0](https://img.shields.io/badge/Mobile-v1.1.0-087f8c)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.1.0) ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-16805a) ![Ngoại tuyến](https://img.shields.io/badge/Ho%E1%BA%A1t%20%C4%91%E1%BB%99ng-ngo%E1%BA%A1i%20tuy%E1%BA%BFn-087f8c) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
 
 Nhắc Con giúp bố mẹ đặt lịch và giới hạn thời gian xem YouTube cùng các ứng dụng khác. Cả hai bản đều dùng tiếng Việt, hoạt động ngoại tuyến và lưu lịch riêng trên từng thiết bị.
 
 | Thiết bị | Tải APK đã ký | Hướng dẫn |
 | --- | --- | --- |
-| Điện thoại và máy tính bảng Android 6.0+ | **[Mobile v1.0.0 · 153.359 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.0.0/Nhac-Con-Mobile-v1.0.0.apk)** | [Cài đặt và cấp quyền](mobile/README.md#cài-đặt) |
-| Android TV và Google TV 6.0+ | **[TV v1.3.2 · 173.070 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.2/Nhac-Con-YouTube-Guard-v1.3.2.apk)** | [Video cài trên TV](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk) |
+| Điện thoại và máy tính bảng Android 6.0+ | **[Mobile v1.1.0 · 154.997 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.0/Nhac-Con-Mobile-v1.1.0.apk)** | [Cài đặt và cấp quyền](mobile/README.md#cài-đặt) |
+| Android TV và Google TV 6.0+ | **[TV v1.5.3 · 187.635 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.5.3/Nhac-Con-YouTube-Guard-v1.5.3.apk)** | [Video cài trên TV](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk) |
 
-[Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi) · [Bản phát hành Mobile](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.0.0) · [Bản phát hành TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2)
+[Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi) · [Bản phát hành Mobile](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.1.0) · [Bản phát hành TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3)
+
+**Cập nhật từ bản cũ** — Chọn đúng APK cho thiết bị, mở tệp và chọn **Cập nhật** để giữ lịch và dữ liệu. Sau khi cài, mở Nhắc Con và kiểm tra trạng thái **Đang hoạt động**.
 
 ## Nhắc Con Mobile
 
@@ -21,18 +23,18 @@ Cài trực tiếp trên **điện thoại hoặc máy tính bảng của con**.
 
 - Đặt hạn mức từng ngày, lịch ngày lễ, giờ cấm và thời gian nghỉ mắt. Mặc định là 90 phút mỗi ngày.
 - Chọn ứng dụng dùng chung hạn mức. Bộ đếm dừng khi con về màn hình chính hoặc tắt màn hình.
-- Nhập mã bố mẹ trên máy để tạm khóa, gia hạn hoặc đặt lại thời gian đã xem.
+- Vào **Cài đặt bố mẹ → [Xin thêm giờ](mobile/README.md#xin-thêm-giờ)** để cộng thời gian ngay khi con vẫn còn giờ xem. Đặt lại theo lịch sẽ hủy cả giờ cộng thêm và quyền xem tự do hôm nay.
 
 > [!NOTE]
 > **Chặn Shorts và chặn kênh khi tạm dừng** là hai tính năng thử nghiệm của bản Mobile. Đã thử trên máy ảo Android 15 với trình phát mô phỏng. Chưa kiểm chứng với YouTube thật trên điện thoại hoặc máy tính bảng.
 
-**[Tải Nhắc Con Mobile v1.0.0](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.0.0/Nhac-Con-Mobile-v1.0.0.apk)** · [Hướng dẫn sử dụng](mobile/README.md) · [Quyền cần cấp và cách chặn kênh](mobile/README.md#shorts-và-kênh-youtube)
+**[Tải Nhắc Con Mobile v1.1.0](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.0/Nhac-Con-Mobile-v1.1.0.apk)** · [Hướng dẫn sử dụng](mobile/README.md) · [Quyền cần cấp và cách chặn kênh](mobile/README.md#shorts-và-kênh-youtube)
 
 ## Android TV và Google TV
 
-Phần dưới đây dành cho bản TV dùng remote. [Mở trang tải bản TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2).
+Phần dưới đây dành cho bản TV dùng remote. [Mở trang tải bản TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3).
 
-**[▶ Video cài đặt (1:56)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Tự cài bằng APK](#đưa-tệp-apk-lên-tv) · **[Nhờ AI cài trên TV](#nhờ-ai-cài-trên-tv)** · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
+**[▶ Video cài đặt (1:56)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Tự cài bằng APK](#đưa-tệp-apk-lên-tv) · **[Nhờ AI cài trên TV](#nhờ-ai-cài-trên-tv)** · [Mở khóa](#dùng-remote-và-mở-khóa) · [Xin thêm giờ](#xin-thêm-giờ) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Chặn Shorts](#chặn-youtube-shorts) · [Chặn kênh](#chặn-kênh-youtube) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
 
 | Thời gian còn lại | Màn hình hết giờ |
 | --- | --- |
@@ -60,7 +62,7 @@ https://github.com/user-attachments/assets/974f4a89-5e81-45d1-add7-b9c182ea6b54
 
 ### Đưa tệp APK lên TV
 
-1. Mở [trang tải bản TV v1.3.2](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2). Trong **Assets**, chọn tệp có đuôi `.apk`. Các tệp **Source code** dành cho người muốn tự biên dịch.
+1. Mở [trang tải bản TV v1.5.3](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3). Trong **Assets**, chọn tệp có đuôi `.apk`. Các tệp **Source code** dành cho người muốn tự biên dịch.
 2. Chép tệp vào **USB** rồi cắm vào TV hoặc đầu phát. Bạn cũng có thể dùng **Send Files to TV** để chuyển tệp từ điện thoại, hoặc tải bằng trình duyệt trên TV hay **Downloader**. Ghi nhớ thư mục lưu tệp.
 3. Trên TV, tìm **X-plore File Manager** của **Lonely Cat Games** trong Google Play. Cài nếu chưa có rồi chọn **Open**. Nếu thanh tên cột đang sáng xanh, nhấn **▼** để chọn dòng bên dưới.
 4. Nếu dùng USB, chọn ổ USB. Nếu đã chuyển tệp vào TV như trong video, chọn **Internal shared storage → Download**. Nhấn **OK** để mở từng thư mục. Chọn tệp `Nhac-Con-YouTube-Guard-….apk` rồi nhấn **OK**.
@@ -81,6 +83,8 @@ Mở **Nhắc Con • YouTube Guard** trong danh sách ứng dụng. Chọn từ
 | Truy cập dữ liệu sử dụng | Cần để nhận biết ứng dụng nào đang ở phía trước. |
 | Cho phép thông báo | Trên Android 13 trở lên, cho phép xem trạng thái dịch vụ theo dõi. |
 | Quản trị viên thiết bị | Tùy chọn trên máy hỗ trợ. Cho phép yêu cầu khóa màn hình khi đếm về 0 và hạn chế gỡ ứng dụng. |
+| Trợ năng cho Shorts và kênh | Tùy chọn cho [chặn Shorts](#chặn-youtube-shorts) và [chặn kênh](#chặn-kênh-youtube). |
+| Truy cập thông báo | Chỉ cần cho tính năng chặn kênh. Android yêu cầu quyền này để lấy thông tin phiên phát trên TV. |
 
 Sau khi cấp hai quyền đầu, chọn **Hoàn tất**. Kiểm tra dòng **Đang hoạt động** ở góc trên bên phải. Muốn xem lại quyền, vào **Cài đặt (Bố mẹ) → Hệ thống → Quyền hệ thống**.
 
@@ -122,8 +126,8 @@ Chạy adb devices -l. Nếu chưa kết nối, hướng dẫn tôi ghép nối 
 Nếu có nhiều thiết bị, hỏi tôi chọn đúng TV. Chỉ thao tác trên TV đó khi
 trạng thái là device và dùng adb -s với đúng mã thiết bị cho từng lệnh.
 
-Chỉ tải tệp Nhac-Con-YouTube-Guard-v1.3.2.apk cho TV tại
-https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2
+Chỉ tải tệp Nhac-Con-YouTube-Guard-v1.5.3.apk cho TV tại
+https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3
 Đối chiếu SHA-256 với mã GitHub công bố cho tệp đó. Chỉ cài khi trùng khớp.
 Dùng adb -s <mã TV> install -r "<đường dẫn APK>" để giữ dữ liệu.
 Nếu lỗi chữ ký, dừng và báo tôi.
@@ -159,6 +163,16 @@ Nếu bạn không thể chạy lệnh trên máy tính, hãy hướng dẫn tô
 
 Trong **Bảo mật**, chọn ân hạn chuyển phút **0, 10 hoặc 20 giây**. Trong khoảng này, mã của phút trước vẫn được chấp nhận. Bàn phím tạm khóa 30 giây sau 3 hoặc 5 lần sai liên tiếp, tùy thiết lập.
 
+### Xin thêm giờ
+
+Từ bản TV 1.5.3, bố mẹ có thể cộng giờ trước khi con xem hết hạn mức. Vào **Cài đặt (Bố mẹ)**, nhập mã và nhấn **▼** một lần từ **Thời gian** để chọn **Xin thêm giờ**.
+
+Nhấn **▶** hoặc **OK** để sang cột phải. Chọn **+15 phút**, **+30 phút**, **+60 phút** hoặc **Cho xem tự do hôm nay** rồi nhấn **OK**. Số phút được cộng dồn. Dòng trên các nút cho biết thời gian còn lại và số phút đã cộng. Nhấn **◀** hoặc **Back** để về cột trái.
+
+[![Menu Xin thêm giờ trong Cài đặt bố mẹ](docs/images/extra-time.jpg)](docs/images/extra-time.jpg)
+
+Gia hạn chỉ áp dụng trong hôm nay. Lịch các ngày khác, giờ cấm, tạm khóa và nghỉ mắt vẫn giữ nguyên.
+
 ## Đặt lịch và chọn ứng dụng
 
 | Lịch theo ngày | Đồng hồ, đếm ngược và lời nhắc |
@@ -172,6 +186,55 @@ Trong **Bảo mật**, chọn ân hạn chuyển phút **0, 10 hoặc 20 giây**
 5. **Ứng dụng** — Mặc định YouTube, YouTube Kids và YouTube Music dùng chung hạn mức nếu có trên máy. Nhấn **OK** để thêm hoặc bỏ từng ứng dụng. Ví dụ, xem YouTube 20 phút và một ứng dụng đã chọn khác 10 phút sẽ tính tổng 30 phút.
 
 Thời gian chỉ tăng khi màn hình bật và ứng dụng đã chọn ở phía trước, kể cả lúc duyệt hoặc tạm dừng video. Về Home hoặc mở ứng dụng ngoài danh sách sẽ dừng tính. Tổng thời gian, giờ thưởng và lựa chọn xem tự do được tính theo ngày trên TV. Khi nhiều quy tắc cùng áp dụng, thứ tự ưu tiên là tạm khóa, khung giờ cấm, hạn mức ngày, rồi nghỉ mắt.
+
+### Chặn YouTube Shorts
+
+Bố mẹ có thể chặn Shorts riêng trong ứng dụng **YouTube chính thức trên TV**. Tùy chọn này mặc định tắt và hoạt động độc lập với hạn mức xem.
+
+1. Vào **Cài đặt (Bố mẹ) → Ứng dụng**, chọn **Chặn YouTube Shorts** và nhấn **OK**.
+2. Nếu thấy **Chờ bật Trợ năng**, chọn **Trợ năng cho Shorts và kênh**. Trong cài đặt TV, bật **Nhắc Con • Chặn Shorts và kênh YouTube** và xác nhận. Trên Mi Box 4, mục này nằm ở **Tùy chọn thiết bị → Trợ năng**. Ở bản 1.4.0, tên dịch vụ là **Nhắc Con • Chặn YouTube Shorts**.
+3. Mở lại **Nhắc Con → Cài đặt (Bố mẹ) → Ứng dụng**. Kiểm tra hai dòng hiện **Bật** và **Đã kết nối**. Để cho xem Shorts trở lại, chuyển dòng đầu về **Tắt**.
+
+![Hai dòng cài đặt chặn Shorts đã bật và kết nối với Trợ năng trên Mi Box 4](docs/images/shorts.jpg)
+
+Bạn vẫn thấy mục Shorts trong YouTube. Khi nhận ra trình phát Shorts, Nhắc Con tự bấm **Quay lại** và hiện lời nhắc chọn video thường. Video có thể phát thoáng qua. Nếu YouTube thay đổi bố cục hoặc TV không báo âm thanh đang phát, ứng dụng có thể bỏ sót Shorts. Tính năng này không áp dụng cho trình duyệt, YouTube Kids hay YouTube Music.
+
+Đã thử trên Mi Box 4 chạy Android TV 9 với YouTube 8.03.302. Shorts tự thoát khi bật chặn, phát được khi tắt chặn. Video thường dài 19 giây vẫn phát khi bật chặn.
+
+### Chặn kênh YouTube
+
+Tính năng thử nghiệm từ **1.5.0** dành cho ứng dụng YouTube chính thức trên TV. Từ 1.5.1, khi cấp quyền nhận diện kênh, Nhắc Con bật chặn kênh nếu bố mẹ chưa chọn tắt. Các ảnh dưới đây dùng tên kênh minh họa trên Mi Box 4.
+
+1. **Thiết lập một lần** — Vào **Cài đặt (Bố mẹ) → Ứng dụng**. Mở **Trợ năng cho Shorts và kênh** và **Truy cập thông báo** để cho phép Nhắc Con nhận diện kênh. Kiểm tra hai dòng đều hiện **Đã kết nối** và **Chặn kênh YouTube** hiện **Bật**. Có thể để chặn Shorts ở trạng thái tắt.
+2. **Chặn khi đang xem** — Từ 1.5.1, hãy **tạm dừng video**. Trên Mi Box 4, nếu thanh điều khiển đang ẩn, nhấn **OK** để hiện thanh, chờ nút tạm dừng được chọn rồi nhấn **OK** lần nữa. Khi nhận được tên kênh, Nhắc Con hiện hai nút **Xem tiếp** và **Chặn kênh** trong 8 giây. Nhấn **▶** rồi **OK** để mở bảng xác nhận. Kiểm tra tên kênh, nhấn **▶** rồi **OK** lần nữa để chặn. Bấm **Back** để đóng bảng.
+3. **Khi phát lại** — Nhắc Con yêu cầu YouTube tạm dừng, hiện lời nhắc và tự quay lại sau 3 giây. Có thể chọn **Chọn video khác** để quay lại sớm. Chặn kênh áp dụng cả khi còn giờ xem hoặc được xem tự do hôm nay.
+4. **Bỏ chặn** — Nhập mã vào **Cài đặt (Bố mẹ) → Ứng dụng → [Danh sách kênh đã chặn](docs/images/channel-list.jpg)**. Chọn kênh, nhấn **▼** chọn **Bỏ chặn** rồi **OK**. Tắt toàn bộ tính năng vẫn giữ danh sách.
+
+Trên Mi Box 4 chạy Android TV 9 với YouTube 8.03.302, cách tạm dừng đã mở được bảng chặn. Giữ **OK** hoặc bấm **Menu** chưa mở được bảng trong lần thử trên máy này. Nên giữ tùy chọn **Hiện nút chặn khi tạm dừng** trong nhóm **Ứng dụng** ở trạng thái **Bật**.
+
+| Bố mẹ kiểm tra tên trước khi chặn | Lời nhắc khi mở lại kênh |
+| --- | --- |
+| [![Bảng chặn kênh minh họa](docs/images/channel-block.jpg)](docs/images/channel-block.jpg) | [![Lời nhắc chọn video khác](docs/images/channel-notice.jpg)](docs/images/channel-notice.jpg) |
+
+> [!IMPORTANT]
+> Nhắc Con đối chiếu tên tác giả hoặc dòng phụ do YouTube gửi cho Android. Hai kênh trùng tên có thể bị chặn cùng lúc. Kênh đổi tên hoặc thiếu thông tin có thể lọt qua. Video có thể phát thoáng qua và vẫn xuất hiện trong đề xuất. Một số remote hoặc phiên bản YouTube có thể xử lý phím giữ OK khác nhau.
+
+<details>
+<summary>Nếu TV ẩn mục Truy cập thông báo</summary>
+
+Đây là quyền rộng của Android, khác với quyền hiện thông báo. Chỉ cấp nếu bạn tin tưởng bản cài đặt. Trên TV hỗ trợ lệnh này, người quản lý TV có thể dùng ADB sau khi kiểm tra đúng thiết bị. Thay `MA_THIET_BI` bằng mã TV của bạn.
+
+```text
+adb -s "MA_THIET_BI" shell cmd notification allow_listener com.ytguard.tv/com.ytguard.tv.MediaAccess
+```
+
+Để thu hồi riêng quyền này, dùng lệnh sau. Chặn kênh sẽ dừng hoạt động.
+
+```text
+adb -s "MA_THIET_BI" shell cmd notification disallow_listener com.ytguard.tv/com.ytguard.tv.MediaAccess
+```
+
+</details>
 
 ## Lời nhắc và màn hình khóa
 
@@ -210,8 +273,9 @@ Trong **Hiển thị & Chặn → Tự tắt TV sau khi khóa**, chọn **Tắt*
 | [![Dòng đặt lại giờ xem hôm nay trong Hệ thống](docs/images/system.jpg)](docs/images/system.jpg) | [![Hộp xác nhận chọn sẵn Hủy](docs/images/reset.jpg)](docs/images/reset.jpg) |
 
 - Để chặn ngay các ứng dụng đã chọn, vào **Hệ thống → Thao tác nhanh · Tạm khóa hôm nay**. Có thể bỏ tạm khóa sau khi nhập mã hoặc chờ sang ngày mới.
-- Để bắt đầu lại hạn mức hôm nay, chọn **Hệ thống → Đặt lại giờ xem hôm nay**. Kiểm tra số phút, nhấn **▼** chọn **Đặt lại về 0** rồi **OK**. Chọn **Hủy** hoặc **Back** để giữ nguyên.
-- Thao tác này chỉ đưa tổng thời gian đã xem hôm nay về 0. Giờ thưởng, quyền xem tự do, lịch, giờ cấm, tạm khóa, nghỉ mắt và dữ liệu các ngày khác được giữ nguyên. Nếu chỉ muốn cho xem thêm ít phút, dùng nút gia hạn trên màn khóa.
+- Từ bản TV 1.5.2, chọn **Hệ thống → Đặt lại giờ xem hôm nay**. Kiểm tra hạn mức theo lịch, nhấn **▼** chọn **Đặt lại theo lịch** rồi **OK**. Chọn **Hủy** hoặc **Back** để giữ nguyên.
+- Thao tác này đưa số đã xem về 0, xóa giờ cộng thêm và hủy quyền xem tự do hôm nay. Ví dụ, nếu lịch cho 90 phút và bố mẹ đã cộng 30 phút, sau khi đặt lại con còn đủ **90 phút**. Nếu đang bật Ngày lễ, ứng dụng áp dụng hạn mức ngày lễ. Lịch không giới hạn vẫn không giới hạn.
+- Giờ cấm, tạm khóa, nghỉ mắt và dữ liệu các ngày khác được giữ nguyên.
 
 ## Xử lý sự cố và gỡ ứng dụng
 
@@ -249,12 +313,16 @@ Hai bản lưu lịch và thời gian xem trong các tệp `SharedPreferences` r
 
 Nhắc Con dùng `UsageStatsManager` để nhận biết ứng dụng đang mở. Cấu hình và tổng thời gian từng ngày được lưu trong `SharedPreferences` trên TV. Ứng dụng không yêu cầu quyền Internet, không lưu tiêu đề video, lịch sử nội dung hay mã đã nhập.
 
+Dịch vụ Trợ năng giới hạn sự kiện giao diện ở YouTube trên TV (`com.google.android.youtube.tv`). Tính năng chặn Shorts kiểm tra bố cục trình phát và trạng thái phát âm thanh. Dịch vụ không chụp ảnh màn hình hoặc ghi âm.
+
+Khi chặn kênh, Nhắc Con dùng quyền Truy cập thông báo để tìm phiên phát YouTube. Ứng dụng không xử lý nội dung thông báo. Nhắc Con yêu cầu nhận phím tắt khi YouTube ở phía trước, không ghi lại phím bấm và chỉ lưu tên những kênh được chọn chặn trên TV.
+
 Mã nguồn được phát hành theo [giấy phép MIT](LICENSE). Hãy giữ thông báo bản quyền và điều khoản giấy phép khi phân phối lại. Đây là dự án độc lập của Lê Kim Phi, không liên kết với Google hay YouTube.
 
-**Xác minh APK v1.3.2** — Tệp `Nhac-Con-YouTube-Guard-v1.3.2.apk` trên [GitHub Releases v1.3.2](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.3.2) đã được đối chiếu với APK đã ký. Mã SHA-256 của hai tệp trùng khớp.
+**Xác minh APK v1.5.3** — Tệp `Nhac-Con-YouTube-Guard-v1.5.3.apk` trên [GitHub Releases v1.5.3](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3) đã được đối chiếu với APK đã ký. Mã SHA-256 của hai tệp trùng khớp.
 
 ```text
-ab47ab0019ed79e52ff4817103c61afbf45c1afd89e4a64290f24b705424ba21
+80dd7ea640767f1325039b9ecb65ef20a3052c78a8e689c47bf268a632525c38
 ```
 
 Nếu tải phiên bản khác, hãy đối chiếu với mã của chính phiên bản đó trên GitHub Releases.

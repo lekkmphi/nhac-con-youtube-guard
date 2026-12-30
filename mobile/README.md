@@ -1,8 +1,8 @@
 # Nhắc Con Mobile
 
-**[Tải APK Mobile v1.0.0 đã ký · 153.359 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.0.0/Nhac-Con-Mobile-v1.0.0.apk)** · [GitHub Releases](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.0.0) · [Bản Android TV](../README.md#android-tv-và-google-tv)
+**[Tải APK Mobile v1.1.0 đã ký · 154.997 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.0/Nhac-Con-Mobile-v1.1.0.apk)** · [GitHub Releases](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.1.0) · [Bản Android TV](../README.md#android-tv-và-google-tv)
 
-Ứng dụng cảm ứng cho **điện thoại và máy tính bảng Android 6.0 trở lên**. Dùng riêng trên từng máy, không cần đăng nhập, không điều khiển TV và không đồng bộ qua mạng. Bản 1.0.0 dùng mã gói `com.ytguard.mobile`. Dữ liệu của bản TV vẫn ở trên TV.
+Ứng dụng cảm ứng cho **điện thoại và máy tính bảng Android 6.0 trở lên**. Dùng riêng trên từng máy, không cần đăng nhập, không điều khiển TV và không đồng bộ qua mạng. Bản 1.1.0 dùng mã gói `com.ytguard.mobile`. Dữ liệu của bản TV vẫn ở trên TV.
 
 | Điện thoại | Máy tính bảng |
 | --- | --- |
@@ -12,7 +12,9 @@
 
 ## Cài đặt
 
-1. [Tải Nhac-Con-Mobile-v1.0.0.apk](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.0.0/Nhac-Con-Mobile-v1.0.0.apk) rồi mở tệp trên máy của con. Nếu Android hỏi, chỉ cho phép cài từ ứng dụng đang mở tệp. Tắt lại quyền cài từ nguồn ngoài sau khi cài xong.
+Nếu máy đã có bản Mobile 1.0.0 từ GitHub, mở APK mới và chọn **Cập nhật** để giữ lịch và thời gian đã xem. Mở Nhắc Con sau khi cập nhật để kiểm tra trạng thái dịch vụ.
+
+1. [Tải Nhac-Con-Mobile-v1.1.0.apk](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.0/Nhac-Con-Mobile-v1.1.0.apk) rồi mở tệp trên máy của con. Nếu Android hỏi, chỉ cho phép cài từ ứng dụng đang mở tệp. Tắt lại quyền cài từ nguồn ngoài sau khi cài xong.
 2. Mở **Nhắc Con**, lần lượt chọn **Hiện trên ứng dụng khác** và **Truy cập dữ liệu sử dụng**. Tìm Nhắc Con trong từng danh sách và bật. Hai quyền này dùng để hiện màn hình nghỉ và tính thời gian ứng dụng ở phía trước.
 3. Trên Android 13 trở lên có thể cho phép thông báo trạng thái. Mục này cũng có trong cài đặt ứng dụng của Android. Trở lại Nhắc Con và kiểm tra dòng **Đang hoạt động**.
 4. Chọn **Cài đặt bố mẹ**. Mã ban đầu gồm giờ và phút trên máy theo dạng 24 giờ, ví dụ 08 giờ 05 phút nhập `0805` rồi nhấn **OK**.
@@ -25,7 +27,19 @@
 - **Thời gian** mặc định 90 phút mỗi ngày. Chọn lịch riêng từng ngày từ 15 phút đến 6 giờ hoặc không giới hạn. Có lịch ngày lễ, nghỉ mắt, giờ đi ngủ, nghỉ trưa và giờ học tối.
 - **Ứng dụng** mặc định tính chung YouTube, YouTube Kids và YouTube Music nếu có cài. Có thể thêm ứng dụng khác trong danh sách. Khi một ứng dụng được chọn ở phía trước, thời gian duyệt và tạm dừng cũng được tính. Về Home hoặc tắt màn hình để dừng tính.
 - **Hiển thị và chặn** cho phép đổi vị trí đồng hồ, lời nhắc và hành vi hết giờ. Màn hình nghỉ che ứng dụng được quản lý. Máy vẫn dùng được cho việc khác. Bản di động không tắt nguồn hoặc yêu cầu quyền quản trị viên thiết bị.
-- **Cài đặt bố mẹ** cho phép tạm khóa, cộng 15, 30, 60 phút hoặc xem tự do hôm nay. Vào **Hệ thống** để đặt lại số đã xem hôm nay. Cộng giờ không tự bỏ khung giờ cấm.
+- **Cài đặt bố mẹ → Hôm nay** cho phép tạm khóa các ứng dụng đã chọn.
+
+## Xin thêm giờ
+
+Mở **Cài đặt bố mẹ**, nhập mã và chọn **Xin thêm giờ** ngay dưới **Thời gian**. Bố mẹ có thể gia hạn trước khi con xem hết giờ. Chạm **+15 phút**, **+30 phút**, **+60 phút** hoặc **Cho xem tự do hôm nay**. Mỗi lần chạm cộng thêm số phút đã chọn. Màn hình hiển thị thời gian còn lại và số phút đã cộng.
+
+| Điện thoại | Máy tính bảng |
+| --- | --- |
+| <img src="images/extra-time.jpg" alt="Cộng thêm 30 phút trên điện thoại" width="190"> | <img src="images/extra-time-tablet.jpg" alt="Xin thêm giờ trên máy tính bảng" width="510"> |
+
+Gia hạn chỉ có hiệu lực đến hết hôm nay. Giờ cấm, tạm khóa và nghỉ mắt vẫn áp dụng.
+
+**Đặt lại theo lịch** — Vào **Hệ thống → Đặt lại giờ xem hôm nay**, kiểm tra hạn mức và chọn **Xác nhận**. Số đã xem về 0, giờ cộng thêm và quyền xem tự do hôm nay được xóa. Ví dụ, lịch 90 phút cộng 30 phút sẽ trở về 90 phút. Nếu đang dùng lịch ngày lễ, máy áp dụng hạn mức ngày lễ. Chọn **Hủy** để giữ nguyên.
 
 ## Shorts và kênh YouTube
 
@@ -43,7 +57,7 @@ Nếu Android hạn chế cấp quyền cho APK ngoài cửa hàng, chỉ tiếp
 
 ## Kiểm thử và biên dịch
 
-Đã chạy trên máy ảo Android 15 với kích thước điện thoại và máy tính bảng theo cả hai hướng. Đã thử bộ đếm, Home, khóa, mã bố mẹ và mở khóa. Chặn kênh và Shorts được thử bằng trình phát mẫu có tên kênh và mã giao diện mô phỏng. Chưa xác nhận trên YouTube thật hoặc phần cứng di động.
+Đã thử cài đè APK đã ký từ 1.0.0 lên 1.1.0 trên máy ảo Android 15. Đã thử gia hạn, hủy và xác nhận đặt lại trên bản thử. Đã chạy trên máy ảo Android 15 với kích thước điện thoại và máy tính bảng theo cả hai hướng. Đã thử bộ đếm, Home, khóa, mã bố mẹ và mở khóa. Chặn kênh và Shorts được thử bằng trình phát mẫu có tên kênh và mã giao diện mô phỏng. Chưa xác nhận trên YouTube thật hoặc phần cứng di động.
 
 Chạy từ thư mục gốc của dự án với JDK 17 và Android SDK 35.
 
@@ -51,16 +65,16 @@ Chạy từ thư mục gốc của dự án với JDK 17 và Android SDK 35.
 ./gradlew :mobile:testDebugUnitTest :mobile:lintDebug :mobile:assembleDebug :mobile:assembleRelease
 ```
 
-Khi biên dịch, mô-đun `mobile` dùng chung quy tắc lịch, tính giờ, xác thực mã và hình minh họa với bản TV. Phần nhận diện kênh nằm trong mô-đun Mobile. Bản thử có đuôi gói `.debug`. APK phát hành nằm trong `mobile/build/outputs/apk/release/`. Khi tự biên dịch cần ký bằng khóa của mình.
+Khi biên dịch, mô-đun `mobile` dùng chung quy tắc lịch, tính giờ, gia hạn, đặt lại, xác thực mã và hình minh họa với bản TV. Phần nhận diện kênh nằm trong mô-đun Mobile. Bản thử có đuôi gói `.debug`. APK phát hành nằm trong `mobile/build/outputs/apk/release/`. Khi tự biên dịch cần ký bằng khóa của mình.
 
 ## Kiểm tra tệp tải về
 
-SHA-256 của `Nhac-Con-Mobile-v1.0.0.apk` đã ký
+SHA-256 của `Nhac-Con-Mobile-v1.1.0.apk` đã ký
 
 ```text
-2bc13a2a30f455b4f20713eb13111fa2c35327a49f5a53538781223a38647230
+8f5c746e117c3db9f18e1bf99e92979f409b82f8978594999b9c33ada7abed20
 ```
 
-Chỉ dùng mã này cho bản Mobile v1.0.0. Nếu kết quả khác, hãy tải lại từ trang phát hành trước khi cài.
+Chỉ dùng mã này cho bản Mobile v1.1.0. Nếu kết quả khác, hãy tải lại từ trang phát hành trước khi cài.
 
 Tác giả Lê Kim Phi (@lekkmphi) · [Giấy phép MIT](../LICENSE).
