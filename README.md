@@ -6,7 +6,7 @@
 
 **[Tải APK mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest)** · [Tải trực tiếp v1.3.2 đã ký (173.070 byte)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.3.2/Nhac-Con-YouTube-Guard-v1.3.2.apk) · [Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi)
 
-**[▶ Video cài đặt (1:42)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Cài đặt](#cài-đặt-và-cập-nhật) · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
+**[▶ Video cài đặt (1:56)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Cài đặt](#cài-đặt-và-cập-nhật) · [Mở khóa](#dùng-remote-và-mở-khóa) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
 
 | Thời gian còn lại | Màn hình hết giờ |
 | --- | --- |
@@ -26,23 +26,28 @@
 
 ### Video hướng dẫn cài đặt bằng tệp APK
 
-Video có lời đọc và phụ đề tiếng Việt, hướng dẫn từ lúc tải tệp APK, chép vào USB đến khi Nhắc Con báo **Đang hoạt động**. Nếu tệp đã có trên TV, hãy tua đến **00:24**.
+Video dùng ảnh chụp trực tiếp trên **Xiaomi Mi Box 4 chạy Android TV 9**. Khung vàng đánh dấu mục cần chọn bằng remote. Máy trong video đã có tệp APK ở **Download**, đã cài Nhắc Con và đã cấp hai quyền. Khi cài lần đầu, bạn có thể thấy câu hỏi khác và cần tự bật hai quyền này.
 
-https://github.com/user-attachments/assets/0ec3d9f9-51de-4bbd-8f6c-6b84f88aaeb2
+https://github.com/user-attachments/assets/974f4a89-5e81-45d1-add7-b9c182ea6b54
 
-**00:38** Cài ứng dụng · **00:54** Cấp quyền · **01:08** Khi TV ẩn mục cấp quyền · **01:23** Kiểm tra sau khi cài
+**00:17** Mở tệp bằng X-plore · **00:44** Nếu TV chặn cài đặt · **01:03** Cài và mở · **01:20** Cấp hai quyền · **01:44** Kiểm tra
 
 ### Đưa tệp APK lên TV
 
 1. Mở [trang tải bản mới nhất](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/latest). Trong **Assets**, chọn tệp có đuôi `.apk`. Các tệp **Source code** dành cho người muốn tự biên dịch.
-2. Dùng trình duyệt trên TV hoặc **Downloader** để tải APK từ GitHub. Bạn cũng có thể chép APK vào **USB** hoặc dùng **Send Files to TV** để chuyển tệp từ điện thoại sang TV. Mở APK bằng trình quản lý tệp trên TV.
-3. Nếu Android yêu cầu, mở **Cài đặt → Ứng dụng → Quyền truy cập đặc biệt → Cài ứng dụng không rõ nguồn gốc**. Chỉ cấp quyền cho ứng dụng đang mở APK. Trên một số TV, mục này nằm trong **Bảo mật và hạn chế**.
-4. Quay lại tệp APK, chọn **Cài đặt** và **Mở**. Tắt lại quyền cài từ nguồn ngoài sau khi hoàn tất.
-5. Khi cập nhật, mở APK mới và chọn **Cập nhật** để giữ lịch cùng thời gian đã xem. Nếu Android báo xung đột chữ ký, kiểm tra nguồn APK trước khi tiếp tục. Gỡ bản cũ sẽ làm mất dữ liệu cục bộ.
+2. Chép tệp vào **USB** rồi cắm vào TV hoặc đầu phát. Bạn cũng có thể dùng **Send Files to TV** để chuyển tệp từ điện thoại, hoặc tải bằng trình duyệt trên TV hay **Downloader**. Ghi nhớ thư mục lưu tệp.
+3. Trên TV, tìm **X-plore File Manager** của **Lonely Cat Games** trong Google Play. Cài nếu chưa có rồi chọn **Open**. Nếu thanh tên cột đang sáng xanh, nhấn **▼** để chọn dòng bên dưới.
+4. Nếu dùng USB, chọn ổ USB. Nếu đã chuyển tệp vào TV như trong video, chọn **Internal shared storage → Download**. Nhấn **OK** để mở từng thư mục. Chọn tệp `Nhac-Con-YouTube-Guard-….apk` rồi nhấn **OK**.
+5. **Chỉ khi TV chặn cài đặt**, vào **Settings → Device Preferences → Security & restrictions → Unknown sources** trên Mi Box 4. Chỉ bật cho **X-plore** nếu đó là ứng dụng bạn dùng để mở tệp. Trên TV khác, tìm **Cài đặt → Ứng dụng → Quyền truy cập đặc biệt → Cài ứng dụng không rõ nguồn gốc**. Quay lại và mở lại tệp nếu cần.
+6. Kiểm tra đúng tên **Nhắc Con • YouTube Guard**. Trên Mi Box, nhấn **▼** rồi **▶** để chuyển từ **CANCEL** sang **INSTALL**, nhấn **OK**. Khi thấy **App installed**, chọn **OPEN**. Nếu vừa cấp quyền cài từ nguồn ngoài ở bước 5, hãy tắt lại quyền đó sau khi cài.
+
+Khi cài đè, nút xác nhận có thể ghi **INSTALL** hoặc **Cập nhật**. Cài đè bản cùng chữ ký sẽ giữ lịch và thời gian đã xem. Nếu TV báo xung đột chữ ký, hãy kiểm tra nguồn APK và ghi lại lịch trước khi gỡ bản cũ.
 
 ### Cấp quyền lần đầu
 
 Mở **Nhắc Con • YouTube Guard** trong danh sách ứng dụng. Chọn từng dòng bằng **OK**, bật quyền cho Nhắc Con rồi nhấn **Back** để quay lại.
+
+**Trên Mi Box 4**, nếu bấm **OK** mà TV không mở trang cấp quyền, vào **Settings → Apps**, cuộn xuống chọn **Special app access**. Chọn **Display over other apps**, tìm **Nhắc Con • YouTube Guard** và bật nếu đang tắt. Nhấn **Back** một lần, chọn **Usage access** và làm tương tự. Nếu công tắc đã xanh và có chữ **Allowed**, hãy giữ nguyên. Mở lại Nhắc Con để kiểm tra hai dấu tích.
 
 | Quyền | Công dụng |
 | --- | --- |
