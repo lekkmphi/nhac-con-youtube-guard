@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Nhắc Con • YouTube Guard</string>
+    <string name="open_settings">Cài đặt</string>
+    <string name="open_unlock">Mở khóa</string>
     <string name="shorts_service">Nhắc Con • Chặn Shorts và kênh YouTube</string>
     <string name="shorts_description">Nhận diện Shorts, nhận phím tắt chặn kênh trong YouTube và tự quay lại khi cần. Không lưu phím bấm hay lịch sử xem.</string>
     <string name="media_access">Nhắc Con • Nhận diện kênh YouTube</string>

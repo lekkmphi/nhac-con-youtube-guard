@@ -36,6 +36,8 @@ internal class ChannelPlayer(context: Context) {
     private val sessions = context.getSystemService(MediaSessionManager::class.java)
     private val listener = ComponentName(context, MediaAccess::class.java)
     class Playback(val name: String, val playing: Boolean, private val controller: MediaController) {
+        fun sameSession(other: MediaController) = controller.sessionToken == other.sessionToken
+
         fun resume() {
             runCatching { controller.transportControls.play() }
         }
@@ -52,10 +54,7 @@ internal class ChannelPlayer(context: Context) {
         }
     }
 
-    fun current(allowPaused: Boolean = false): Playback? = runCatching {
-        val all = sessions.getActiveSessions(listener)
-        val controller = all
-            .singleOrNull { it.packageName == ShortsSignals.YOUTUBE } ?: return null
+    private fun read(controller: MediaController, allowPaused: Boolean): Playback? {
         val state = controller.playbackState?.state
         val playing = state == PlaybackState.STATE_PLAYING
         if (!playing && !(allowPaused && state == PlaybackState.STATE_PAUSED)) return null
@@ -65,6 +64,24 @@ internal class ChannelPlayer(context: Context) {
             data.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE),
             data.getLong("android.media.metadata.ADVERTISEMENT") != 0L
         ) ?: return null
-        Playback(name, playing, controller)
+        return Playback(name, playing, controller)
+    }
+
+    fun current(allowPaused: Boolean = false): Playback? = runCatching {
+        val all = sessions.getActiveSessions(listener)
+        val controller = all
+            .singleOrNull { it.packageName == ShortsSignals.YOUTUBE } ?: return null
+        read(controller, allowPaused)
     }.onFailure { if (BuildConfig.DEBUG) android.util.Log.w(TAG,"Media access ${it.javaClass.simpleName}") }.getOrNull()
+
+    fun exitState(original: Playback): ChannelExit.Player = runCatching {
+        val youtube = sessions.getActiveSessions(listener).filter { it.packageName == ShortsSignals.YOUTUBE }
+        if (youtube.isEmpty()) return ChannelExit.Player.CLOSED
+        val current = youtube.singleOrNull() ?: return ChannelExit.Player.UNKNOWN
+        if (!original.sameSession(current)) return ChannelExit.Player.CHANGED
+        val state = current.playbackState?.state
+        if (state == PlaybackState.STATE_STOPPED || state == PlaybackState.STATE_NONE) return ChannelExit.Player.CLOSED
+        val video = read(current, true) ?: return ChannelExit.Player.UNKNOWN
+        if (original.name == video.name) ChannelExit.Player.SAME else ChannelExit.Player.CHANGED
+    }.getOrDefault(ChannelExit.Player.UNKNOWN)
 }

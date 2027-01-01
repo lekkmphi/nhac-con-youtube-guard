@@ -1,0 +1,7 @@
+<resources>
+    <string name="link_restart">Mở lại Nhắc Con để khởi động dịch vụ.</string>
+    <string name="link_name">Tên thiết bị   ·   %1$s</string>
+    <plurals name="link_timer">
+        <item quantity="other">Còn %1$d giây</item>
+    </plurals>
+</resources>

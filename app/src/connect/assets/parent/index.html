@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081c2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nhắc Con">
+<title>Nhắc Con • Dành cho bố mẹ</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/parent.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="#72edcd" stroke-width="3" fill="none"/><path fill="#ffdb82" d="M12 8.5 24 16 12 23.5Z"/></svg>Nhắc Con</div>
+  <span id="network" role="status">Đang kết nối…</span>
+</header>
+<nav hidden id="tabs" aria-label="Quản lý TV">
+  <button data-page="home" aria-pressed="true">Hôm nay</button>
+  <button data-page="time" aria-pressed="false">Thời gian</button>
+  <button data-page="apps" aria-pressed="false">Ứng dụng</button>
+  <button data-page="channels" aria-pressed="false" aria-label="Kênh YouTube">Kênh</button>
+</nav>
+<section id="welcome">
+  <div class="illustration"><img src="/officer.webp" alt=""></div>
+  <div id="pair" hidden>
+    <p class="eyebrow">Dành cho bố mẹ</p>
+    <h1>Liên kết với TV</h1>
+    <p>Trên TV, mở <b>Liên kết điện thoại</b> và chọn <b>Thêm điện thoại mới</b>.</p>
+    <form id="entry">
+      <label for="code">Mã 6 số trên TV</label>
+      <input type="text" id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="· · · · · ·" autocomplete="off" required>
+      <button class="gold" type="submit">Liên kết điện thoại</button>
+    </form>
+    <p class="fine">Chỉ nhập mã khi đã kiểm tra chứng chỉ của TV và đang dùng mạng gia đình.</p>
+  </div>
+  <div id="waiting" hidden><p class="eyebrow">Số đối chiếu</p><h1 id="check"></h1>
+    <p>Kiểm tra số này trên TV. Nếu trùng khớp, chọn <b>Cho phép</b> bằng remote.</p></div>
+</section>
+<section id="panel" hidden>
+  <div class="summary">
+    <p class="eyebrow" id="today">Hôm nay</p>
+    <h1 id="name"></h1>
+    <p id="activity"></p>
+    <div class="time">
+      <div><span>Thời gian còn lại</span><strong id="remaining"></strong></div>
+      <img src="/officer.webp" alt="">
+    </div>
+    <progress id="bar" max="100" value="100" aria-label="Phần trăm thời gian còn lại"></progress>
+    <dl>
+      <div><dt>Hạn mức</dt><dd id="limit"></dd></div>
+      <div><dt>Đã xem</dt><dd id="used"></dd></div>
+      <div><dt>Đã cộng</dt><dd id="extra"></dd></div>
+    </dl>
+    <p id="rule" hidden></p>
+  </div>
+  <div id="controls">
+    <h2>Xin thêm giờ</h2>
+    <div class="amounts">
+      <button data-action="15">+15 phút</button>
+      <button data-action="30">+30 phút</button>
+      <button data-action="60">+60 phút</button>
+    </div>
+    <button data-action="free">Cho xem tự do hôm nay</button>
+    <p class="fine">Giờ cấm và nghỉ mắt vẫn áp dụng.</p>
+    <button class="gold" id="lock" data-action="lock">Tạm khóa ngay</button>
+    <button class="plain" data-action="reset">Đặt lại giờ xem theo lịch</button>
+    <button class="quiet" data-action="forget">Ngắt liên kết điện thoại này</button>
+  </div>
+</section>
+<section id="editor" hidden>
+  <p class="eyebrow" id="target"></p>
+  <h1 id="sectionTitle"></h1>
+  <p id="explain"></p>
+  <div id="fields"></div>
+  <div id="savebar">
+    <button id="reload" class="plain">Tải lại</button>
+    <button id="save" class="gold" disabled>Lưu trên TV</button>
+  </div>
+</section>
+<section id="channelPage" hidden>
+  <p class="eyebrow" id="channelTV"></p>
+  <h1>Kênh YouTube</h1>
+  <p class="fine" id="channelStatus"></p>
+  <div class="channelColumns">
+    <div>
+      <form id="searchChannel">
+        <label for="reference">Link kênh hoặc tên người dùng</label>
+        <input id="reference" placeholder="youtube.com/@tenkenh hoặc @tenkenh" maxlength="1024" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" required>
+        <p class="fine">TV chỉ gửi địa chỉ kênh đến YouTube khi bạn bấm Tra cứu.</p>
+        <div class="amounts">
+          <button type="submit" class="gold" id="lookup">Tra cứu</button>
+          <button type="button" class="plain" id="manual">Nhập tên kênh</button>
+        </div>
+      </form>
+      <form id="channelResult" hidden>
+        <p id="lookupNote" role="status"></p>
+        <label for="channelName">Tên hiển thị trên TV</label>
+        <input id="channelName" placeholder="Nhập chính xác tên kênh" maxlength="256" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <p class="fine">Kiểm tra cả dấu và chữ hoa. Hai kênh trùng tên sẽ cùng bị chặn.</p>
+        <button class="gold" id="block" type="submit">Chặn kênh</button>
+      </form>
+    </div>
+    <section>
+      <div class="channelHeading">
+        <h2 id="channelCount">Đã chặn</h2>
+        <button class="quiet" id="refreshChannels">Tải lại</button>
+      </div>
+      <div id="channelList"></div>
+    </section>
+  </div>
+</section>
+<p id="message" role="status" hidden></p>
+<button class="plain" id="retry" hidden>Kết nối lại</button>
+</main>
+<dialog id="ask">
+  <h2 id="question"></h2><p id="details"></p>
+  <div class="amounts"><button id="cancel" autofocus>Hủy</button><button class="gold" id="confirm">Xác nhận</button></div>
+</dialog>
+</body>
+</html>

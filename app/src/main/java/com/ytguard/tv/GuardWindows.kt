@@ -94,11 +94,11 @@ class GuardWindows(private val c: Context, private val store: Store) {
         clearWarning()
     }
 
-    fun lock() {
+    fun lock(pkg: String) {
         hide()
         if (LockActivity.visible || SystemClock.elapsedRealtime() < retryAfter) return
         retryAfter = SystemClock.elapsedRealtime() + 900
-        c.startActivity(Intent(c, LockActivity::class.java).addFlags(
+        c.startActivity(Intent(c, LockActivity::class.java).putExtra("managedApp", pkg).addFlags(
             Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
     }
 }

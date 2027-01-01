@@ -90,8 +90,8 @@ fun LockState.copyForScreen(now: Long, officerNote: String? = null): LockCopy {
                 "Tuýt còi! Đang giờ cấm xem!",
                 "Đang trong khung giờ cấm: $label (${Schedule.time(w.start)}–${Schedule.time(w.end)}). Con ngoan ngoãn tắt TV nhé!")
         }
-        LockReason.MANUAL_LOCK -> LockCopy("Đã khóa • Bố mẹ tạm khóa", prefix + "TẠM KHÓA",
-            "Tuýt còi! Tạm nghỉ xem nhé!", "Bố mẹ đã tạm khóa YouTube hôm nay. Con cùng cả nhà nghỉ ngơi nhé!")
+        LockReason.MANUAL_LOCK -> LockCopy("Tạm nghỉ", prefix + "TẠM NGHỈ",
+            "Tuýt còi! Tạm nghỉ xem nhé!", "Con cùng cả nhà nghỉ ngơi nhé!")
         LockReason.SESSION_BREAK -> LockCopy("Tạm nghỉ • Mắt cần nghỉ", prefix + "NGHỈ MẮT",
             "Tuýt còi! Cho mắt nghỉ chút nhé!",
             "Con nhìn ra xa và thư giãn đôi mắt nhé!\nThời gian nghỉ còn lại: " + duration((breakUntil - now).coerceAtLeast(0)))

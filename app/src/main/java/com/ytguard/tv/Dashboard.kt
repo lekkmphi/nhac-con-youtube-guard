@@ -16,15 +16,17 @@ class Dashboard(ctx: Context, private val store: Store, private val started: Boo
     private val bar: LinearLayout.LayoutParams
     private val fill: View
     private var previous: DayUsage? = null
+    private var paused = false
     private val tip = if (store.messageIndex == Reminders.RANDOM)
         store.nextReminder(ReminderPlace.DASHBOARD) else null
     private val refresh = object : Runnable {
         override fun run() {
             val now = Calendar.getInstance()
             val d = store.today(now)
-            if (d != previous) {
-                val active = started && !store.manual
-                val status = if (active) "Đang hoạt động • Theo dõi YouTube" else "Tạm dừng • Theo dõi YouTube"
+            if (d != previous || paused != store.manual) {
+                paused = store.manual
+                val active = started && !paused
+                val status = if (active) "Đang hoạt động" else "Tạm dừng"
                 page.status.text = if (d.holiday) page.ctx.getString(R.string.holiday_status, status) else status
                 page.status.symbol(R.drawable.status_green, 10, if (active) 0xff54dc91.toInt() else GOLD)
                 val text = d.copyForScreen(tip = tip)
@@ -68,8 +70,9 @@ class Dashboard(ctx: Context, private val store: Store, private val started: Boo
         line = requireNotNull(first)
         watched = requireNotNull(second)
         note = col.officerNote("")
-        col.button("Về màn hình chính", true, 41, home).actionIcon(R.drawable.ic_home)
-        col.button("Cài đặt (Bố mẹ)", height = 41, click = settings).actionIcon(R.drawable.ic_parent)
+        val homeButton = col.button("Về màn hình chính", true, 46, home)
+        homeButton.actionIcon(R.drawable.ic_home)
+        page.cornerAction(homeButton, R.drawable.ic_settings, R.string.open_settings, settings)
         col.footer()
         page.art()
         page.root.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {

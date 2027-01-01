@@ -2,6 +2,8 @@ package com.ytguard.tv
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.content.Intent
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -26,7 +28,8 @@ internal class ChannelGuard(
     private var heldName: String? = null
     private var menuDown = false
     private var ignorePauseUntil = 0L
-    val showing get() = panel.visible
+    private var exit: ChannelExit? = null
+    val showing get() = panel.visible || exit != null
 
     private fun ready() = store.blockChannels &&
         power.isInteractive && !LockActivity.visible
@@ -46,6 +49,7 @@ internal class ChannelGuard(
 
     fun clear() {
         active = false
+        exit = null
         handler.removeCallbacksAndMessages(null)
         panel.hide()
         hold.cancel()
@@ -63,6 +67,10 @@ internal class ChannelGuard(
     // Pass both halves of OK through, so short presses still operate YouTube.
     fun key(event: KeyEvent): Boolean {
         if (!active || !ready() || panel.visible) return false
+        if (exit != null) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.keyCode != KeyEvent.KEYCODE_BACK) exit = null
+            return false
+        }
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
             ignorePauseUntil = SystemClock.elapsedRealtime() + 1600L
             return false
@@ -168,33 +176,63 @@ internal class ChannelGuard(
                 panel.hide()
                 pauseShortcut.reset()
                 gate.reset()
-            } else if (store.pauseShortcut || store.blockedChannels.isNotEmpty()) inspect()
+            } else if (exit == null && (store.pauseShortcut || store.blockedChannels.isNotEmpty())) inspect()
             handler.postDelayed(this, 350L)
         }
     }
 
     private fun stop(name: String) {
-        if (!active || !ready() || !inYouTube() || panel.visible || name !in store.blockedChannels) return
+        if (!active || !ready() || !inYouTube() || showing || name !in store.blockedChannels) return
         val current = player.current(true) ?: return
         if (!ChannelRules.matches(name, current.name)) return
         pauseShortcut.reset()
         current.pause()
         // Retry only on the same YouTube channel, never pause another app or mute the TV.
         handler.postDelayed({
-            if (active && ready() && panel.visible) {
+            if (active && ready() && panel.visible && name in store.blockedChannels) {
                 player.current()?.takeIf { it.name == name }?.sendPauseKey()
             }
         }, 450L)
         Log.i(TAG, "Blocked YouTube channel")
-        fun leave() {
-            handler.postDelayed({
-                if (active && ready() && !panel.visible && inYouTube() &&
-                    ChannelRules.matches(name, player.current(true)?.name)) {
-                    service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
-                }
-            }, 150L)
-        }
+        fun leave() = leaveBlockedPlayer(current)
         runCatching { panel.show(name, confirm = null, leave = ::leave) }
-            .onFailure { notice("Bố mẹ đã chặn kênh này."); leave() }
+            .onFailure { notice("Con hãy chọn một video khác nhé!"); leave() }
+    }
+
+    private fun leaveBlockedPlayer(original: ChannelPlayer.Playback) {
+        if (exit != null) return
+        val attempt = ChannelExit(SystemClock.elapsedRealtime())
+        exit = attempt
+        pauseShortcut.reset()
+        gate.reset()
+        handler.postDelayed(object : Runnable {
+            override fun run() {
+                if (exit !== attempt) return
+                if (!active || !ready() || panel.visible || !MediaAccess.connected ||
+                    original.name !in store.blockedChannels) {
+                    exit = null
+                    return
+                }
+                val state = if (inYouTube()) player.exitState(original) else ChannelExit.Player.UNKNOWN
+                val step = attempt.next(SystemClock.elapsedRealtime(), state)
+                if (BuildConfig.DEBUG) Log.d(TAG, "Channel exit: $state -> $step")
+                when (step) {
+                    ChannelExit.Step.DONE -> exit = null
+                    ChannelExit.Step.WAIT -> handler.postDelayed(this, 200L)
+                    ChannelExit.Step.BACK -> {
+                        if (inYouTube()) service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+                        handler.postDelayed(this, 620L)
+                    }
+                    ChannelExit.Step.HOME -> {
+                        // Keep the navigation inside the TV app, even if a browser is installed.
+                        if (inYouTube()) runCatching {
+                            service.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/"))
+                                .setPackage(ShortsSignals.YOUTUBE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }.onFailure { Log.w(TAG, "Không mở được trang chủ YouTube") }
+                        handler.postDelayed(this, 650L)
+                    }
+                }
+            }
+        }, 180L)
     }
 }

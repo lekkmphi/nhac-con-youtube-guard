@@ -47,25 +47,26 @@ class LockPanel(private val host: LockActivity, private val store: Store, val re
             setTextColor(0xffff9b79.toInt())
             symbol(R.drawable.status_orange, 11, 0xffff926b.toInt())
         }
-        page.column(1.08f).apply {
+        val home = page.column(1.08f).run {
             pill(text.pill, true)
             label(text.title, if (reason.reason == LockReason.SESSION_BREAK) 27 else 30,
                 0xffffe8b0.toInt(), 13, true)
             breakNote = officerNote(text.note, true)
-            button("Về màn hình chính", true, 52) { host.goHome() }.actionIcon(R.drawable.ic_home)
-            button("Mở khóa (Bố mẹ)", height = 54) {
-                host.enterPin()
-                val pin = PinPad(context, store) {
-                    host.authenticated()
-                    grants()
-                }
-                pad = pin
-                show(pin.page)
-            }.actionIcon(R.drawable.ic_lock)
+            button("Về màn hình chính", true, 52) { host.goHome() }
         }
         page.art(true)
         page.root.label("▲▼  Chọn  ·  OK  Xác nhận", 14).setPadding(context.dp(48), 0, 0, context.dp(22))
         show(page, true)
+        home.actionIcon(R.drawable.ic_home)
+        page.cornerAction(home, R.drawable.ic_lock, R.string.open_unlock) {
+            host.enterPin()
+            val pin = PinPad(context, store) {
+                host.authenticated()
+                grants()
+            }
+            pad = pin
+            show(pin.page)
+        }
     }
 
     fun updateBreak() {
@@ -80,7 +81,7 @@ class LockPanel(private val host: LockActivity, private val store: Store, val re
             title(if (reason.reason == LockReason.DAILY_LIMIT) "Cho xem thêm" else "Quản lý thời gian")
             label(when (reason.reason) {
                 LockReason.BLOCKED_WINDOW -> "Vào Cài đặt để thay đổi khung giờ cấm xem."
-                LockReason.MANUAL_LOCK -> "Bố mẹ đang tạm khóa hôm nay."
+                LockReason.MANUAL_LOCK -> "Giờ xem đang tạm dừng."
                 LockReason.SESSION_BREAK -> "Con đang trong thời gian nghỉ mắt."
                 LockReason.DAILY_LIMIT -> "Thời gian thêm chỉ có hiệu lực đến hết hôm nay."
             }, top = 12)

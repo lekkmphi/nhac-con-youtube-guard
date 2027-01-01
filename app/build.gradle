@@ -10,8 +10,19 @@ android {
         applicationId 'com.ytguard.tv'
         minSdk 23
         targetSdk 35
-        versionCode 12
-        versionName '1.5.3'
+        versionCode 16
+        versionName '2.0.0-beta4'
+    }
+    flavorDimensions += 'network'
+    productFlavors {
+        offline {
+            dimension 'network'
+            versionNameSuffix '-offline'
+        }
+        connect {
+            dimension 'network'
+            versionNameSuffix '-connect'
+        }
     }
     def credentials = rootProject.file('signing/password')
     if (credentials.exists()) {

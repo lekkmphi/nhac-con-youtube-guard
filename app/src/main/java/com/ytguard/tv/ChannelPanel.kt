@@ -89,7 +89,7 @@ internal class ChannelPanel(private val context: Context) {
             actions.button("Chặn kênh") { hide(); confirm() }
             panel.setOnCancelListener { hide() }
         } else {
-            col.officerNote("Bố mẹ đã chặn kênh này. Con hãy tìm một video khác nhé!", true)
+            col.officerNote("Con hãy tìm một video khác nhé!", true)
             col.button("Chọn video khác", true) { hide(); leave() }
             col.label("Tự quay lại sau 3 giây", 14, MINT, 8)
             panel.setOnCancelListener { hide(); leave() }

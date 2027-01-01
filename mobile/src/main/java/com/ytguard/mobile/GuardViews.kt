@@ -117,7 +117,7 @@ class GuardViews(private val ctx: Context, private val store: Store) {
         col.text(copy.title, 26, -1, 12, true, true)
         val note = when (next.reason) {
             LockReason.DAILY_LIMIT -> store.nextOfficerNote().replace("cất điều khiển", "cất máy")
-            LockReason.MANUAL_LOCK -> "Bố mẹ đã tạm khóa các ứng dụng hôm nay. Mình nghỉ ngơi nhé!"
+            LockReason.MANUAL_LOCK -> copy.note
             LockReason.SESSION_BREAK -> "Con thử nhìn ra xa để mắt được nghỉ một chút nhé!"
             else -> copy.note.replace("tắt TV", "cất máy")
         }

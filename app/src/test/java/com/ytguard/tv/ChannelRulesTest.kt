@@ -2,8 +2,38 @@ package com.ytguard.tv
 
 import org.junit.Assert.*
 import org.junit.Test
+import com.ytguard.tv.ChannelExit.Player
+import com.ytguard.tv.ChannelExit.Step
 
 class ChannelRulesTest {
+    @Test fun exitDismissesControlsThenPlayerAndOpensYouTubeHomeOnce() {
+        val exit = ChannelExit(100)
+        assertEquals(Step.BACK, exit.next(280, Player.SAME))
+        assertEquals(Step.BACK, exit.next(900, Player.SAME))
+        assertEquals(Step.WAIT, exit.next(1520, Player.CLOSED))
+        assertEquals(Step.HOME, exit.next(1720, Player.CLOSED))
+        assertEquals(Step.DONE, exit.next(2370, Player.CLOSED))
+    }
+
+    @Test fun oneBackIsEnoughIfPlayerClosesImmediately() {
+        val exit = ChannelExit(0)
+        assertEquals(Step.BACK, exit.next(180, Player.SAME))
+        assertEquals(Step.WAIT, exit.next(800, Player.CLOSED))
+        assertEquals(Step.WAIT, exit.next(1000, Player.UNKNOWN))
+        assertEquals(Step.WAIT, exit.next(1200, Player.CLOSED))
+        assertEquals(Step.HOME, exit.next(1400, Player.CLOSED))
+        assertEquals(Step.DONE, exit.next(2050, Player.SAME))
+    }
+
+    @Test fun stopOnChangeTimeoutOrRetryLimit() {
+        val exit = ChannelExit(0)
+        repeat(3) { assertEquals(Step.BACK, exit.next(180L + it * 620L, Player.SAME)) }
+        assertEquals(Step.DONE, exit.next(2040, Player.SAME))
+        assertEquals(Step.DONE, ChannelExit(0).next(300, Player.CHANGED))
+        assertEquals(Step.DONE, ChannelExit(0).next(4501, Player.SAME))
+        assertEquals(Step.DONE, ChannelExit(0).next(4501, Player.UNKNOWN))
+    }
+
     @Test fun offerOnceOnActualPauseAndRearmAfterResume() {
         val shortcut = PauseShortcut()
         assertFalse(shortcut.sample("A", false))

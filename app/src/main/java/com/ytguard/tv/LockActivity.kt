@@ -53,7 +53,7 @@ class LockActivity : Activity() {
         val now = Calendar.getInstance()
         val day = store.today(now)
         val reason = store.reason(now, day)
-        if (reason == null || !power.isInteractive || !access.ready) {
+        if (reason == null || !power.isInteractive || !access.ready || !store.enabled(intent.getStringExtra("managedApp"))) {
             finish()
             return
         }
@@ -77,7 +77,7 @@ class LockActivity : Activity() {
     private val tick = object : Runnable {
         override fun run() {
             if (!running || isFinishing) return
-            if (!power.isInteractive || !access.ready) return close()
+            if (!power.isInteractive || !access.ready || !store.enabled(intent.getStringExtra("managedApp"))) return close()
             val now = Calendar.getInstance()
             val day = store.today(now)
             if (day.date != date) return close()

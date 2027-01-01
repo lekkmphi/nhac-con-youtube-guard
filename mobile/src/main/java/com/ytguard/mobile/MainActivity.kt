@@ -128,7 +128,7 @@ class MainActivity : Activity() {
                 if (day.free) getString(R.string.free) else minutesText(day.total))
             note.text = when (reason?.reason) {
                 LockReason.BLOCKED_WINDOW -> "Đang trong khung " + reason.window!!.type.label.lowercase() + "."
-                LockReason.MANUAL_LOCK -> "Bố mẹ đã tạm khóa giờ xem hôm nay."
+                LockReason.MANUAL_LOCK -> "Con cùng cả nhà nghỉ ngơi nhé!"
                 LockReason.DAILY_LIMIT -> "Hôm nay con đã xem đủ giờ rồi. Cùng nghỉ ngơi nhé!"
                 LockReason.SESSION_BREAK -> "Con nhìn ra xa để mắt được nghỉ nhé!"
                 null -> tip

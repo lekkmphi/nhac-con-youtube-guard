@@ -15,6 +15,30 @@ class Page(val ctx: Context, badge: String) {
     val root = LayoutInflater.from(ctx).inflate(R.layout.page, FrameLayout(ctx), false) as LinearLayout
     val status = root.findViewById<TextView>(R.id.status).apply { text = badge }
     private val body = root.findViewById<LinearLayout>(R.id.body)
+    fun cornerAction(home: Button, icon: Int, description: Int, onClick: () -> Unit) {
+        val action = ImageButton(ctx).apply {
+            id = View.generateViewId()
+            contentDescription = ctx.getString(description)
+            isFocusable = true
+            isFocusableInTouchMode = true
+            stateListAnimator = null
+            setBackgroundResource(R.drawable.action)
+            setImageResource(icon)
+            imageTintList = ctx.getColorStateList(R.color.action_text)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            val inset = ctx.dp(11)
+            setPadding(inset, inset, inset, inset)
+            setOnClickListener { onClick() }
+        }
+        (status.parent as LinearLayout).addView(action, LinearLayout.LayoutParams(ctx.dp(46), ctx.dp(46)).apply {
+            marginStart = ctx.dp(16)
+        })
+        home.id = View.generateViewId()
+        home.nextFocusUpId = action.id
+        action.nextFocusDownId = home.id
+        home.requestFocus()
+    }
+
     fun column(weight: Float = 1f): LinearLayout {
         val col = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL

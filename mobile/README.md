@@ -1,8 +1,8 @@
 # Nhắc Con Mobile
 
-**[Tải APK Mobile v1.1.0 đã ký · 154.997 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.0/Nhac-Con-Mobile-v1.1.0.apk)** · [GitHub Releases](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.1.0) · [Bản Android TV](../README.md#android-tv-và-google-tv)
+**[Tải APK Mobile v1.1.1 đã ký · 154.904 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.1/Nhac-Con-Mobile-v1.1.1.apk)** · [GitHub Releases](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.1.1) · [Bản Android TV](../README.md#android-tv-và-google-tv)
 
-Ứng dụng cảm ứng cho **điện thoại và máy tính bảng Android 6.0 trở lên**. Dùng riêng trên từng máy, không cần đăng nhập, không điều khiển TV và không đồng bộ qua mạng. Bản 1.1.0 dùng mã gói `com.ytguard.mobile`. Dữ liệu của bản TV vẫn ở trên TV.
+Ứng dụng cảm ứng cho **điện thoại và máy tính bảng Android 6.0 trở lên**. Dùng riêng trên từng máy, không cần đăng nhập, không điều khiển TV và không đồng bộ qua mạng. Bản 1.1.1 dùng mã gói `com.ytguard.mobile`. Dữ liệu của bản TV vẫn ở trên TV.
 
 | Điện thoại | Máy tính bảng |
 | --- | --- |
@@ -12,9 +12,9 @@
 
 ## Cài đặt
 
-Nếu máy đã có bản Mobile 1.0.0 từ GitHub, mở APK mới và chọn **Cập nhật** để giữ lịch và thời gian đã xem. Mở Nhắc Con sau khi cập nhật để kiểm tra trạng thái dịch vụ.
+Nếu máy đã có bản Mobile 1.0.0 hoặc 1.1.0 từ GitHub, mở APK mới và chọn **Cập nhật** để giữ lịch và thời gian đã xem. Mở Nhắc Con sau khi cập nhật để kiểm tra trạng thái dịch vụ.
 
-1. [Tải Nhac-Con-Mobile-v1.1.0.apk](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.0/Nhac-Con-Mobile-v1.1.0.apk) rồi mở tệp trên máy của con. Nếu Android hỏi, chỉ cho phép cài từ ứng dụng đang mở tệp. Tắt lại quyền cài từ nguồn ngoài sau khi cài xong.
+1. [Tải Nhac-Con-Mobile-v1.1.1.apk](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.1/Nhac-Con-Mobile-v1.1.1.apk) rồi mở tệp trên máy của con. Nếu Android hỏi, chỉ cho phép cài từ ứng dụng đang mở tệp. Tắt lại quyền cài từ nguồn ngoài sau khi cài xong.
 2. Mở **Nhắc Con**, lần lượt chọn **Hiện trên ứng dụng khác** và **Truy cập dữ liệu sử dụng**. Tìm Nhắc Con trong từng danh sách và bật. Hai quyền này dùng để hiện màn hình nghỉ và tính thời gian ứng dụng ở phía trước.
 3. Trên Android 13 trở lên có thể cho phép thông báo trạng thái. Mục này cũng có trong cài đặt ứng dụng của Android. Trở lại Nhắc Con và kiểm tra dòng **Đang hoạt động**.
 4. Chọn **Cài đặt bố mẹ**. Mã ban đầu gồm giờ và phút trên máy theo dạng 24 giờ, ví dụ 08 giờ 05 phút nhập `0805` rồi nhấn **OK**.
@@ -69,12 +69,12 @@ Khi biên dịch, mô-đun `mobile` dùng chung quy tắc lịch, tính giờ, g
 
 ## Kiểm tra tệp tải về
 
-SHA-256 của `Nhac-Con-Mobile-v1.1.0.apk` đã ký
+SHA-256 của `Nhac-Con-Mobile-v1.1.1.apk` đã ký
 
 ```text
-8f5c746e117c3db9f18e1bf99e92979f409b82f8978594999b9c33ada7abed20
+9c24f385579fa3b0a71273c5995e3b8022e0c11ea1582e85000e1c6fcf468907
 ```
 
-Chỉ dùng mã này cho bản Mobile v1.1.0. Nếu kết quả khác, hãy tải lại từ trang phát hành trước khi cài.
+Chỉ dùng mã này cho bản Mobile v1.1.1. Nếu kết quả khác, hãy tải lại từ trang phát hành trước khi cài.
 
 Tác giả Lê Kim Phi (@lekkmphi) · [Giấy phép MIT](../LICENSE).

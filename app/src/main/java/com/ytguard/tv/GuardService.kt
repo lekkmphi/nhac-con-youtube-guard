@@ -70,6 +70,7 @@ class GuardService : Service() {
                 .setShowWhen(false).setOngoing(true).setContentIntent(pending).build()
             if (Build.VERSION.SDK_INT >= 34) startForeground(1, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
             else startForeground(1, note)
+            PhoneLink.start(this, store)
             handler.post(ticker)
         } catch (e: RuntimeException) {
             Log.e(TAG, "Không được phép chạy dịch vụ", e)
@@ -86,7 +87,9 @@ class GuardService : Service() {
             }
             try {
                 poll()
+                PhoneLink.sample(counting && !blocked, foreground == "com.google.android.youtube.tv" && power.isInteractive)
             } catch (e: RuntimeException) {
+                PhoneLink.sample(false, false)
                 Log.w(TAG, "Không đọc được trạng thái TV", e)
                 ShortsService.foreground(false)
                 counting = false
@@ -160,7 +163,7 @@ class GuardService : Service() {
         if (BuildConfig.DEBUG && day.usedMs / 1000 % 10 == 0L && day.remainingMs > 0) {
             Log.i(TAG, "usedMs=${day.usedMs} remainingMs=${day.remainingMs}")
         }
-        if (reason != null) windows.lock()
+        if (reason != null) windows.lock(requireNotNull(selected))
         else if (day.expired) windows.gentle(day.date)
         else {
             val visible = store.showClock && !day.free && GuardLogic.clockVisible(day.remainingMs, store.lastTenOnly)
@@ -169,6 +172,7 @@ class GuardService : Service() {
     }
 
     override fun onDestroy() {
+        PhoneLink.stop()
         ShortsService.foreground(false)
         handler.removeCallbacksAndMessages(null)
         windows.hide()

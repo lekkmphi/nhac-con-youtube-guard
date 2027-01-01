@@ -45,6 +45,38 @@ internal class ChannelGate {
     fun reset() { pending = null }
 }
 
+// YouTube TV may consume Back to dismiss its controls. Only retry while the
+// original blocked player is still present, never from a browsing screen.
+internal class ChannelExit(private val started: Long) {
+    enum class Player { SAME, CHANGED, CLOSED, UNKNOWN }
+    enum class Step { WAIT, BACK, HOME, DONE }
+
+    private var backs = 0
+    private var closedSamples = 0
+    private var homeSent = false
+
+    fun next(now: Long, player: Player): Step {
+        if (now - started !in 0L..4500L) return Step.DONE
+        if (player != Player.CLOSED) closedSamples = 0
+        return when (player) {
+            Player.UNKNOWN -> Step.WAIT
+            Player.CHANGED -> Step.DONE
+            Player.SAME -> if (backs >= 3 || homeSent) Step.DONE else {
+                backs++
+                Step.BACK
+            }
+            Player.CLOSED -> when {
+                homeSent -> Step.DONE
+                ++closedSamples < 2 -> Step.WAIT
+                else -> {
+                    homeSent = true
+                    Step.HOME
+                }
+            }
+        }
+    }
+}
+
 internal class HoldOk {
     private var downAt: Long? = null
 

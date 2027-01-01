@@ -22,6 +22,7 @@ class SettingsActivity : Activity() {
         EXTRA("Xin thêm giờ", R.drawable.ic_extra_time),
         DISPLAY("Hiển thị & Chặn", R.drawable.nav_display),
         APPS("Ứng dụng", R.drawable.nav_apps),
+        LINK("Liên kết điện thoại", R.drawable.ic_phone_link),
         SECURITY("Bảo mật", R.drawable.nav_shield),
         SYSTEM("Hệ thống", R.drawable.nav_system)
     }
@@ -33,17 +34,31 @@ class SettingsActivity : Activity() {
     private lateinit var badge: TextView
     private var clockRow: TextView? = null
     private var group = Group.TIME
-    private val selectedTab get() = menu[group.ordinal]
+    private val tabs = Group.values().filter { it != Group.LINK || PhoneLink.available }
+    private val selectedTab get() = menu[tabs.indexOf(group)]
+    private var linkPanel: LinkPanel? = null
     private var apps: List<AppEntry>? = null
     private var confirmationIndex: Int? = null
     private var refreshPanel: (() -> Unit)? = null
     private var channelListIndex = -1
     private var removingIndex = -1
+    private var lastEdit = PhoneLink.edits
 
     private val tick = object : Runnable {
         override fun run() {
             val stamp = getString(R.string.tv_clock, format.format(Date())) + if (store.holidayMode() != 0) " · Ngày lễ" else ""
             if (badge.text != stamp) badge.text = stamp
+            if (lastEdit != PhoneLink.edits && confirmationIndex == null && removingIndex < 0) {
+                lastEdit = PhoneLink.edits
+                if (channelListIndex >= 0) {
+                    channelList(rows.indexOfChild(rows.focusedChild).coerceAtLeast(0))
+                } else if (group == Group.TIME || group == Group.APPS || group == Group.SYSTEM) {
+                    val index = rows.indexOfChild(rows.focusedChild)
+                    if (index >= 0) selectedTab.requestFocus()
+                    display(group)
+                    if (index >= 0) rows.getChildAt(index)?.requestFocus()
+                }
+            }
             refreshPanel?.invoke()
             clockRow?.let { if (it.text != stamp) it.text = stamp }
             handler.postDelayed(this, 1000)
@@ -58,8 +73,8 @@ class SettingsActivity : Activity() {
         badge = page.status
         page.column(.76f).apply {
             label("Cài đặt", 29, -1, bold = true)
-            Group.values().forEach { tab ->
-                val item = button(tab.title, height = 44) { enter() }
+            tabs.forEach { tab ->
+                val item = button(tab.title, height = if (PhoneLink.available) 41 else 44) { enter() }
                 menu.add(item)
                 item.gravity = Gravity.START or Gravity.CENTER_VERTICAL
                 item.setPadding(dp(14), 0, dp(10), 0)
@@ -117,6 +132,7 @@ class SettingsActivity : Activity() {
     }
 
     override fun onStop() {
+        linkPanel?.close()
         super.onStop()
         handler.removeCallbacksAndMessages(null)
         worker.shutdownNow()
@@ -144,13 +160,13 @@ class SettingsActivity : Activity() {
             if (menu.any { it.hasFocus() }) {
                 when (key) {
                     KeyEvent.KEYCODE_DPAD_RIGHT -> enter()
-                    KeyEvent.KEYCODE_DPAD_DOWN -> menu[(group.ordinal + 1).coerceAtMost(menu.lastIndex)].requestFocus()
-                    KeyEvent.KEYCODE_DPAD_UP -> menu[(group.ordinal - 1).coerceAtLeast(0)].requestFocus()
+                    KeyEvent.KEYCODE_DPAD_DOWN -> menu[(tabs.indexOf(group) + 1).coerceAtMost(menu.lastIndex)].requestFocus()
+                    KeyEvent.KEYCODE_DPAD_UP -> menu[(tabs.indexOf(group) - 1).coerceAtLeast(0)].requestFocus()
                     else -> return super.dispatchKeyEvent(event)
                 }
                 return true
             }
-            if (group == Group.EXTRA && rows.hasFocus() && key == KeyEvent.KEYCODE_DPAD_LEFT) {
+            if ((group == Group.EXTRA || group == Group.LINK) && rows.hasFocus() && key == KeyEvent.KEYCODE_DPAD_LEFT) {
                 selectedTab.requestFocus()
                 return true
             }
@@ -165,6 +181,8 @@ class SettingsActivity : Activity() {
     }
 
     private fun display(tab: Group) {
+        linkPanel?.close()
+        linkPanel = null
         group = tab
         confirmationIndex = null
         refreshPanel = null
@@ -182,6 +200,12 @@ class SettingsActivity : Activity() {
             Group.EXTRA -> extraTime()
             Group.DISPLAY -> appearance()
             Group.APPS -> applications()
+            Group.LINK -> {
+                val panel = LinkPanel(this, rows, hint, selectedTab)
+                linkPanel = panel
+                refreshPanel = panel::refresh
+                panel.refresh()
+            }
             Group.SECURITY -> security()
             Group.SYSTEM -> system()
         }
