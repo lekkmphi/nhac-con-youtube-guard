@@ -1,41 +1,56 @@
 # Nhắc Con • YouTube Guard
 
-[![TV v1.5.3](https://img.shields.io/badge/TV-v1.5.3-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3) [![Mobile v1.1.1](https://img.shields.io/badge/Mobile-v1.1.1-087f8c)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.1.1) ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-16805a) ![Ngoại tuyến](https://img.shields.io/badge/Ho%E1%BA%A1t%20%C4%91%E1%BB%99ng-ngo%E1%BA%A1i%20tuy%E1%BA%BFn-087f8c) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
+[![TV 2.0 Beta 4](https://img.shields.io/badge/TV-2.0_Beta_4-137766)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v2.0.0-beta4) [![TV ổn định v1.5.3](https://img.shields.io/badge/TV-v1.5.3-1769aa)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3) [![Mobile v1.1.1](https://img.shields.io/badge/Mobile-v1.1.1-087f8c)](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.1.1) ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-16805a) [![Giấy phép MIT](https://img.shields.io/badge/License-MIT-555)](LICENSE)
 
-Nhắc Con giúp bố mẹ đặt lịch và giới hạn thời gian xem YouTube cùng các ứng dụng khác. Hai bản ổn định dưới đây đều dùng tiếng Việt, hoạt động ngoại tuyến và lưu lịch riêng trên từng thiết bị.
+Nhắc Con giúp bố mẹ đặt giờ xem, nhắc con nghỉ mắt và chặn Shorts hoặc từng kênh YouTube. Với **TV Connect 2.0 Beta 4**, bố mẹ có thể chỉnh lịch, cộng giờ và quản lý kênh ngay trên trình duyệt iPhone hoặc Android trong cùng mạng gia đình.
 
-| Thiết bị | Tải APK đã ký | Hướng dẫn |
+**[Tải APK](#tải-apk)** · [Quản lý TV bằng điện thoại](#quản-lý-tv-bằng-điện-thoại) · [Chặn kênh](#chặn-kênh-youtube) · [Cài trên TV](#cài-đặt-và-cập-nhật) · [Điện thoại và máy tính bảng của con](#nhắc-con-mobile)
+
+| TV 2.0 Beta 4 · Thời gian còn lại | Khi hết giờ · Mở khóa ở góc trên bên phải |
+| --- | --- |
+| [![Màn hình chính trên Mi Box với hạn mức 90 phút, bánh răng và nút Về màn hình chính](docs/images/tv-beta4-home.jpg)](docs/images/tv-beta4-home.jpg) | [![Màn hình hết giờ với lời nhắc, ổ khóa và bộ đếm về màn hình chính](docs/images/tv-beta4-lock.jpg)](docs/images/tv-beta4-lock.jpg) |
+
+## Tải APK
+
+| Bạn muốn làm gì? | Tải bản đã ký | Hướng dẫn |
 | --- | --- | --- |
-| Điện thoại và máy tính bảng Android 6.0+ | **[Mobile v1.1.1 · 154.904 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.1/Nhac-Con-Mobile-v1.1.1.apk)** | [Cài đặt và cấp quyền](mobile/README.md#cài-đặt) |
-| Android TV và Google TV 6.0+ | **[TV v1.5.3 · 187.635 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.5.3/Nhac-Con-YouTube-Guard-v1.5.3.apk)** | [Video cài trên TV](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk) |
+| Quản lý TV bằng điện thoại và remote | **[TV Connect 2.0 Beta 4 · 233.536 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v2.0.0-beta4/Nhac-Con-Connect-v2.0.0-beta4.apk)** | [Ghép điện thoại](#ghép-điện-thoại-với-tv) |
+| Dùng giao diện TV mới hoàn toàn ngoại tuyến | **[TV Offline 2.0 Beta 4 · 190.148 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v2.0.0-beta4/Nhac-Con-Offline-v2.0.0-beta4.apk)** | [Dùng remote](#dùng-remote-và-mở-khóa) |
+| Dùng bản TV ổn định, ngoại tuyến | **[TV v1.5.3 · 187.635 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v1.5.3/Nhac-Con-YouTube-Guard-v1.5.3.apk)** | [Video cài đặt](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk) |
+| Giới hạn ngay trên điện thoại hoặc máy tính bảng Android của con | **[Mobile v1.1.1 · 154.904 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/mobile-v1.1.1/Nhac-Con-Mobile-v1.1.1.apk)** | [Cài đặt và cấp quyền](mobile/README.md#cài-đặt) |
 
-[Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi) · [Bản phát hành Mobile](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/mobile-v1.1.1) · [Bản phát hành TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3)
+**Chọn một APK cho TV.** Connect, Offline và TV v1.5.3 dùng cùng mã ứng dụng. Khi nâng cấp, chọn **Cập nhật** để giữ lịch và bộ đếm, rồi mở Nhắc Con kiểm tra **Đang hoạt động**. Android có thể từ chối cài đè từ Beta 4 về v1.5.3. Hãy ghi lại lịch trước khi thử.
 
-**Cập nhật từ bản cũ** — Chọn đúng APK cho thiết bị, mở tệp và chọn **Cập nhật** để giữ lịch và dữ liệu. Sau khi cài, mở Nhắc Con và kiểm tra trạng thái **Đang hoạt động**.
+[Tác giả Lê Kim Phi (@lekkmphi)](https://github.com/lekkmphi) · [Ghi chú phát hành TV Beta 4](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v2.0.0-beta4) · [SHA-256 của hai APK Beta 4](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v2.0.0-beta4/SHA256SUMS-v2.0.0-beta4.txt)
 
-### Nhắc Con TV 2.0 Beta 4
+## Quản lý TV bằng điện thoại
 
-| Chọn một APK để cài trên TV | Cách sử dụng |
+Cài **Connect trên TV**. Trên điện thoại của bố mẹ, dùng trình duyệt trong cùng mạng gia đình. iPhone không cần cài ứng dụng hay bật chế độ nhà phát triển. Nếu mất mạng, lịch và giới hạn đã lưu vẫn hoạt động trên TV.
+
+| Hôm nay | Thời gian | Ứng dụng | Kênh |
+| :---: | :---: | :---: | :---: |
+| [<img src="docs/images/connect-parent.png" alt="Xem thời gian còn lại và cộng giờ" width="200">](docs/images/connect-parent.png) | [<img src="docs/images/connect-time.png" alt="Đặt lịch từng ngày và Ngày lễ" width="200">](docs/images/connect-time.png) | [<img src="docs/images/connect-apps.png" alt="Chọn ứng dụng, chặn Shorts và chặn kênh" width="200">](docs/images/connect-apps.png) | [<img src="docs/images/connect-channel.png" alt="Tra cứu tên hiển thị của kênh từ tên người dùng" width="200">](docs/images/connect-channel.png) |
+
+Nhấn vào ảnh để xem lớn. Ảnh trình duyệt dùng dữ liệu minh họa. Danh sách ứng dụng thực tế phụ thuộc vào TV.
+
+- **Hôm nay** cho biết thời gian đã xem và còn lại. Chọn **+15**, **+30** hoặc **+60 phút**, cho xem tự do hôm nay, tạm khóa, bỏ tạm khóa hoặc [đặt lại theo lịch](#tạm-khóa-và-đặt-lại-giờ-xem).
+- **Thời gian** cho phép đặt hạn mức từ thứ Hai đến Chủ nhật, Ngày lễ, ba khung giờ cấm, lịch nghỉ mắt và lời nhắc. Cuộn xuống để xem đủ các mục.
+- **Ứng dụng** cho phép chọn các ứng dụng dùng chung giờ xem, bật chặn Shorts, chặn kênh và hiện nút chặn khi tạm dừng.
+- **Kênh** cho phép [thêm hoặc bỏ chặn](#thêm-và-bỏ-chặn-bằng-điện-thoại) bằng tên hiển thị. Dán link trang kênh hoặc nhập `@tên_người_dùng`, nhấn **Tra cứu** và kiểm tra tên trước khi chặn.
+
+Nhấn **Lưu trên TV** sau khi chỉnh **Thời gian** hoặc **Ứng dụng**. Với **Kênh**, thay đổi có hiệu lực ngay sau khi xác nhận.
+
+### Ghép điện thoại với TV
+
+| Bánh răng ở góc trên bên phải | Liên kết điện thoại trong Cài đặt |
 | --- | --- |
-| **[Connect · 233.536 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v2.0.0-beta4/Nhac-Con-Connect-v2.0.0-beta4.apk)** | Dùng remote hoặc quản lý từ trình duyệt trên iPhone và điện thoại Android trong cùng mạng gia đình. |
-| **[Offline · 190.148 byte](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v2.0.0-beta4/Nhac-Con-Offline-v2.0.0-beta4.apk)** | Dùng remote ngay trên TV. Ứng dụng không yêu cầu quyền Internet. |
+| [![Bánh răng được chọn trên màn hình chính](docs/images/tv-beta4-settings.jpg)](docs/images/tv-beta4-settings.jpg) | [![Trong Cài đặt, mục Liên kết điện thoại mặc định tắt](docs/images/tv-beta4-link.jpg)](docs/images/tv-beta4-link.jpg) |
 
-[Ghi chú phát hành](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v2.0.0-beta4) · [Tải mã SHA-256 của hai APK](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v2.0.0-beta4/SHA256SUMS-v2.0.0-beta4.txt)
+1. Từ **Về màn hình chính**, nhấn **▲** rồi **OK** và nhập [mã bố mẹ](#dùng-remote-và-mở-khóa). Bật **Liên kết điện thoại** rồi chọn **Thêm điện thoại mới**. Tính năng này mặc định tắt và chỉ có trên Connect.
+2. Trên điện thoại, quét mã QR hoặc mở địa chỉ HTTPS hiện trên TV. [Đối chiếu chứng chỉ của TV](docs/CONNECT.md#ghép-điện-thoại-lần-đầu) trước khi nhập mã. Nếu không kiểm tra được hoặc thông tin khác nhau, hãy dừng kết nối.
+3. Nhập **mã 6 số** trong 120 giây. Khi **4 số đối chiếu** trên hai màn hình trùng nhau, chọn **Cho phép** trên TV. Lưu trang vào dấu trang của trình duyệt vừa ghép.
 
-> [!IMPORTANT]
-> Connect, Offline và TV v1.5.3 dùng chung mã ứng dụng nên không thể cài song song. Sau khi lên Beta 4, Android có thể từ chối cài đè về v1.5.3. Hãy ghi lại lịch trước khi thử.
-
-Trên **Connect**, vào **Cài đặt → Liên kết điện thoại** để bật tính năng này. Mặc định liên kết tắt. Bố mẹ có thể xem thời gian còn lại, cộng giờ, tạm khóa hoặc đặt lại hạn mức. Hai mục **Thời gian** và **Ứng dụng** cho phép chỉnh lịch và chọn ứng dụng ngay trên điện thoại.
-
-[Hướng dẫn ghép điện thoại, đối chiếu chứng chỉ và thu hồi quyền](docs/CONNECT.md)
-
-Vào [Kênh trên điện thoại](docs/CONNECT.md#quản-lý-kênh-youtube) để tra cứu link kênh hoặc `@tên_người_dùng`, kiểm tra tên hiển thị, chặn và bỏ chặn từng kênh. Chỉ khi bấm **Tra cứu**, TV mới gửi đường dẫn kênh đến YouTube. Có thể nhập trực tiếp tên hiển thị khi không có Internet.
-
-Từ **Beta 4** trên cả hai bản TV, bấm **▲** từ nút **Về màn hình chính** để chọn bánh răng ở góc trên bên phải hoặc ổ khóa khi hết giờ. Nhấn **OK** để nhập mã. Bấm **▼** để quay lại nút chính.
-
-| Mở cài đặt | Mở khóa khi hết giờ |
-| --- | --- |
-| ![Biểu tượng bánh răng được chọn](docs/images/tv-beta4-settings.jpg) | ![Ổ khóa cạnh dòng đếm ngược](docs/images/tv-beta4-lock.jpg) |
+Có thể liên kết tối đa **3 trình duyệt**, mỗi liên kết có hiệu lực tối đa **90 ngày**. Xem [hướng dẫn kèm ảnh, cách ngắt liên kết và xử lý lỗi kết nối](docs/CONNECT.md).
 
 ## Nhắc Con Mobile
 
@@ -48,6 +63,7 @@ Cài trực tiếp trên **điện thoại hoặc máy tính bảng của con**.
 - Đặt hạn mức từng ngày, lịch ngày lễ, giờ cấm và thời gian nghỉ mắt. Mặc định là 90 phút mỗi ngày.
 - Chọn ứng dụng dùng chung hạn mức. Bộ đếm dừng khi con về màn hình chính hoặc tắt màn hình.
 - Vào **Cài đặt bố mẹ → [Xin thêm giờ](mobile/README.md#xin-thêm-giờ)** để cộng thời gian ngay khi con vẫn còn giờ xem. Đặt lại theo lịch sẽ hủy cả giờ cộng thêm và quyền xem tự do hôm nay.
+- **Mới trong Mobile 1.1.1** — Khi tạm khóa, màn hình chính và màn hình nghỉ đều nhắn “Con cùng cả nhà nghỉ ngơi nhé!”.
 
 > [!NOTE]
 > **Chặn Shorts và chặn kênh khi tạm dừng** là hai tính năng thử nghiệm của bản Mobile. Đã thử trên máy ảo Android 15 với trình phát mô phỏng. Chưa kiểm chứng với YouTube thật trên điện thoại hoặc máy tính bảng.
@@ -56,19 +72,14 @@ Cài trực tiếp trên **điện thoại hoặc máy tính bảng của con**.
 
 ## Android TV và Google TV
 
-Phần dưới đây dành cho bản TV dùng remote. [Mở trang tải bản TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3).
+Các bước dùng remote áp dụng cho cả **Connect** và **Offline**. Khi cài mới, hạn mức mặc định là **90 phút mỗi ngày**. [Chọn bản cài cho TV](#tải-apk).
 
 **[▶ Video cài đặt (1:56)](#video-hướng-dẫn-cài-đặt-bằng-tệp-apk)** · [Tự cài bằng APK](#đưa-tệp-apk-lên-tv) · **[Nhờ AI cài trên TV](#nhờ-ai-cài-trên-tv)** · [Mở khóa](#dùng-remote-và-mở-khóa) · [Xin thêm giờ](#xin-thêm-giờ) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng) · [Chặn Shorts](#chặn-youtube-shorts) · [Chặn kênh](#chặn-kênh-youtube) · [Lời nhắc và khóa](#lời-nhắc-và-màn-hình-khóa) · [Đặt lại giờ xem](#tạm-khóa-và-đặt-lại-giờ-xem) · [Xử lý sự cố](#xử-lý-sự-cố-và-gỡ-ứng-dụng) · [Biên dịch](#biên-dịch-từ-mã-nguồn) · [SHA-256 và giấy phép](#quyền-riêng-tư-và-giấy-phép)
 
-| Thời gian còn lại | Màn hình hết giờ |
-| --- | --- |
-| [![Màn hình chính với hạn mức 15 phút](docs/images/dashboard.jpg)](docs/images/dashboard.jpg) | [![Màn hình hết giờ với lời nhắc của chú công an](docs/images/lock-v1.3.2.jpg)](docs/images/lock-v1.3.2.jpg) |
-
-Ảnh chụp trên Mi Box dùng lịch minh họa 15 phút. Nhấn vào ảnh để xem lớn. Khi cài mới, hạn mức mặc định là **90 phút mỗi ngày**.
-
 ### Điểm nổi bật
 
-- TV v1.5.3 và bản Offline lưu dữ liệu trên TV, hoạt động ngoại tuyến và không yêu cầu quyền Internet.
+- Trên **Beta 4**, khi con mở video của kênh bị chặn, Nhắc Con yêu cầu YouTube về **Trang chủ YouTube** sau 3 giây hoặc ngay khi con chọn **Chọn video khác**.
+- Bản **Connect** cho phép bố mẹ [chỉnh lịch và quản lý kênh bằng điện thoại](#quản-lý-tv-bằng-điện-thoại). TV v1.5.3 và **Offline** hoạt động ngoại tuyến, không yêu cầu quyền Internet.
 - Mã mặc định `HHmm` đổi mỗi phút theo giờ TV. Bố mẹ có thể chọn `mmHH` hoặc cộng thêm một số phút cố định.
 - Đặt lịch từ thứ Hai đến Chủ nhật, hạn mức Ngày lễ, ba khung giờ cấm và thời gian nghỉ mắt.
 - Dùng phím mũi tên, **OK** và **Back** trên remote để điều chỉnh ngay trên TV.
@@ -78,7 +89,7 @@ Phần dưới đây dành cho bản TV dùng remote. [Mở trang tải bản TV
 
 ### Video hướng dẫn cài đặt bằng tệp APK
 
-Video dùng ảnh chụp trực tiếp trên **Xiaomi Mi Box 4 chạy Android TV 9**. Khung vàng đánh dấu mục cần chọn bằng remote. Máy trong video đã có tệp APK ở **Download**, đã cài Nhắc Con và đã cấp hai quyền. Khi cài lần đầu, bạn có thể thấy câu hỏi khác và cần tự bật hai quyền này.
+Video minh họa bản 1.5.x trên **Xiaomi Mi Box 4 chạy Android TV 9**. Các bước mở APK và cấp quyền vẫn áp dụng cho Beta 4. Trên bản mới, mở cài đặt bằng **bánh răng** ở góc trên bên phải. Máy trong video đã có tệp APK ở **Download** và đã cấp hai quyền đầu.
 
 https://github.com/user-attachments/assets/974f4a89-5e81-45d1-add7-b9c182ea6b54
 
@@ -86,10 +97,10 @@ https://github.com/user-attachments/assets/974f4a89-5e81-45d1-add7-b9c182ea6b54
 
 ### Đưa tệp APK lên TV
 
-1. Mở [trang tải bản TV v1.5.3](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3). Trong **Assets**, chọn tệp có đuôi `.apk`. Các tệp **Source code** dành cho người muốn tự biên dịch.
+1. Mở [bảng tải APK](#tải-apk). Chọn **TV Connect** nếu muốn liên kết điện thoại, **TV Offline** nếu muốn dùng Beta 4 chỉ với remote, hoặc **TV v1.5.3** nếu muốn dùng bản ổn định.
 2. Chép tệp vào **USB** rồi cắm vào TV hoặc đầu phát. Bạn cũng có thể dùng **Send Files to TV** để chuyển tệp từ điện thoại, hoặc tải bằng trình duyệt trên TV hay **Downloader**. Ghi nhớ thư mục lưu tệp.
 3. Trên TV, tìm **X-plore File Manager** của **Lonely Cat Games** trong Google Play. Cài nếu chưa có rồi chọn **Open**. Nếu thanh tên cột đang sáng xanh, nhấn **▼** để chọn dòng bên dưới.
-4. Nếu dùng USB, chọn ổ USB. Nếu đã chuyển tệp vào TV như trong video, chọn **Internal shared storage → Download**. Nhấn **OK** để mở từng thư mục. Chọn tệp `Nhac-Con-YouTube-Guard-….apk` rồi nhấn **OK**.
+4. Nếu dùng USB, chọn ổ USB. Nếu đã chuyển tệp vào TV như trong video, chọn **Internal shared storage → Download**. Mở đúng tệp vừa tải có tên bắt đầu bằng `Nhac-Con-Connect-`, `Nhac-Con-Offline-` hoặc `Nhac-Con-YouTube-Guard-`, rồi nhấn **OK**.
 5. **Chỉ khi TV chặn cài đặt**, vào **Settings → Device Preferences → Security & restrictions → Unknown sources** trên Mi Box 4. Chỉ bật cho **X-plore** nếu đó là ứng dụng bạn dùng để mở tệp. Trên TV khác, tìm **Cài đặt → Ứng dụng → Quyền truy cập đặc biệt → Cài ứng dụng không rõ nguồn gốc**. Quay lại và mở lại tệp nếu cần.
 6. Kiểm tra đúng tên **Nhắc Con • YouTube Guard**. Trên Mi Box, nhấn **▼** rồi **▶** để chuyển từ **CANCEL** sang **INSTALL**, nhấn **OK**. Khi thấy **App installed**, chọn **OPEN**. Nếu vừa cấp quyền cài từ nguồn ngoài ở bước 5, hãy tắt lại quyền đó sau khi cài.
 
@@ -150,7 +161,11 @@ Chạy adb devices -l. Nếu chưa kết nối, hướng dẫn tôi ghép nối 
 Nếu có nhiều thiết bị, hỏi tôi chọn đúng TV. Chỉ thao tác trên TV đó khi
 trạng thái là device và dùng adb -s với đúng mã thiết bị cho từng lệnh.
 
-Chỉ tải tệp Nhac-Con-YouTube-Guard-v1.5.3.apk cho TV tại
+Hỏi tôi muốn cài TV Connect, TV Offline hay bản TV ổn định nếu tôi chưa chọn.
+Chỉ tải một APK đúng phiên bản tôi chọn từ GitHub Releases.
+TV Connect hoặc TV Offline 2.0 Beta 4
+https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v2.0.0-beta4
+TV ổn định v1.5.3
 https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3
 Đối chiếu SHA-256 với mã GitHub công bố cho tệp đó. Chỉ cài khi trùng khớp.
 Dùng adb -s <mã TV> install -r "<đường dẫn APK>" để giữ dữ liệu.
@@ -170,14 +185,14 @@ Nếu bạn không thể chạy lệnh trên máy tính, hãy hướng dẫn tô
 
 ## Dùng remote và mở khóa
 
-- Ở màn hình chính, nút **Về màn hình chính** đưa về Home của TV. Trên v1.5.3, nhấn **▼** rồi **OK** để vào **Cài đặt (Bố mẹ)**. Trên Beta 4, nhấn **▲** rồi **OK** để chọn bánh răng.
+- Từ **Về màn hình chính** trên Beta 4, nhấn **▲** để chọn **bánh răng** hoặc **ổ khóa** ở góc trên bên phải. Nhấn **OK** để nhập mã hoặc **▼** để trở lại nút chính. Trên v1.5.3, nhấn **▼** rồi **OK** để vào **Cài đặt (Bố mẹ)**.
 - Với mã mặc định `HHmm`, nhập hai chữ số giờ theo dạng 24 giờ, sau đó nhập hai chữ số phút. Giữ cả số 0 ở đầu. Dùng phím số hoặc phím mũi tên để chọn từng chữ số. Chọn **Xóa** để sửa, chọn **OK** trên bàn phím để xác nhận.
 - Trong Cài đặt, dùng **▲ ▼** chọn nhóm bên trái, **▶** hoặc **OK** sang cột phải. Nhấn **◀ ▶** đổi giá trị, **OK** bật hoặc tắt. Cuộn xuống để thấy các dòng còn lại. **Back** quay lại cột trái. Thay đổi được lưu ngay.
 - Khi hết giờ, chọn **Mở khóa (Bố mẹ)** trên v1.5.3 hoặc **biểu tượng ổ khóa** trên Beta 4. Nhập đúng mã rồi chọn **+15 phút**, **+30 phút**, **+60 phút**, **Cho xem tự do hôm nay** hoặc **Vào Cài đặt**. Khi đang tạm khóa hoặc nghỉ mắt, ứng dụng hiện thao tác tương ứng.
 
 | Nhập mã trên màn hình khóa | Cộng thời gian cho hôm nay |
 | --- | --- |
-| [![Bàn phím số dùng remote](docs/images/pin.jpg)](docs/images/pin.jpg) | [![Các lựa chọn gia hạn sau khi nhập đúng mã](docs/images/extend.jpg)](docs/images/extend.jpg) |
+| [![Bàn phím Beta 4 có giờ TV và bộ đếm về màn hình chính](docs/images/tv-beta4-pin.jpg)](docs/images/tv-beta4-pin.jpg) | [![Các lựa chọn gia hạn sau khi nhập đúng mã trên Beta 4](docs/images/tv-beta4-extend.jpg)](docs/images/tv-beta4-extend.jpg) |
 
 > [!WARNING]
 > Bàn phím hiển thị giờ TV nên trẻ có thể đoán được mã mặc định `HHmm`. Trong **Bảo mật → Mã mở khóa**, bố mẹ có thể chọn **Đảo ngược (mmHH)** hoặc **Cộng thêm N phút**.
@@ -193,15 +208,15 @@ Từ bản TV 1.5.3, bố mẹ có thể cộng giờ trước khi con xem hết
 
 Nhấn **▶** hoặc **OK** để sang cột phải. Chọn **+15 phút**, **+30 phút**, **+60 phút** hoặc **Cho xem tự do hôm nay** rồi nhấn **OK**. Số phút được cộng dồn. Dòng trên các nút cho biết thời gian còn lại và số phút đã cộng. Nhấn **◀** hoặc **Back** để về cột trái.
 
-[![Menu Xin thêm giờ trong Cài đặt bố mẹ](docs/images/extra-time.jpg)](docs/images/extra-time.jpg)
+Trên điện thoại đã ghép, vào **Hôm nay → Xin thêm giờ** rồi chạm mức muốn cộng. [Xem vị trí nút trên điện thoại](docs/images/connect-parent.png) · [Xem menu trên TV v1.5.3](docs/images/extra-time.jpg).
 
 Gia hạn chỉ áp dụng trong hôm nay. Lịch các ngày khác, giờ cấm, tạm khóa và nghỉ mắt vẫn giữ nguyên.
 
 ## Đặt lịch và chọn ứng dụng
 
-| Lịch theo ngày | Đồng hồ, đếm ngược và lời nhắc |
-| --- | --- |
-| [![Hạn mức theo từng ngày](docs/images/time.jpg)](docs/images/time.jpg) | [![Bộ đếm 60 giây và lời nhắc ngẫu nhiên](docs/images/display.jpg)](docs/images/display.jpg) |
+[![Lịch theo ngày và các nhóm cài đặt trên TV Connect 2.0 Beta 4](docs/images/tv-beta4-time.jpg)](docs/images/tv-beta4-time.jpg)
+
+Trên Connect, [chỉnh lịch và ứng dụng từ điện thoại](docs/CONNECT.md#đặt-lịch-và-chọn-ứng-dụng-từ-điện-thoại) hoặc dùng remote theo các bước dưới đây. Bản Offline có cùng các nhóm cài đặt trừ **Liên kết điện thoại**.
 
 1. **Thời gian** — Đặt riêng từng ngày từ 15 phút đến 6 giờ, mỗi nấc 15 phút. Chọn **Tắt** để bỏ hạn mức phút của ngày đó. Ví dụ, đặt thứ Hai đến thứ Sáu 45 phút, thứ Bảy và Chủ nhật 1 giờ 30 phút.
 2. **Ngày lễ** — Chọn hạn mức ngày lễ rồi bật **Chỉ hôm nay** hoặc **Bật dài ngày** để thay lịch thường. Dùng **Hệ thống → Thao tác nhanh · Ngày lễ** để bật cho hôm nay hoặc tắt.
@@ -219,7 +234,7 @@ Bố mẹ có thể chặn Shorts riêng trong ứng dụng **YouTube chính th�
 2. Nếu thấy **Chờ bật Trợ năng**, chọn **Trợ năng cho Shorts và kênh**. Trong cài đặt TV, bật **Nhắc Con • Chặn Shorts và kênh YouTube** và xác nhận. Trên Mi Box 4, mục này nằm ở **Tùy chọn thiết bị → Trợ năng**. Ở bản 1.4.0, tên dịch vụ là **Nhắc Con • Chặn YouTube Shorts**.
 3. Mở lại **Nhắc Con → Cài đặt (Bố mẹ) → Ứng dụng**. Kiểm tra hai dòng hiện **Bật** và **Đã kết nối**. Để cho xem Shorts trở lại, chuyển dòng đầu về **Tắt**.
 
-![Hai dòng cài đặt chặn Shorts đã bật và kết nối với Trợ năng trên Mi Box 4](docs/images/shorts.jpg)
+Trên điện thoại đã ghép, mở [Ứng dụng](docs/images/connect-apps.png), bật **Chặn YouTube Shorts** rồi bấm **Lưu trên TV**. Quyền Trợ năng vẫn cần được cấp trên TV.
 
 Bạn vẫn thấy mục Shorts trong YouTube. Khi nhận ra trình phát Shorts, Nhắc Con tự bấm **Quay lại** và hiện lời nhắc chọn video thường. Video có thể phát thoáng qua. Nếu YouTube thay đổi bố cục hoặc TV không báo âm thanh đang phát, ứng dụng có thể bỏ sót Shorts. Tính năng này không áp dụng cho trình duyệt, YouTube Kids hay YouTube Music.
 
@@ -227,18 +242,37 @@ Bạn vẫn thấy mục Shorts trong YouTube. Khi nhận ra trình phát Shorts
 
 ### Chặn kênh YouTube
 
-Tính năng thử nghiệm từ **1.5.0** dành cho ứng dụng YouTube chính thức trên TV. Từ 1.5.1, khi cấp quyền nhận diện kênh, Nhắc Con bật chặn kênh nếu bố mẹ chưa chọn tắt. Các ảnh dưới đây dùng tên kênh minh họa trên Mi Box 4.
+**Khi con mở lại kênh đã chặn trên Beta 4**, Nhắc Con yêu cầu dừng phát và hiện “Con chọn kênh khác nhé!”. Sau **3 giây**, hoặc ngay khi con bấm **Chọn video khác**, ứng dụng thoát trình phát rồi yêu cầu YouTube mở **Trang chủ** để con chọn video mới. Đã thử cả hai cách trên Mi Box 4 với YouTube 8.03.302. Quy tắc chặn kênh vẫn áp dụng khi cho xem tự do hôm nay.
 
-1. **Thiết lập một lần** — Vào **Cài đặt (Bố mẹ) → Ứng dụng**. Mở **Trợ năng cho Shorts và kênh** và **Truy cập thông báo** để cho phép Nhắc Con nhận diện kênh. Kiểm tra hai dòng đều hiện **Đã kết nối** và **Chặn kênh YouTube** hiện **Bật**. Có thể để chặn Shorts ở trạng thái tắt.
-2. **Chặn khi đang xem** — Từ 1.5.1, hãy **tạm dừng video**. Trên Mi Box 4, nếu thanh điều khiển đang ẩn, nhấn **OK** để hiện thanh, chờ nút tạm dừng được chọn rồi nhấn **OK** lần nữa. Khi nhận được tên kênh, Nhắc Con hiện hai nút **Xem tiếp** và **Chặn kênh** trong 8 giây. Nhấn **▶** rồi **OK** để mở bảng xác nhận. Kiểm tra tên kênh, nhấn **▶** rồi **OK** lần nữa để chặn. Bấm **Back** để đóng bảng.
-3. **Khi phát lại** — Nhắc Con yêu cầu YouTube tạm dừng và hiện lời nhắc. Trên Beta 4, sau 3 giây hoặc khi bấm **Chọn video khác**, ứng dụng kiểm tra trình phát đã đóng rồi yêu cầu YouTube mở Trang chủ. Đã thử cả hai cách trên Mi Box 4 với YouTube TV 8.03.302. Chặn kênh áp dụng cả khi còn giờ xem hoặc được xem tự do hôm nay.
-4. **Bỏ chặn** — Nhập mã vào **Cài đặt (Bố mẹ) → Ứng dụng → [Danh sách kênh đã chặn](docs/images/channel-list.jpg)**. Chọn kênh, nhấn **▼** chọn **Bỏ chặn** rồi **OK**. Tắt toàn bộ tính năng vẫn giữ danh sách.
+**Thiết lập trên TV** — Vào **Cài đặt → Ứng dụng**. Bật **Trợ năng cho Shorts và kênh** và **Truy cập thông báo**. Kiểm tra cả hai quyền đều hiện **Đã kết nối** và **Chặn kênh YouTube** đang **Bật**. Có thể để chặn Shorts ở trạng thái tắt.
 
-Trên Mi Box 4 chạy Android TV 9 với YouTube 8.03.302, cách tạm dừng đã mở được bảng chặn. Giữ **OK** hoặc bấm **Menu** chưa mở được bảng trong lần thử trên máy này. Nên giữ tùy chọn **Hiện nút chặn khi tạm dừng** trong nhóm **Ứng dụng** ở trạng thái **Bật**.
+#### Thêm và bỏ chặn bằng điện thoại
 
-| Bố mẹ kiểm tra tên trước khi chặn | Lời nhắc khi mở lại kênh |
+1. Trên [trình duyệt đã ghép](#ghép-điện-thoại-với-tv), chọn **Kênh**. Dán đường dẫn **trang kênh** hoặc nhập `@tên_người_dùng`. Nếu đang xem một video, hãy mở trang của tác giả rồi sao chép đường dẫn trang đó.
+2. Nhấn **Tra cứu**. TV sẽ gửi đường dẫn kênh tới YouTube để lấy tên. Nếu không có Internet hoặc muốn nhập tay, chọn **Nhập tên kênh**.
+3. Kiểm tra **Tên hiển thị trên TV**, bao gồm cả dấu và chữ hoa. Sửa nếu cần, bấm **Chặn kênh** rồi **Xác nhận**.
+4. Để gỡ, tìm tên trong mục **Đã chặn**, bấm **Bỏ chặn** rồi xác nhận. Nếu danh sách vừa thay đổi trên thiết bị khác, bấm **Tải lại** trước khi thao tác.
+
+| Tra cứu và kiểm tra tên | Bỏ chặn trong danh sách |
+| :---: | :---: |
+| [<img src="docs/images/connect-channel.png" alt="Tên người dùng được tra cứu thành tên hiển thị" width="255">](docs/images/connect-channel.png) | [<img src="docs/images/connect-list.png" alt="Nút Bỏ chặn bên cạnh tên kênh trên điện thoại" width="255">](docs/images/connect-list.png) |
+
+#### Chặn nhanh bằng remote
+
+1. **Tạm dừng video**. Trên Mi Box 4, nhấn **OK** để hiện thanh điều khiển, chờ nút tạm dừng được chọn rồi nhấn **OK** lần nữa.
+2. Khi nhận được tên kênh, Nhắc Con hiện **Xem tiếp** và **Chặn kênh** trong 8 giây. Nhấn **▶** rồi **OK**, kiểm tra tên kênh và nhấn **▶** rồi **OK** lần nữa để chặn. Bấm **Back** để hủy.
+3. Để bỏ chặn trên TV, nhập mã bố mẹ, vào **Cài đặt → Ứng dụng → [Danh sách kênh đã chặn](docs/images/channel-list.jpg)**. Chọn kênh, nhấn **▼** chọn **Bỏ chặn** rồi **OK**. Tắt tính năng chặn kênh vẫn giữ danh sách.
+
+<details>
+<summary>Xem ảnh minh họa chặn kênh bằng remote trên TV 1.5.x</summary>
+
+| Xác nhận tên kênh trên TV | Lời nhắc khi con mở video đã chặn |
 | --- | --- |
-| [![Bảng chặn kênh minh họa](docs/images/channel-block.jpg)](docs/images/channel-block.jpg) | [![Lời nhắc chọn video khác](docs/images/channel-notice.jpg)](docs/images/channel-notice.jpg) |
+| [![Bảng xác nhận chặn kênh minh họa](docs/images/channel-block.jpg)](docs/images/channel-block.jpg) | [![Chọn video khác hoặc chờ 3 giây](docs/images/channel-notice.jpg)](docs/images/channel-notice.jpg) |
+
+</details>
+
+Trên Mi Box 4, cách tạm dừng đã mở được bảng chặn. Giữ **OK** hoặc bấm **Menu** chưa mở được bảng trong lần thử trên máy này. Hãy bật **Hiện nút chặn khi tạm dừng** trong **Ứng dụng**.
 
 > [!IMPORTANT]
 > Nhắc Con đối chiếu tên tác giả hoặc dòng phụ do YouTube gửi cho Android. Hai kênh trùng tên có thể bị chặn cùng lúc. Kênh đổi tên hoặc thiếu thông tin có thể lọt qua. Video có thể phát thoáng qua và vẫn xuất hiện trong đề xuất. Một số remote hoặc phiên bản YouTube có thể xử lý phím giữ OK khác nhau.
@@ -267,7 +301,7 @@ adb -s "MA_THIET_BI" shell cmd notification disallow_listener com.ytguard.tv/com
 - Ở dòng **Lời nhắc**, dùng **◀ ▶** chọn một câu cố định cho thông báo hoặc chọn **Ngẫu nhiên** để dùng 10 câu ngắn cho thông báo và màn hình chính.
 - Khi hết hạn mức ngày, khung **Chú công an nhắc con** tự chọn một trong **7 lời nhắc riêng**. Mỗi lần mở lại ứng dụng bị chặn, con sẽ thấy một lời nhắc khác. Cả 7 lời nhắc đều xuất hiện trước khi lặp lại. Mở bàn phím rồi bấm **Back** vẫn giữ nguyên lời nhắc của lượt đó.
 
-[![Màn hình hết giờ trên Mi Box với lời nhắc kể chuyện cho cả nhà và bộ đếm còn 57 giây trước khi về màn hình chính](docs/images/lock-v1.3.2.jpg)](docs/images/lock-v1.3.2.jpg)
+Trên [màn hình hết giờ của Beta 4](docs/images/tv-beta4-lock.jpg), nút **Về màn hình chính** nằm dưới lời nhắc. Nhấn **▲** rồi **OK** để mở khóa bằng mã bố mẹ.
 
 Ở mục **Khi hết giờ**, chọn một trong ba cách xử lý.
 
@@ -292,11 +326,13 @@ Trong **Hiển thị & Chặn → Tự tắt TV sau khi khóa**, chọn **Tắt*
 
 ## Tạm khóa và đặt lại giờ xem
 
-| Hệ thống | Xác nhận đặt lại |
+| Tạm khóa trong Hệ thống | Lời nhắc con nhìn thấy trên Beta 4 |
 | --- | --- |
-| [![Dòng đặt lại giờ xem hôm nay trong Hệ thống](docs/images/system.jpg)](docs/images/system.jpg) | [![Hộp xác nhận chọn sẵn Hủy](docs/images/reset.jpg)](docs/images/reset.jpg) |
+| [![Tạm khóa hôm nay và Đặt lại giờ xem hôm nay trên TV](docs/images/tv-beta4-system.jpg)](docs/images/tv-beta4-system.jpg) | [![Màn hình tạm nghỉ với lời nhắn Con cùng cả nhà nghỉ ngơi nhé](docs/images/tv-beta4-pause.jpg)](docs/images/tv-beta4-pause.jpg) |
 
-- Để chặn ngay các ứng dụng đã chọn, vào **Hệ thống → Thao tác nhanh · Tạm khóa hôm nay**. Có thể bỏ tạm khóa sau khi nhập mã hoặc chờ sang ngày mới.
+- Trên điện thoại đã ghép, vào **Hôm nay → Tạm khóa ngay**. Chọn **Bỏ tạm khóa** để tiếp tục theo lịch. Nếu con đã hết giờ hoặc đang trong khung cấm, TV vẫn chặn theo lịch.
+- Trên TV, vào **Hệ thống → Thao tác nhanh · Tạm khóa hôm nay**. Có thể bỏ tạm khóa sau khi nhập mã hoặc chờ sang ngày mới.
+- Để đặt lại trên điện thoại, chọn **Hôm nay → Đặt lại giờ xem theo lịch → Xác nhận**.
 - Từ bản TV 1.5.2, chọn **Hệ thống → Đặt lại giờ xem hôm nay**. Kiểm tra hạn mức theo lịch, nhấn **▼** chọn **Đặt lại theo lịch** rồi **OK**. Chọn **Hủy** hoặc **Back** để giữ nguyên.
 - Thao tác này đưa số đã xem về 0, xóa giờ cộng thêm và hủy quyền xem tự do hôm nay. Ví dụ, nếu lịch cho 90 phút và bố mẹ đã cộng 30 phút, sau khi đặt lại con còn đủ **90 phút**. Nếu đang bật Ngày lễ, ứng dụng áp dụng hạn mức ngày lễ. Lịch không giới hạn vẫn không giới hạn.
 - Giờ cấm, tạm khóa, nghỉ mắt và dữ liệu các ngày khác được giữ nguyên.
@@ -307,6 +343,9 @@ Trong **Hiển thị & Chặn → Tự tắt TV sau khi khóa**, chọn **Tắt*
 | --- | --- |
 | Không thấy thời gian tăng | Mở Nhắc Con, kiểm tra hai quyền đầu và dấu chọn ở **Ứng dụng**. Mở ứng dụng đã chọn ít nhất vài giây rồi trở lại Nhắc Con. |
 | Không thấy màn khóa | Kiểm tra **Khi hết giờ**, ngày lễ, hạn mức **Tắt** và quyền xem tự do. |
+| Không thấy Liên kết điện thoại | Kiểm tra phiên bản trong **Cài đặt → Hệ thống**. Chỉ APK TV **Connect** có mục này. Xem [cách kết nối](#ghép-điện-thoại-với-tv). |
+| Điện thoại mất kết nối với TV | Kiểm tra TV đang thức, liên kết đã bật và cả hai máy dùng cùng mạng gia đình. Nếu địa chỉ TV đổi, mở địa chỉ mới. [Xem các trường hợp khác](docs/CONNECT.md#khi-không-kết-nối-được). |
+| Đã thêm kênh nhưng video vẫn phát | Bật **Chặn kênh YouTube**, kiểm tra hai quyền nhận diện trên TV và đối chiếu tên hiển thị với tên trong danh sách. YouTube có thể thiếu thông tin tác giả. |
 | Không thấy đồng hồ góc | Kiểm tra quyền hiển thị, tùy chọn dưới 10 phút và hạn mức hôm nay. Đồng hồ ẩn khi xem tự do. |
 | Đếm xong vẫn thấy Home | Kiểm tra **Hệ thống → Quyền hệ thống**. Nếu không có mục quản trị viên, thiết bị chỉ hỗ trợ về Home. |
 | TV bị tắt tiếng phương tiện sau khi buộc dừng hoặc gỡ Nhắc Con lúc đang khóa | Nếu còn cài, mở lại Nhắc Con để ứng dụng thử bật lại tiếng. Nếu đã gỡ hoặc vẫn im tiếng, kiểm tra nút tắt tiếng trên remote và tăng dần âm lượng phương tiện từ mức thấp. |
@@ -332,7 +371,7 @@ APK thử nằm ở `app/build/outputs/apk/offline/debug/app-offline-debug.apk` 
 
 Offline và Connect đều dùng mã ứng dụng `com.ytguard.tv` cho cả `debug` và `release` nên **không thể cài song song**. Android chỉ cho cài đè khi chữ ký tương thích và mã phiên bản phù hợp. Bản tự biên dịch thường có chữ ký khác bản trên GitHub.
 
-Hai bản lưu lịch và thời gian xem trong các tệp `SharedPreferences` riêng. Bản thử dùng `trial-<TRIAL_MINUTES>`, bản phát hành dùng `guard`. Khi cài đè, hai bản vẫn dùng chung trạng thái hoàn tất thiết lập và thông tin về việc ứng dụng đã tắt tiếng.
+Hai APK phát hành Connect và Offline dùng chung lịch và bộ đếm trong `guard`. Bản `debug` dùng dữ liệu thử riêng trong `trial-<TRIAL_MINUTES>`. Khi cài đè, các bản vẫn dùng chung trạng thái hoàn tất thiết lập và thông tin về việc ứng dụng đã tắt tiếng.
 
 ## Quyền riêng tư và giấy phép
 
@@ -346,7 +385,9 @@ Khi chặn kênh, Nhắc Con dùng quyền Truy cập thông báo để tìm phi
 
 Mã nguồn được phát hành theo [giấy phép MIT](LICENSE). Hãy giữ thông báo bản quyền và điều khoản giấy phép khi phân phối lại. Đây là dự án độc lập của Lê Kim Phi, không liên kết với Google hay YouTube.
 
-**Xác minh APK v1.5.3** — Tệp `Nhac-Con-YouTube-Guard-v1.5.3.apk` trên [GitHub Releases v1.5.3](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3) đã được đối chiếu với APK đã ký. Mã SHA-256 của hai tệp trùng khớp.
+**Xác minh APK** — Đối chiếu mã SHA-256 theo đúng tên tệp trong [danh sách Connect và Offline 2.0 Beta 4](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v2.0.0-beta4/SHA256SUMS-v2.0.0-beta4.txt) hoặc [hướng dẫn Mobile 1.1.1](mobile/README.md#kiểm-tra-tệp-tải-về).
+
+Riêng tệp `Nhac-Con-YouTube-Guard-v1.5.3.apk` trên [GitHub Releases v1.5.3](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/tag/v1.5.3) có mã SHA-256 dưới đây.
 
 ```text
 80dd7ea640767f1325039b9ecb65ef20a3052c78a8e689c47bf268a632525c38

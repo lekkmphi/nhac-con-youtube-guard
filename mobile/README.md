@@ -4,6 +4,8 @@
 
 Ứng dụng cảm ứng cho **điện thoại và máy tính bảng Android 6.0 trở lên**. Dùng riêng trên từng máy, không cần đăng nhập, không điều khiển TV và không đồng bộ qua mạng. Bản 1.1.1 dùng mã gói `com.ytguard.mobile`. Dữ liệu của bản TV vẫn ở trên TV.
 
+Để quản lý giờ xem **trên TV** bằng iPhone hoặc điện thoại Android của bố mẹ, hãy [cài Connect trên TV và ghép trình duyệt](../README.md#ghép-điện-thoại-với-tv).
+
 | Điện thoại | Máy tính bảng |
 | --- | --- |
 | <img src="images/phone.jpg" alt="Thời gian còn lại trên điện thoại" width="210"> | <img src="images/tablet.jpg" alt="Màn hình chính trên máy tính bảng" width="500"> |
@@ -27,7 +29,7 @@ Nếu máy đã có bản Mobile 1.0.0 hoặc 1.1.0 từ GitHub, mở APK mới 
 - **Thời gian** mặc định 90 phút mỗi ngày. Chọn lịch riêng từng ngày từ 15 phút đến 6 giờ hoặc không giới hạn. Có lịch ngày lễ, nghỉ mắt, giờ đi ngủ, nghỉ trưa và giờ học tối.
 - **Ứng dụng** mặc định tính chung YouTube, YouTube Kids và YouTube Music nếu có cài. Có thể thêm ứng dụng khác trong danh sách. Khi một ứng dụng được chọn ở phía trước, thời gian duyệt và tạm dừng cũng được tính. Về Home hoặc tắt màn hình để dừng tính.
 - **Hiển thị và chặn** cho phép đổi vị trí đồng hồ, lời nhắc và hành vi hết giờ. Màn hình nghỉ che ứng dụng được quản lý. Máy vẫn dùng được cho việc khác. Bản di động không tắt nguồn hoặc yêu cầu quyền quản trị viên thiết bị.
-- **Cài đặt bố mẹ → Hôm nay** cho phép tạm khóa các ứng dụng đã chọn.
+- Trong **Cài đặt bố mẹ → Hôm nay**, bật **Tạm khóa các ứng dụng** để tạm dừng giờ xem. Từ Mobile 1.1.1, màn hình chính và màn hình nghỉ đều nhắn “Con cùng cả nhà nghỉ ngơi nhé!”.
 
 ## Xin thêm giờ
 

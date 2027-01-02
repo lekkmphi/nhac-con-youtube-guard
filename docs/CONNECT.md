@@ -2,9 +2,13 @@
 
 Connect chạy trên Android TV. Bố mẹ dùng trình duyệt điện thoại để quản lý thời gian trên TV trong cùng mạng gia đình. Không cần cài ứng dụng lên iPhone, bật chế độ nhà phát triển hay đăng ký tài khoản. [Nhắc Con Mobile](../mobile/README.md) dùng để giới hạn thời gian ngay trên thiết bị Android của con.
 
-<img src="images/connect-parent.png" width="300" alt="Trang quản lý của bố mẹ với thời gian còn lại và các nút cấp thêm giờ">
+**[Tải APK Connect 2.0 Beta 4 cho TV](https://github.com/lekkmphi/nhac-con-youtube-guard/releases/download/v2.0.0-beta4/Nhac-Con-Connect-v2.0.0-beta4.apk)** · [Cài trên TV](../README.md#đưa-tệp-apk-lên-tv) · [Đặt lịch](#đặt-lịch-và-chọn-ứng-dụng-từ-điện-thoại) · [Chặn kênh](#quản-lý-kênh-youtube) · [Ngắt liên kết](#quyền-và-dữ-liệu)
 
 ## Ghép điện thoại lần đầu
+
+| Cài đặt trên TV | Nhập mã trong trình duyệt |
+| :---: | :---: |
+| [<img src="images/tv-beta4-link.jpg" width="550" alt="Mục Liên kết điện thoại trên TV đang tắt">](images/tv-beta4-link.jpg) | [<img src="images/connect-pair.png" width="165" alt="Trang liên kết với TV trên điện thoại">](images/connect-pair.png) |
 
 1. Dùng APK **Connect** trên TV và kiểm tra Nhắc Con đang hoạt động. Kết nối điện thoại và TV với cùng mạng gia đình. TV có thể dùng dây mạng.
 2. Từ **Về màn hình chính**, nhấn **▲** chọn bánh răng ở góc trên bên phải, nhấn **OK** và nhập mã. Chọn **Liên kết điện thoại → Bật → Thêm điện thoại mới**. Có thể chọn tên TV để phân biệt các phòng.
@@ -17,6 +21,8 @@ Connect chạy trên Android TV. Bố mẹ dùng trình duyệt điện thoại 
 > TV tự tạo chứng chỉ HTTPS nên trình duyệt có thể cảnh báo. Trong thông tin chứng chỉ của trình duyệt, đối chiếu toàn bộ dấu vân tay SHA-256 với màn hình ghép nối hoặc **Liên kết điện thoại → Kiểm tra chứng chỉ HTTPS**. Nếu khác, không xem được dấu vân tay hoặc trình duyệt chặn truy cập, hãy dừng và dùng remote. Không tắt bảo vệ của trình duyệt hay cài chứng chỉ gốc lạ. Bản thử `debug` và bản phát hành có chứng chỉ và danh sách liên kết riêng.
 
 ## Quản lý hôm nay
+
+[<img src="images/connect-parent.png" width="280" alt="Trang Hôm nay với thời gian còn lại, nút cấp thêm giờ và tạm khóa">](images/connect-parent.png)
 
 | Thao tác trên điện thoại | Kết quả trên TV |
 | --- | --- |
@@ -31,7 +37,11 @@ Thời gian và ngày tính theo TV. Khi TV ngủ hoặc mất mạng, trang kh�
 
 ## Đặt lịch và chọn ứng dụng từ điện thoại
 
-Sau khi cập nhật từ Beta 1, tải lại trang Connect trong trình duyệt đã liên kết. Bên cạnh **Hôm nay** có thêm hai mục.
+Sau khi nâng cấp TV, hãy tải lại trang trong trình duyệt đã liên kết. Chọn **Thời gian** hoặc **Ứng dụng**. Ảnh dưới đây dùng dữ liệu minh họa.
+
+| Lịch tuần và Ngày lễ | Ứng dụng và quy tắc YouTube |
+| :---: | :---: |
+| [<img src="images/connect-time.png" width="280" alt="Đổi hạn mức thứ Bảy và lưu trên TV">](images/connect-time.png) | [<img src="images/connect-apps.png" width="280" alt="Chọn ứng dụng và bật chặn Shorts, chặn kênh">](images/connect-apps.png) |
 
 - **Thời gian** cho phép chỉnh hạn mức từ thứ Hai đến Chủ nhật và Ngày lễ theo bước 15 phút, tối đa 6 giờ. Chọn **Không giới hạn** để bỏ hạn mức của ngày đó. Chế độ Ngày lễ có thể áp dụng riêng hôm nay hoặc dài ngày.
 - Trong **Khung giờ cấm**, chọn giờ bắt đầu, kết thúc và có bỏ qua ngày lễ hay không cho từng khung. Ví dụ, từ 21 giờ đến 7 giờ sẽ kéo dài qua nửa đêm. Hai mốc trùng nhau sẽ không chặn.
@@ -42,13 +52,17 @@ Nhấn **Lưu trên TV** sau khi chỉnh từng mục. **Tải lại** bỏ bả
 
 ## Quản lý kênh YouTube
 
-Từ Beta 3, tải lại trang Connect trên điện thoại đã liên kết và chọn **Kênh**. Để áp dụng danh sách, bật **Ứng dụng → Chặn kênh YouTube** rồi lưu. Trên TV, kiểm tra quyền **Trợ năng** và **Truy cập thông báo** của Nhắc Con.
+Để áp dụng danh sách, bật **Ứng dụng → Chặn kênh YouTube** rồi nhấn **Lưu trên TV**. Trên TV, kiểm tra quyền **Trợ năng** và **Truy cập thông báo** của Nhắc Con. Trên điện thoại, chọn **Kênh**.
 
 1. Dán link trang kênh hoặc nhập tên người dùng có hoặc không có dấu `@`. Hỗ trợ link dạng `youtube.com/@tenkenh`, `/channel/UC…`, `/user/…` và `/c/…`. Nếu đang xem video, hãy mở trang của tác giả rồi sao chép link kênh.
 2. Bấm **Tra cứu**. TV cần Internet cho bước này. Kiểm tra tên trả về và sửa lại nếu tên trên TV khác. Nếu tra cứu thất bại hoặc muốn giữ mọi thao tác trong mạng gia đình, chọn **Nhập tên kênh** rồi gõ đúng tên hiển thị.
 3. Chọn **Chặn kênh** và xác nhận. Danh sách được lưu ngay trên TV. Muốn gỡ, bấm **Bỏ chặn** bên cạnh tên rồi xác nhận. Nếu người khác vừa sửa danh sách, bấm **Tải lại**.
 
-<img src="images/connect-channel.png" width="300" alt="Tra cứu tên kênh từ tên người dùng trước khi xác nhận trên điện thoại">
+| Kiểm tra tên kênh | Xem danh sách và bỏ chặn |
+| :---: | :---: |
+| [<img src="images/connect-channel.png" width="280" alt="Tra cứu tên kênh trước khi xác nhận trên điện thoại">](images/connect-channel.png) | [<img src="images/connect-list.png" width="280" alt="Danh sách có nút Bỏ chặn bên cạnh mỗi kênh">](images/connect-list.png) |
+
+Khi con mở video của một kênh đã chặn, Beta 4 yêu cầu dừng phát. Sau **3 giây** hoặc khi con bấm **Chọn video khác**, ứng dụng yêu cầu YouTube về Trang chủ. Bố mẹ cũng có thể [chặn nhanh bằng remote khi tạm dừng](../README.md#chặn-nhanh-bằng-remote).
 
 > [!IMPORTANT]
 > Mi Box nhận tên hiển thị từ phiên phát YouTube. Nhắc Con đối chiếu toàn bộ tên, bao gồm dấu và chữ hoa. Các kênh trùng tên có thể bị chặn cùng lúc. Nếu kênh đổi tên, hãy thêm tên mới và bỏ tên cũ. Khi YouTube thiếu thông tin tác giả, Nhắc Con có thể không nhận ra kênh.
